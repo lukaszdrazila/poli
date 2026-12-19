@@ -2682,7 +2682,9 @@ function findFlagSymbol(numColors) {
 }
 
 
-  const slogan=characteristics.filter(a=>a.value>0&&charSlogan[a.name]).slice(0,3).map(a=>charSlogan[a.name]).join(" · ")||"Balance · Reflection";
+  const mottoWords=characteristics.filter(a=>a.value>0&&charSlogan[a.name]).slice(0,3).map(a=>charSlogan[a.name]);
+  for(const word of ["Balance","Reflection","Pluralism"]) if(mottoWords.length<3&&!mottoWords.includes(word)) mottoWords.push(word);
+  const slogan=mottoWords.join(" · ");
   const ctx=canvas.getContext("2d"); const images={sprites:spriteImage.complete&&spriteImage.naturalWidth?spriteImage:null}; ctx.clearRect(0,0,512,256);
   var spriteX = 256;
     var spriteY = 128;
