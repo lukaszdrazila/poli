@@ -1,6 +1,6 @@
 # Poli
 
-A static political-values explorer with 17 axes, four test lengths (55, 105, 170, or original 116), original PolitiScales DBHQ questions and flag generation, and independent report modules.
+A static political-values explorer with 23 axes, three balanced test lengths (46, 92 or 184), independent international questions, 95 editorial ideological models arranged in seven broad families and branches, and original PolitiScales DBHQ flag and motto logic.
 
 ## Run
 Serve the repository root with any static HTTP server. GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
@@ -11,4 +11,7 @@ Original English question bank, scoring and flag generator: [PolitiScales DBHQ E
 ## Visual report v2
 An independently designed visual atlas with explanatory axis cards, political families, eight original illustrations, model-based fictional ideal country, historical parties and regions, Wikimedia Commons free-licensed portrait lookups, Flagpedia country flags and a Natural Earth geographic map via world-atlas. Images and map are optional network resources; the scoring, flag generation and comparisons work offline after the app assets load. External services receive resource requests but no result scores; portrait titles are fetched in the same fixed list for every report. Portrait source links appear on profile detail panels. Region and historical party anchors are illustrative extensions, not measurements or copied 12Axes data.
 
-The visual example is available via `?demo=1`. Each of eight archetypes has a corresponding independently illustrated fictional country landscape. Import either source test or combine the original PolitiScales eight-axis results with the compatible 12axes-only dimensions; a combined import measures 16 axes, with intervention abroad left unmeasured. Use the complete test for all 17.
+The visual example is available via `?demo=1`. Each of eight archetypes has a corresponding independently illustrated fictional country landscape. Import either source test or combine the original PolitiScales eight-axis results with the compatible 12axes-only dimensions; a combined import measures 16 axes, with intervention abroad and the six new dimensions left unmeasured. Use the current complete test for all 23.
+
+### International methodology
+The new questionnaire separates domestic decentralisation, regional supranational integration, global institutional authority, collective defence, shared diplomacy, functional language choice, and migration admission. Modern tests do not expose the original question bank. Neutral and skipped answers differ. Ideology models have 23 axes; other catalog reference vectors retain 17 and compare on measured overlap. The seven-family tree and thematic alliance scores are editorial constructions, not forecasts or observed memberships.

@@ -13,3 +13,6 @@ body:has(.report-mode) header .shell{max-width:1450px}.report-mode .top-result h
 @media(max-width:780px){.report-mode .top-result h1{font-size:26px}.report-mode .top-result .actions{margin-top:10px}.atlas-person .feature-photo{max-height:200px}.atlas-person .feature-copy h3{font-size:19px}.atlas-person .featured-percent{font-size:32px}.atlas-main h2{font-size:36px}}
 
 .country-illustration{background-image:url("countries.webp")}
+
+/* International ideological tree */
+.ideology-tree-path{display:grid;grid-template-columns:1fr auto 1fr auto 1.4fr;align-items:center;gap:12px;padding:16px;border:1px solid var(--line,#b9c9c4);border-radius:14px;background:var(--surface,transparent)} .ideology-tree-path div{display:grid;gap:5px;min-width:0}.ideology-tree-path small{font-size:.76rem;opacity:.72}.ideology-tree-path b{overflow-wrap:anywhere;font-size:1.04rem}.ideology-tree-path>span{font-size:28px;opacity:.55}.ideology-family{margin-top:20px}.ideology-family>details{margin:8px 0;padding:10px 12px;border:1px solid var(--line,#b9c9c4);border-radius:8px}.ideology-tree-path+div{align-items:start}@media(max-width:640px){.ideology-tree-path{grid-template-columns:1fr;gap:7px}.ideology-tree-path>span{transform:rotate(90deg);justify-self:start}}
