@@ -4,13 +4,31 @@ const EXTRA_QUESTIONS=[{"question":"Regions should be able to set their own educ
 const LEGACY_KEYS=AXES.slice(0,8).map(x=>x[0]);
 const AXIS_KEYS=AXES.map(x=>x[0]);
 const ORDERED_AXES=AXIS_GROUPS.flatMap(([name,keys])=>keys.map(k=>AXES.find(a=>a[0]===k)));
-const BANK=[...questions,...EXTRA_QUESTIONS,...INTERNATIONAL_QUESTIONS,...STRATEGY_QUESTIONS].map((q,i)=>({...q,id:i}));
-const MODES={quick:{count:2,title:"Quick",total:AXES.length*2},standard:{count:4,title:"Standard",total:AXES.length*4},full:{count:8,title:"Complete",total:AXES.length*8},classic:{title:"Previous classic session",total:116}};
+const MODERN_OFFSET=questions.length+EXTRA_QUESTIONS.length;
+const copyCount={};
+const BANK=[...questions,...EXTRA_QUESTIONS,...INTERNATIONAL_QUESTIONS,...STRATEGY_QUESTIONS].map((q,i)=>{if(i<MODERN_OFFSET)return {...q,id:i};const k=q.valuesYes[0].axis.slice(0,-1),n=copyCount[k]??0;copyCount[k]=n+1;const item=QUESTION_COPY[k]?.[n];return {...q,id:i,question:item?.[0]??q.question,help:item?.[1]??""}});
+// Visible broad axes; narrower policy indicators remain available only for doctrine and contextual breakdowns.
+const MAIN_GROUPS=[
+ ["Government & institutions",["d","g","t","l"]],
+ ["Justice, society & identity",["j","c","s","r","i","o"]],
+ ["Economy, trade & development",["p","m","w","e","k","resilience"]],
+ ["International outlook & cooperation",["b","u","a","dem"]],
+ ["Defence & military intervention",["f","v"]]
+];
+const RESILIENCE_AXES=["defindustry","criticaltech","energy","food"];
+const RESILIENCE_AXIS=["resilience","Market-led supply","Strategic resilience","Security of essential supplies across defence, critical technology, energy and food."];
+function mainAxisSpec(k){return k==="resilience"?RESILIENCE_AXIS:AXES.find(a=>a[0]===k)}
+const MAIN_AXES=MAIN_GROUPS.flatMap(([,keys])=>keys.map(mainAxisSpec));
+function mainPair(r,k){if(k!=="resilience")return r?.axis?.[k];const pairs=RESILIENCE_AXES.map(k=>r?.axis?.[k]).filter(x=>Array.isArray(x));if(pairs.length<2)return undefined;let l=Math.round(pairs.reduce((s,x)=>s+x[0],0)/pairs.length),p=Math.round(pairs.reduce((s,x)=>s+x[1],0)/pairs.length);if(l+p>100)p=100-l;return [l,p]}
+const measuredMain=r=>MAIN_AXES.filter(a=>mainPair(r,a[0]));
+const QUICK_KEYS=[...MAIN_AXES.filter(a=>a[0]!=="resilience").map(a=>a[0]),...RESILIENCE_AXES];
+const STANDARD_EXTRA=new Set(["d","g","l","j","s","p","m","w","b","u","a","f","v","dem"]);
+const MODES={quick:{title:"Quick",total:QUICK_KEYS.length*2},standard:{title:"Standard",total:AXES.length*2+STANDARD_EXTRA.size*2},full:{title:"Complete",total:AXES.length*8},classic:{title:"Previous classic session",total:116}};
 function shuffleCopy(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function primary(q){return [...q.valuesYes,...q.valuesNo].find(x=>AXIS_KEYS.includes(x.axis.slice(0,-1)))?.axis.slice(0,-1)}
 function pickQuestions(mode){
- const count=MODES[mode]?.count;if(!count)throw Error("Unknown current mode");const pool=BANK.slice(questions.length+EXTRA_QUESTIONS.length),out=[];
- for(const k of AXIS_KEYS){for(const pole of [0,1])out.push(...shuffleCopy(pool.filter(q=>q.valuesYes[0].axis===k+pole)).slice(0,count/2))}return shuffleCopy(out);
+ if(!["quick","standard","full"].includes(mode))throw Error("Unknown current mode");const pool=BANK.slice(MODERN_OFFSET),out=[];
+ const keys=mode==="quick"?QUICK_KEYS:AXIS_KEYS;for(const k of keys){const count=mode==="full"?8:mode==="standard"&&STANDARD_EXTRA.has(k)?4:2;for(const pole of [0,1])out.push(...shuffleCopy(pool.filter(q=>q.valuesYes[0].axis===k+pole)).slice(0,count/2))}return shuffleCopy(out);
 }
 function scoreQuestions(ids,answers){
  const sums={}, coverage={};for(const id of ids){const q=BANK[id],ans=answers[id];if(!q||ans===undefined||ans===null)continue;const a=Number(ans);if(!Number.isFinite(a)||Math.abs(a)>1)continue;
