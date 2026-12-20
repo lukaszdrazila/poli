@@ -36,3 +36,10 @@ The report presents the leading ideological family and branch before the closest
 The report has separate top-level tabs for ideology, values/compass, strategy, countries and regions, personalities (including an explicitly separate fictional comparison), political parties, archetypes, ideal country, cabinet, history, reading, comparison and flag. Overview is a visual summary linking to each. The named ideological shade remains the headline; independent measured layers describe constitutional, economic, civic, national/international, diplomatic/security, development and justice positions and mark unmeasured topics. Fictional character affinities use partial story-based reference interpretations with at least four shared measured dimensions; no fictional images or implied complete political platforms are included.
 
 Independent layer descriptions call out combinations explicitly (for example centralisation with democracy, civic integration with secularism, or national priorities alongside delegated global institutions). They do not extrapolate federation preferences from ordinary internationalism.
+
+
+### V11 mobile report layout
+
+- A sticky compact report-section picker with previous/next controls replaces the crowded mobile grid. The desktop keeps all 14 tabs.
+- Single-column reading flow on phones, full-width charts and rankings, visible personality cards and accessible touch targets, including the smallest screens.
+- Compact save/export controls, safe-area-aware headers, larger form inputs and mobile-friendly ranking/detail dialogs. Quiz navigation returns to the new question after answering. All scoring logic and existing results remain compatible.
