@@ -21,17 +21,19 @@ function mainAxisSpec(k){return k==="resilience"?RESILIENCE_AXIS:AXES.find(a=>a[
 const MAIN_AXES=MAIN_GROUPS.flatMap(([,keys])=>keys.map(mainAxisSpec));
 function mainPair(r,k){if(k!=="resilience"&&!(k==="v"&&r?.questionnaire>=9))return r?.axis?.[k];const keys=k==="v"?["v","defend","regime","interest"]:RESILIENCE_AXES;const pairs=keys.map(k=>r?.axis?.[k]).filter(x=>Array.isArray(x));if(pairs.length<2)return undefined;let l=Math.round(pairs.reduce((s,x)=>s+x[0],0)/pairs.length),p=Math.round(pairs.reduce((s,x)=>s+x[1],0)/pairs.length);if(l+p>100)p=100-l;return [l,p]}
 const measuredMain=r=>MAIN_AXES.filter(a=>mainPair(r,a[0]));
-const QUICK_PRIORITY=new Set(["g","d","l","j","s","b","p","m","e","w","i","o","u","a","f","v","ideodip","depend"]);
-function questionCount(k,mode){return mode==="quick"?(QUICK_PRIORITY.has(k)?4:2):mode==="standard"||SHORT_FACETS.has(k)?4:8}
-const MODES=Object.fromEntries(["quick","standard","full"].map((mode,i)=>[mode,{title:["Quick","Standard","Complete"][i],total:AXIS_KEYS.reduce((s,k)=>s+questionCount(k,mode),0)+(mode==="quick"?Object.keys(INSTITUTIONAL_TRAITS).length*2:TRAIT_QUESTIONS.length)}]));MODES.classic={title:"Previous classic session",total:116};
+// Quick measures each broad axis, but only samples one statement per composite component.
+const QUICK_DIRECT=new Set(MAIN_AXES.map(a=>a[0]).filter(k=>k!=="v"&&k!=="resilience"));
+const QUICK_COMPONENTS={v:1,defend:0,regime:1,interest:0,defindustry:1,criticaltech:0,energy:1,food:0};
+function questionCount(k,mode){return mode==="quick"?(QUICK_DIRECT.has(k)?2:Object.hasOwn(QUICK_COMPONENTS,k)?1:0):mode==="standard"||SHORT_FACETS.has(k)?4:8}
+const MODES=Object.fromEntries(["quick","standard","full"].map((mode,i)=>[mode,{title:["Quick","Standard","Complete"][i],total:AXIS_KEYS.reduce((s,k)=>s+questionCount(k,mode),0)+(mode==="quick"?Object.keys(INSTITUTIONAL_TRAITS).length:TRAIT_QUESTIONS.length)}]));MODES.classic={title:"Previous classic session",total:116};
 function shuffleCopy(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function primary(q){return [...q.valuesYes,...q.valuesNo].find(x=>AXIS_KEYS.includes(x.axis.slice(0,-1)))?.axis.slice(0,-1)}
 function pickQuestions(mode){
  if(!["quick","standard","full"].includes(mode))throw Error("Unknown current mode");
  const pool=BANK.slice(MODERN_OFFSET),out=[];
- for(const k of AXIS_KEYS){const count=questionCount(k,mode);
- for(const pole of [0,1]){const candidates=pool.filter(q=>!q.trait&&q.valuesYes[0]?.axis===k+pole&&(REVISED_KEYS.has(k)?q.v9:!q.v9));const ordered=REVISED_KEYS.has(k)?candidates:QUESTION_ORDER[k]?.[pole]?.map(i=>candidates[i]).filter(Boolean)||candidates;out.push(...ordered.slice(0,count/2))}}
- for(const k of Object.keys(INSTITUTIONAL_TRAITS)){const questions=pool.filter(q=>q.trait===k);out.push(...questions.slice(0,mode==="quick"?2:questions.length))}
+ for(const k of AXIS_KEYS){const count=questionCount(k,mode);if(!count)continue;
+ for(const pole of [0,1]){const n=count===1?(QUICK_COMPONENTS[k]===pole?1:0):count/2;if(!n)continue;const candidates=pool.filter(q=>!q.trait&&q.valuesYes[0]?.axis===k+pole&&(REVISED_KEYS.has(k)?q.v9:!q.v9));const ordered=REVISED_KEYS.has(k)?candidates:QUESTION_ORDER[k]?.[pole]?.map(i=>candidates[i]).filter(Boolean)||candidates;out.push(...ordered.slice(0,n))}}
+ for(const [i,k] of Object.keys(INSTITUTIONAL_TRAITS).entries()){const questions=pool.filter(q=>q.trait===k);if(mode==="quick"){const q=questions.find(q=>q.positive===(i%2===0));if(q)out.push(q)}else out.push(...questions)}
  return shuffleCopy(out);
 }
 function scoreQuestions(ids,answers,questionnaire=8){
@@ -51,3 +53,4 @@ function vectorFor(r){const vec=rawVectorFor(r);if(r.questionnaire>=9){const v=m
 function similarity(result,profile,focus=[]){const vec=vectorFor(result);let sum=0,weights=0,shared=0;for(const [k,v] of Object.entries(vec)){if(!Number.isFinite(profile.vector[k])||(focus.length&&!focus.includes(k)))continue;const w=axisWeight(k);sum+=(v-profile.vector[k])**2*w;weights+=w;shared++}if(!focus.length&&profile.kind==="ideology"){for(const [k,target] of Object.entries(FORM_TRAIT_ANCHORS[profile.name]||{})){const v=result.bonus?.[k];if(Number.isFinite(v)){sum+=(2*(v-target))**2*1.25;weights+=1.25}}}return weights&&(profile.kind!=="fiction"||shared>=4)?Math.max(0,100-50*Math.sqrt(sum/weights)):null}
 function rank(result,kind,focus=[]){return CATALOG.filter(x=>x.kind===kind).map(p=>({...p,focus:[...focus],score:similarity(result,p,focus)})).sort((a,b)=>(b.score??-1)-(a.score??-1)||a.name.localeCompare(b.name))}
 function importLegacy(text){let code=text.trim();try{if(code.includes("?"))code=code.split("?")[1].split("#")[0];code=decodeURIComponent(code);if(!code.includes("c0=")&&!code.includes("c1="))code=atob(code);const p=new URLSearchParams(code),axis={},bonus={};for(const k of LEGACY_KEYS){let a=Number(p.get(k+"0")||0),b=Number(p.get(k+"1")||0);if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<0||a+b>101)throw Error("Invalid score");if(a+b>100)b=100-a;axis[k]=[a,b]}for(const k of ["anar","prag","femi","vega","reli","mona"])if(p.has(k))bonus[k]=Math.max(0,Math.min(1,Number(p.get(k))/100));if(![...p.keys()].some(k=>/^[cbpmsjet][01]$/.test(k)))throw Error("No values");return {axis,bonus,mode:"import",coverage:{},answered:null};}catch(e){throw Error("Paste a complete PolitiScales result URL or encoded query.")}}
+

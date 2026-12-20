@@ -47,3 +47,11 @@ Independent layer descriptions call out combinations explicitly (for example cen
 ### V12 overall ideological identity
 
 Overview and Ideology now share the same overall ideological map: family, leading branch, exact shade, measured descriptive tags, family affinities, shades within the branch, cross-family allies and most distant traditions. The full ideological view expands those rankings and includes the complete family tree. Government-form tags show monarchy, anarchism, technocracy and direct democracy separately; missing scores remain unmeasured. Legacy bonus tags retain their original semantics. Alliances are cross-family overall modeled similarities, not sector-specific coalition forecasts. Detailed policy interactions and sector-level evidence remain in Strategy. No questionnaire or scoring changes.
+
+### V13 concise test and connected ideological narrative
+
+- Quick: 52 statements (down from 118). Two balanced statements for every directly measured broad axis; one per intervention and resilience component, plus one per institutional preference. All 22 headline axes are covered if answered. Only 28 of 37 policy indicators are sampled. Single-item estimates are preliminary; unsampled indicators are never treated as neutral. Standard (164) and Complete (240) remain unchanged.
+- Values and compass precede Ideology in Overview, tab order and print reports.
+- Historical lineage connects the leading family, branch and modeled shade; sources are linked, and editorial shades are distinguished from historical movements.
+- A three-anchor affinity triangle compares the leading shade, nearest other family and most distant shade. Its point uses normalised inverse squared dissimilarity (100 − score, minimum 1). It is a relative illustration rather than an exact spatial embedding or composition percentage.
+- Overlap and differences compare shared broad, measured axes. The three-word motto is calculated by the same deterministic original PolitiScales logic used for the flag, with explanations of each word's measured pole.
