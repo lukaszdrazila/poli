@@ -31,3 +31,8 @@ All modes cover 37 indicators and four institutional preferences. Quick 118, sta
 Essential food security explicitly excludes nonessential farm products (such as wine) and ordinary farm subsidies. Strategy now covers foreign/security, trade/resilience, governance, economic policy, society/citizenship, integration, innovation/development and justice/civil rights.
 
 The report presents the leading ideological family and branch before the closest variant, with branch affinity, neighbouring branches, shades, issue-based alliances and the opposite pole. Family/branch scores use their best matching model rather than a percentage composition.
+
+### V10: dedicated report sections and layered political identity
+The report has separate top-level tabs for ideology, values/compass, strategy, countries and regions, personalities (including an explicitly separate fictional comparison), political parties, archetypes, ideal country, cabinet, history, reading, comparison and flag. Overview is a visual summary linking to each. The named ideological shade remains the headline; independent measured layers describe constitutional, economic, civic, national/international, diplomatic/security, development and justice positions and mark unmeasured topics. Fictional character affinities use partial story-based reference interpretations with at least four shared measured dimensions; no fictional images or implied complete political platforms are included.
+
+Independent layer descriptions call out combinations explicitly (for example centralisation with democracy, civic integration with secularism, or national priorities alongside delegated global institutions). They do not extrapolate federation preferences from ordinary internationalism.
