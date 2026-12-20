@@ -24,3 +24,10 @@ All 288 active items have independently edited plain-English formulations and a 
 
 ### V8: balanced coverage and institutional preferences
 All three lengths cover 37 policy indicators; the 22 core axes remain unchanged in number. Values-based diplomacy is distinct from democratic solidarity. Separate supplemental indicators cover monarchy, anarchism, technocracy and direct democracy. Results use the closest ideological family’s palette. Imported partial profiles remain partial; result links are portable across updates.
+
+### V9: distinct measurements and focused rankings
+All modes cover 37 indicators and four institutional preferences. Quick 118, standard 164, complete 240 questions; narrow facets use four statements in the complete mode rather than eight repetitions. New questions separate general trade from strategic exceptions, political-value diplomacy from specifically democratic solidarity, and peace enforcement from defence, regime change and power projection. V9 military intervention uses the average of measured direct-combat scenarios; older imported broad intervention is kept as originally measured. Thematic rankings use only relevant axes; related integration details and resilience sectors receive limited weight. World compatibility combines the map with present-day, historical and regional top-five lists and dimension rankings. Eight independent strategy groups use existing indicators.
+
+Essential food security explicitly excludes nonessential farm products (such as wine) and ordinary farm subsidies. Strategy now covers foreign/security, trade/resilience, governance, economic policy, society/citizenship, integration, innovation/development and justice/civil rights.
+
+The report presents the leading ideological family and branch before the closest variant, with branch affinity, neighbouring branches, shades, issue-based alliances and the opposite pole. Family/branch scores use their best matching model rather than a percentage composition.
