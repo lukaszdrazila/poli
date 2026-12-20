@@ -43,3 +43,7 @@ Independent layer descriptions call out combinations explicitly (for example cen
 - A sticky compact report-section picker with previous/next controls replaces the crowded mobile grid. The desktop keeps all 14 tabs.
 - Single-column reading flow on phones, full-width charts and rankings, visible personality cards and accessible touch targets, including the smallest screens.
 - Compact save/export controls, safe-area-aware headers, larger form inputs and mobile-friendly ranking/detail dialogs. Quiz navigation returns to the new question after answering. All scoring logic and existing results remain compatible.
+
+### V12 overall ideological identity
+
+Overview and Ideology now share the same overall ideological map: family, leading branch, exact shade, measured descriptive tags, family affinities, shades within the branch, cross-family allies and most distant traditions. The full ideological view expands those rankings and includes the complete family tree. Government-form tags show monarchy, anarchism, technocracy and direct democracy separately; missing scores remain unmeasured. Legacy bonus tags retain their original semantics. Alliances are cross-family overall modeled similarities, not sector-specific coalition forecasts. Detailed policy interactions and sector-level evidence remain in Strategy. No questionnaire or scoring changes.

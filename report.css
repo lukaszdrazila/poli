@@ -198,3 +198,81 @@ body:has(.report-mode) header .shell{max-width:1450px}.report-mode .top-result h
   .report-mode .identity-evidence{grid-template-columns:minmax(0,1fr)}
 }
 @media print{.mobile-report-actions,.mobile-section-picker{display:none!important}}
+
+/* V12: a unified ideological identity on both the cover and the dedicated report. */
+.ideology-overall{min-width:0}
+.ideology-overall .ideology-tree-path{background:var(--soft);border-color:var(--line);margin-bottom:13px}
+.ideology-overall .ideology-tree-path b{font-size:clamp(16px,1.7vw,21px);line-height:1.22}
+.ideology-overall .ideology-tree-path small{color:var(--sub);opacity:1;font-size:12px}
+.ideology-summary-copy{margin:0 0 20px}
+.ideology-summary-copy>p{font-size:15px;line-height:1.55;max-width:95ch}
+.overall-tags{margin-top:11px;gap:6px}
+.overall-tags span{font-size:12px;padding:5px 10px}
+.ideology-traits{margin:15px 0 20px}
+.ideology-traits>h3,.ideology-family-spectrum>h3{font-size:19px;margin:0 0 5px}
+.ideology-traits>p{font-size:13px;margin:5px 0 10px}
+.ideology-trait-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.ideology-trait{display:flex;flex-direction:column;justify-content:flex-start;min-width:0;border:1px solid var(--line);border-radius:11px;background:var(--paper);padding:12px;gap:5px}
+.ideology-trait-head{display:flex;justify-content:space-between;align-items:flex-start;gap:7px;flex-wrap:wrap}
+.ideology-trait b{font-size:14px;overflow-wrap:anywhere;line-height:1.2}
+.ideology-trait strong{font-size:17px;color:var(--accent);white-space:nowrap;line-height:1.2}
+.ideology-trait small,.ideology-trait p{font-size:12px;color:var(--sub);line-height:1.45}
+.ideology-trait .trait-track{height:6px;margin:4px 0}
+.ideology-trait.unmeasured-trait{background:var(--soft)}
+.ideology-trait.unmeasured-trait strong{color:var(--sub);font-size:12px;font-weight:650;white-space:normal}
+.ideology-trait.unmeasured-trait>small{display:none}
+.ideology-family-spectrum{border-top:1px solid var(--line);padding-top:17px;margin-bottom:20px}
+.ideology-family-spectrum .spectrum-grid{gap:20px}
+.ideology-family-spectrum .radial-wrap{max-width:270px}
+.ideology-relations-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ideology-relations-panel{border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0;background:var(--paper)}
+.ideology-relations-panel>.section-title{align-items:flex-start;gap:6px 12px;flex-wrap:wrap;margin-bottom:9px}
+.ideology-relations-panel h3{font-size:17px;line-height:1.25;min-width:0;flex:1}
+.ideology-relations-panel .ranking-action{flex-shrink:0;white-space:normal;text-align:right}
+.ideology-relations-panel>p{font-size:12px;line-height:1.45;margin:6px 0}
+.ideology-relations-panel .branch-open{min-height:44px}
+.ideology-relations-panel .branch-open b{overflow-wrap:anywhere}
+.ideology-relations-panel .shade-grid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px}
+.ideology-relations-panel .shade-card{color:var(--ink);min-width:0}
+.ideology-relations-panel .shade-card b{overflow-wrap:anywhere}
+.closest-shade{border-color:var(--accent)!important}
+.ideology-relations-panel .relationship-row{display:flex;justify-content:space-between;align-items:center;width:100%;gap:10px;padding:10px 0;border:0;border-bottom:1px solid var(--line);text-align:left;background:transparent;color:var(--ink);min-height:60px}
+.ideology-relations-panel .relationship-row:last-of-type{border-bottom:0}
+.relationship-copy{display:grid;gap:3px;min-width:0}
+.relationship-copy small{color:var(--sub);font-size:11px;line-height:1.25;overflow-wrap:anywhere}
+.relationship-copy b{font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.relationship-shade{font-size:12px;color:var(--sub);line-height:1.3;overflow-wrap:anywhere}
+.relationship-score{color:var(--accent);font-size:20px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-weight:750;flex-shrink:0}
+.ideology-opposites{border-left:3px solid #a76f65}
+.ideology-allies{border-left:3px solid var(--accent)}
+.ideology-opposites .relationship-score{color:var(--sub)}
+.ideology-relations-panel .relationship-row:hover b{text-decoration:underline}
+.ideology-relations-panel details{margin-top:10px}
+.ideology-relations-panel details li{font-size:13px;overflow-wrap:anywhere}
+.ideology-explore-tree{margin:16px 0}
+.ideology-method-note{font-size:12px;margin:16px 0 0;line-height:1.55}
+.ideology-strategy-link{margin-top:12px}
+.ideology-page-title{margin:9px 0 14px}
+.overview-strategy-link .visual-section-head{margin-bottom:0}
+@media screen and (max-width:780px){
+ .ideology-overall .ideology-tree-path{gap:7px}
+ .ideology-overall .ideology-tree-path>span{font-size:18px;line-height:1}
+ .ideology-overall .ideology-tree-path b{font-size:18px}
+ .ideology-overall .ideology-trait-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ideology-overall .ideology-relations-grid{grid-template-columns:minmax(0,1fr)}
+ .ideology-overall .ideology-relations-panel{padding:12px}
+ .ideology-overall .ideology-relations-panel h3{font-size:17px}
+ .ideology-overall .ideology-relations-panel .ranking-action{min-height:44px}
+ .ideology-overall .ideology-trait{padding:10px}
+ .ideology-overall .ideology-trait strong{font-size:14px}
+ .ideology-overall .ideology-trait.unmeasured-trait strong{font-size:11px}
+ .ideology-overall .ideology-family-spectrum .radial-wrap{max-width:210px}
+ .ideology-overall .ideology-relations-panel .shade-grid{grid-template-columns:minmax(0,1fr)}
+ .ideology-overall .ideology-relations-panel .shade-card{display:grid!important;grid-template-columns:minmax(0,1fr) auto;min-height:68px;gap:4px 8px;align-items:center;padding:11px!important}
+ .ideology-overall .shade-card small{grid-column:1/-1}
+ .ideology-overall .shade-card .rankbar{grid-column:1/-1}
+ .ideology-overall .shade-card strong{grid-column:2;grid-row:2}
+ .ideology-overall .overall-tags span{font-size:11px;padding:5px 8px}
+ .ideology-overall .section-title h3{flex-basis:150px}
+ .ideology-overall .relationship-row{min-height:60px}
+}
