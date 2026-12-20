@@ -1,6 +1,6 @@
 # Poli
 
-A static political-values explorer with 22 core axes, three balanced test lengths (50, 100 or 288), independent international questions, 95 editorial ideological models arranged in seven broad families and branches, and original PolitiScales DBHQ flag and motto logic.
+A static political-values explorer with 22 core axes, three balanced test lengths (118, 164 or 312), independent international questions, 96 editorial ideological models arranged in seven broad families and branches, and original PolitiScales DBHQ flag and motto logic.
 
 ## Run
 Serve the repository root with any static HTTP server. GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
@@ -21,3 +21,6 @@ Thirteen additional dimensions distinguish military aid, direct collective defen
 
 ### Plain-language questionnaire
 All 288 active items have independently edited plain-English formulations and a question-specific explanation or example. The main report consolidates the 36 internal indicators into 22 meaningful core axes, including an essential-supply resilience composite derived from four sector indicators. Detailed policy indicators are used in the supplemental Strategy and Ideal country sections. Quick mode covers the core axes; standard and complete modes additionally sample every policy indicator. Prior question IDs and scoring direction are preserved.
+
+### V8: balanced coverage and institutional preferences
+All three lengths cover 37 policy indicators; the 22 core axes remain unchanged in number. Values-based diplomacy is distinct from democratic solidarity. Separate supplemental indicators cover monarchy, anarchism, technocracy and direct democracy. Results use the closest ideological family’s palette. Imported partial profiles remain partial; result links are portable across updates.

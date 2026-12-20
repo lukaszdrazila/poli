@@ -22,3 +22,19 @@ body:has(.report-mode) header .shell{max-width:1450px}.report-mode .top-result h
 
 /* Plain language question help is always visible, directly beneath the statement. */
 .quizbox .qtext{font-size:clamp(1.35rem,3.8vw,2rem);line-height:1.28;margin-bottom:12px}.question-help{padding:12px 15px;margin:0 0 17px;border-radius:10px;border-left:3px solid #6c948b;background:rgba(95,143,128,.09);text-align:left}.question-help>span{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.065em;font-weight:700;color:var(--sub,#537272);margin-bottom:4px}.question-help p{font-size:14px;line-height:1.48;margin:0;color:var(--ink)}.strategy-details{margin:12px 0}.strategy-details summary{cursor:pointer;font-weight:600}.question-help+div.answers{margin-top:0}@media(max-width:600px){.question-help{padding:10px 12px}.question-help p{font-size:13px}.quizbox .qtext{font-size:1.45rem}}
+
+/* Ideological-family palette: scoped to results, preserving distinct axis & flag colours. */
+.report-mode{--atlas:var(--report-hero);--atlas-deep:var(--report-deep);--green:var(--report-accent);--blue:var(--report-base);--soft:var(--report-soft);--bg:var(--report-bg)}
+.report-mode .atlas-intro{background:var(--report-deep)}
+.report-mode .atlas-main{background:radial-gradient(ellipse at 100% 0%,var(--report-heroTop),transparent 80%),linear-gradient(130deg,var(--report-hero),var(--report-deep))}
+.report-mode .atlas-person,.report-mode .atlas-person .feature-copy,.report-mode .atlas-flag{background:var(--report-deep)}
+.report-mode .report-kicker{color:var(--report-light)}
+.report-mode .rankbar i,.report-mode .trait-track i{background:var(--report-accent)}
+.report-mode .map-legend i{background:linear-gradient(90deg,#f1f1ec,var(--report-base))}
+.report-mode .report-coverage{font-size:12px;color:var(--sub);margin:8px 0 15px}
+.trait-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.trait-track{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:12px 0}.trait-track i{height:100%;display:block;border-radius:8px}.trait-grid small{color:var(--sub)}
+.dark .report-mode{--green:var(--report-light);--soft:var(--report-darkSoft);--bg:#15232c}
+.dark .report-mode .trait-track i,.dark .report-mode .rankbar i{background:var(--report-light)}
+
+.report-mode{--accent:var(--report-accent);--atlas-muted:var(--report-light)}.dark .report-mode{--accent:var(--report-light)}.report-mode .atlas-person .feature-photo,.report-mode .feature-photo.person-photo .initials{background:var(--report-hero)}
