@@ -1,6 +1,6 @@
 # Poli
 
-A static political-values explorer with 22 core axes, three balanced test lengths (118, 164 or 312), independent international questions, 96 editorial ideological models arranged in seven broad families and branches, and original PolitiScales DBHQ flag and motto logic.
+A static political-values explorer with 22 core axes, three balanced test lengths (52, 164 or 240), independent international questions, 96 editorial ideological models arranged in seven broad families and branches, and original PolitiScales DBHQ flag and motto logic.
 
 ## Run
 Serve the repository root with any static HTTP server. GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
@@ -55,3 +55,17 @@ Overview and Ideology now share the same overall ideological map: family, leadin
 - Historical lineage connects the leading family, branch and modeled shade; sources are linked, and editorial shades are distinguished from historical movements.
 - A three-anchor affinity triangle compares the leading shade, nearest other family and most distant shade. Its point uses normalised inverse squared dissimilarity (100 − score, minimum 1). It is a relative illustration rather than an exact spatial embedding or composition percentage.
 - Overlap and differences compare shared broad, measured axes. The three-word motto is calculated by the same deterministic original PolitiScales logic used for the flag, with explanations of each word's measured pole.
+
+### V14: restoring the original PolitiScales themes
+
+All eight legacy axes were compared with the MIT-licensed DBHQ questionnaire and [original axis explanations](https://dbhq.github.io/help/). The active bank now retains concrete topics alongside broader international and strategy dimensions.
+
+- Identity and human nature: Beauvoir's formulation, gender identity and fluidity, biological and cultural influences on gender roles, sexual orientation, and social versus innate explanations. This measures beliefs about origins and stability, not support for legal equality.
+- Social rights and tradition: same-sex marriage and adoption, legal recognition of nonbinary identity, reproductive autonomy, assisted dying and family traditions.
+- Justice: rehabilitation, individual sentencing, alternatives to prison, deterrence, repeat offences and capital punishment. Online anonymity and preventive detention are measured separately in civil liberties.
+- Internationalism: national allegiance, patriotism, political rights of noncitizen residents and the significance of borders. Migration, trade, cultural integration and regional integration remain distinct.
+- Ownership and regulation: private profit, worker ownership, public services, banking, private education, redistribution, minimum wages, employment protections, monopolies and subsidies.
+- Environment and production: climate, biodiversity, consumption, agriculture, fossil fuels, growth and productivity. Genetic engineering, human enhancement and ambitious energy/material research belong in technology rather than automatically implying a preference for production over ecology.
+- Revolution and reform: systemic change, strikes, nonviolent civil disobedience, legal reform, compromise and attitudes to political violence.
+
+The active revision contains 80 new or selected statements across ten existing axes, not more main axes. Quick retains 52 questions, Standard 164, Complete 240. Earlier statement IDs and wordings are preserved for unfinished sessions; imported and saved results are not recalculated. Scores remain descriptive, not scientific classifications. Not every legacy statement was copied: unsupported assumptions and issues with distinct motivations were rephrased or reassigned rather than blindly scoring them as originally written.
