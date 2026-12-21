@@ -195,4 +195,6 @@ const SHADE_CONTEXT={
  "Internationalist state socialism": "It seeks cooperation among socialist states or movements around common economic and political objectives, rather than defining socialist solidarity only within the nation.",
  "Constitutional monarchism": "The monarchy symbolises institutional continuity, but political authority is exercised through elected representatives, law and constitutional constraints."
 };
-function shadeDescription(p){const primary=p.description||IDEO_TEXT[p.name]||"";return [primary,SHADE_CONTEXT[p.name]].filter(Boolean).join(" ");}
+function shadePrimary(p){return p.name==="Radical centrism"?"Radical centrism seeks ambitious political and institutional reform by combining approaches from across the traditional left–right divide.":p.description||IDEO_TEXT[p.name]||"";}
+function shadeDescription(p){return [shadePrimary(p),SHADE_CONTEXT[p.name]].filter(Boolean).join(" ");}
+function shadeIntro(p){const context=SHADE_CONTEXT[p.name]||"";const second=context.match(/^.*?[.!?](?=\s|$)/)?.[0]||context;return [shadePrimary(p),second].filter(Boolean).join(" ");}

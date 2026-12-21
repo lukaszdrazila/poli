@@ -26,7 +26,7 @@ assert.equal((result.overview.match(/class="overview-compare-card"/g)||[]).lengt
 for(const page of [result.overview,result.ideology]){
  assert(!page.includes("Your measured positions bring together"));
  assert(!page.includes("overall-tags"));
- assert(page.indexOf("Historical lineage")<page.indexOf("Your ideological identity"));
+ assert(page.indexOf("historical lineage")>page.indexOf("Your ideological identity"));
  assert(page.includes('class="proximity-group"'));
  assert.equal((page.match(/class="ideology-comparison-card"/g)||[]).length,3);
 }
@@ -40,7 +40,7 @@ assert(Math.abs(result.fixed.weights.reduce((a,b)=>a+b,0)-1)<1e-8);
 assert(result.fixed.marker.every(Number.isFinite));
 assert(result.compare.includes('value="'+result.chosen+'" selected'));
 assert(result.arch.includes("modern-narrative")&&!result.arch.includes("class=\"illustration"));
-assert(result.homeHtml.includes("home-compass-icon"));
+assert(result.homeHtml.includes("home-rectangles"));
 assert(result.partialOverview.includes("Not measured"));
 assert(result.partialOverview.includes("Not enough measured economic"));
 console.log("V15: all 22 bilateral bars, 8 strategy previews, cabinet, history, compare, independent triangle, grouped ideology, missing data and icon pages passed.");

@@ -537,3 +537,6 @@ body:has(.report-mode) header .shell{max-width:1450px}.report-mode .top-result h
  .report-mode .shade-card .shade-tile-description{grid-column:1/-1}
  .overview-axis-title .axis-symbol{width:30px;height:30px;font-size:16px}
 }
+/* Framed full portrait, with the same background as its surrounding card. */
+.report-mode .atlas-person .feature-photo.person-photo,.report-mode .atlas-person .feature-photo.person-photo img,.report-mode .atlas-person .feature-photo.person-photo .initials,.dark .report-mode .atlas-person .feature-photo.person-photo,.dark .report-mode .atlas-person .feature-photo.person-photo img,.dark .report-mode .atlas-person .feature-photo.person-photo .initials{background:var(--report-deep)!important}
+.report-mode .atlas-person .feature-photo.person-photo img{object-fit:contain;object-position:center}
