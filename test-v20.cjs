@@ -1,6 +1,7 @@
 const fs=require("fs"),vm=require("vm"),assert=require("assert");
 const ctx=vm.createContext({console,Math,Date,JSON,esc:String,pct:n=>n+"%",Image:function(){this.addEventListener=()=>{};this.complete=false;this.naturalWidth=0}});
 for(const f of ["questions.js","catalog.js","international.js","ideologies.js","strategy.js","question-copy.js","refinement.js","core.js","flag.js","ideology-context.js","visuals.js"])vm.runInContext(fs.readFileSync(f,"utf8"),ctx);
+for(const f of fs.readdirSync(".").filter(f=>f.endsWith(".js")))new vm.Script(fs.readFileSync(f,"utf8"),{filename:f});
 const data=vm.runInContext(`(()=>{
 const modes=["quick","standard","full"].map(mode=>{const qs=pickQuestions(mode);return {mode,count:qs.length,unique:new Set(qs.map(q=>q.id)).size,traits:[...new Set(qs.filter(q=>q.trait).map(q=>q.trait))]}});
 const toAxis=vec=>Object.fromEntries(Object.entries(vec).map(([k,v])=>[k,v<0?[Math.round(-100*v),0]:[0,Math.round(100*v)]]));
