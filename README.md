@@ -69,3 +69,11 @@ All eight legacy axes were compared with the MIT-licensed DBHQ questionnaire and
 - Revolution and reform: systemic change, strikes, nonviolent civil disobedience, legal reform, compromise and attitudes to political violence.
 
 The active revision contains 80 new or selected statements across ten existing axes, not more main axes. Quick retains 52 questions, Standard 164, Complete 240. Earlier statement IDs and wordings are preserved for unfinished sessions; imported and saved results are not recalculated. Scores remain descriptive, not scientific classifications. Not every legacy statement was copied: unsupported assumptions and issues with distinct motivations were rephrased or reassigned rather than blindly scoring them as originally written.
+
+### V15: overview and report navigation
+
+- A compact compass symbol on the home page and emoji-based archetype/ideal-country panels replace the illustrated sprite sheets in the UI and downloadable atlas. Real portraits and flags remain; portrait letterboxing uses a neutral background.
+- The 22 broad value rows show both poles with their response percentages, neutral share and three-segment bars. Unanswered axes are explicitly marked. Both the classic square compass and a fixed triangular projection are shown, with simple square markers. The triangle maps the same economic/liberty dimensions onto authority, libertarian left and libertarian right, not three independent scores.
+- Ideology starts with the closest shade, family and branch descriptions and historical context. Respondent-specific policy summaries remain in Strategy. The affinity triangle, evidence of overlap/difference, and nearby/distant traditions are grouped; the three named anchors have their evidence in the same cards rather than repeated lists.
+- Overview includes all eight model-based strategy previews (with coverage/missing-data states), a role-specific cabinet, a representative match for each history era, and meaningful comparison cards that open the selected profile in Compare.
+- Question selection, scoring, imported result fragments and original flag/motto logic are unchanged.

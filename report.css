@@ -347,3 +347,135 @@ body:has(.report-mode) header .shell{max-width:1450px}.report-mode .top-result h
  .ideology-comparison-card{padding:12px}
  .ideology-trait-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* V15 — compact illustrated-free report dashboard */
+.hero-graphic{display:grid;place-items:center;min-height:180px;aspect-ratio:1.55;border:1px solid #ffffff20;background:radial-gradient(circle at center,#47607144,transparent 65%),repeating-linear-gradient(0deg,#ffffff09 0 1px,transparent 1px 32px),repeating-linear-gradient(90deg,#ffffff09 0 1px,transparent 1px 32px),#182e3d;border-radius:17px}
+.home-compass-icon{display:grid;place-items:center;width:clamp(100px,16vw,170px);aspect-ratio:1;border:1px solid #ffffff35;border-radius:50%;background:#ffffff0b;box-shadow:0 12px 40px #0002,inset 0 0 0 9px #ffffff08;font-size:clamp(60px,10vw,110px);line-height:1}
+.report-mode .atlas-intro{grid-template-columns:minmax(0,1.8fr) minmax(0,.82fr) minmax(0,.9fr);align-items:stretch}
+.report-mode .atlas-main{justify-content:flex-start;gap:8px}
+.report-mode .atlas-main .shade-description{font-size:15px;line-height:1.55;max-width:70ch;margin:0}
+.report-mode .atlas-main .intro-lineage{margin:8px 0 4px;width:100%}
+.report-mode .intro-lineage h3{color:#e5e9f1;font-size:13px;font-weight:650;margin-bottom:8px;letter-spacing:.015em}
+.report-mode .intro-lineage .ideology-lineage{display:grid;grid-template-columns:1fr;gap:7px}
+.report-mode .intro-lineage .lineage-step{background:#ffffff0b;border:1px solid #ffffff20;padding:11px 13px;border-radius:9px}
+.report-mode .intro-lineage .lineage-step small,.report-mode .intro-lineage .lineage-era{color:#d8e1eb}
+.report-mode .intro-lineage .lineage-step h4{color:#fff;font-size:15px;margin:3px 0;font-weight:700}
+.report-mode .intro-lineage .lineage-step p{color:#e1e6ee;font-size:12px;line-height:1.5;margin:6px 0 0}
+.report-mode .atlas-main .inverse-button{margin-top:5px}
+.report-mode .atlas-person{display:flex;flex-direction:column;justify-content:flex-start;background:var(--report-deep)}
+.report-mode .atlas-person .profile-feature{min-height:0;flex:0 0 auto;overflow:hidden}
+.report-mode .atlas-person .feature-photo{background:#e5e7eb;min-height:165px;height:220px;max-height:220px}
+.report-mode .feature-photo.person-photo,.report-mode .feature-photo.person-photo img,.report-mode .feature-photo.person-photo .initials,.report-mode .atlas-person .feature-photo.person-photo{background:#e5e7eb!important;color:#374151}
+.report-mode .feature-photo.person-photo img{object-fit:contain;object-position:center}
+.dark .report-mode .feature-photo.person-photo,.dark .report-mode .feature-photo.person-photo img,.dark .report-mode .feature-photo.person-photo .initials{background:#353b45!important;color:#e5e7eb}
+.report-mode .atlas-flag{align-self:stretch}
+.report-mode .atlas-flag .flag-card{justify-content:flex-start}
+.report-mode .atlas-person>.text-link{padding:10px 12px;margin:0}
+.report-mode .ideology-intro-card .ideology-page-title{margin:0;box-shadow:none}
+.report-mode .ideology-intro-card .ideology-lineage{grid-template-columns:repeat(2,minmax(0,1fr))}
+.report-mode .ideology-intro-card .ideology-story{margin:18px 0 0}
+.report-mode .ideology-intro-card .ideology-story h3{font-size:18px}
+.modern-narrative{display:flex;align-items:flex-start;gap:13px;padding:20px;min-height:0}
+.modern-narrative .narrative-icon{display:grid;place-items:center;flex:0 0 70px;height:70px;font-size:37px;line-height:1;background:var(--soft);border:1px solid var(--line);border-radius:16px}
+.modern-narrative .narrative-text{padding:0;flex:1;min-width:0}
+.modern-narrative .narrative-text .narrative-label{margin:0 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:.045em;color:var(--sub)}
+.modern-narrative .narrative-text h3{font-size:20px}
+.modern-narrative .narrative-text>small:last-child{color:var(--accent)}
+.narrative-grid .modern-narrative{flex-direction:column}
+.country-ideal .modern-narrative{height:auto;align-self:start;flex-direction:column}
+.overview-axis-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 26px;align-items:start}
+.overview-axis-groups .axis-theme{margin:2px 0 8px;min-width:0;border:1px solid var(--line);border-radius:12px;padding:13px}
+.overview-axis-groups .axis-theme>h3{font-size:14px;color:var(--ink);border-bottom:1px solid var(--line);margin:0 0 5px;padding:0 0 9px}
+.overview-axis-list{display:grid;gap:0}
+.overview-axis{min-width:0;padding:10px 0;border-bottom:1px solid var(--line)}
+.overview-axis:last-child{border-bottom:0;padding-bottom:3px}
+.overview-axis-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.overview-axis-title>b{font-size:13px;line-height:1.2}
+.overview-axis-title>small,.unmeasured-overview-axis>small{font-size:11px;color:var(--sub);white-space:nowrap}
+.overview-poles{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:5px;font-size:12px;color:var(--sub);line-height:1.25}
+.overview-poles span:last-child{text-align:right}
+.overview-poles strong{font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
+.overview-axis .axis-triple{height:9px;min-height:9px;margin:0;border-radius:5px}
+.overview-axis.unmeasured-overview-axis{opacity:.72}
+.unmeasured-overview-axis>small{display:block;margin:4px 0 6px}
+.compass-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.compass-pair>article{min-width:0;border:1px solid var(--line);border-radius:13px;padding:16px}
+.compass-pair>article h3{text-align:center;margin:0 0 13px;font-size:16px}
+.compass-pair .compass-shell{max-width:335px;margin:0 auto}
+.compass-pair .muted{font-size:12px;line-height:1.45;margin:12px 0 0}
+.compass-marker{width:17px;height:17px;border-radius:3px;border:2px solid #fff;background:#243f55;box-shadow:0 2px 5px #0003}
+.political-triangle-svg{display:block;margin:0 auto;width:100%;max-width:350px;height:auto;overflow:visible}
+.political-triangle-svg text{font:650 10px system-ui,sans-serif;fill:var(--ink)}
+.proximity-group{border-top:1px solid var(--line);margin-top:22px;padding-top:20px;min-width:0}
+.proximity-group>h3{font-size:22px}
+.proximity-group .ideology-proximity{padding:0;border:0;background:transparent;margin:12px 0}
+.proximity-group .triangle-layout{grid-template-columns:minmax(190px,.72fr) minmax(0,1.65fr);align-items:start;gap:20px}
+.proximity-group .triangle-plot{position:static;padding:13px;background:var(--soft);border:1px solid var(--line);border-radius:13px;min-width:0}
+.proximity-group .triangle-note{font-size:12px;margin:8px 0 0}
+.proximity-group .ideology-overlap{margin:0}
+.proximity-group .ideology-overlap>h4{margin:0 0 9px;color:var(--ink);font-size:15px}
+.proximity-group .ideology-comparison-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.proximity-group .comparison-card-title>div{flex:1}
+.proximity-group .comparison-card-title .triangle-index{flex:0 0 25px;width:25px;height:25px;align-self:start;display:grid;place-items:center}
+.proximity-group .comparison-card-title h4{font-size:16px}
+.proximity-group .ideology-comparison-card .comparison-link{min-height:35px;font-size:12px}
+.proximity-group .ideology-relations-grid{margin-top:16px}
+.overview-strategy .strategy-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.overview-strategy .strategy-preview-card{min-height:0;display:flex;flex-direction:column;gap:7px;padding:15px;background:var(--paper)}
+.strategy-preview-title{display:flex;justify-content:space-between;align-items:start;gap:8px}
+.strategy-preview-title b{font-size:17px;line-height:1.25}
+.strategy-preview-title strong{font-size:24px;flex-shrink:0}
+.strategy-preview-card p{font-size:13px;color:var(--sub);line-height:1.45;margin:0}
+.strategy-preview-card>span:last-child{margin-top:auto}
+.overview-cabinet-grid,.overview-history-grid,.overview-compare-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cabinet-preview.visual-link{display:flex;align-items:center;text-align:left;gap:10px;min-width:0;width:100%;padding:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px}
+.cabinet-preview .cabinet-preview-photo{width:41px;height:48px;flex:0 0 41px;border-radius:8px}
+.cabinet-preview>div{flex:1;min-width:0;display:grid;gap:3px}
+.cabinet-preview small,.overview-history-era>small{font-size:11px;color:var(--sub)}
+.cabinet-preview b{font-size:13px;line-height:1.2;overflow-wrap:anywhere}
+.cabinet-preview>strong{font-size:15px;color:var(--accent);flex-shrink:0}
+.overview-history-era{border:1px solid var(--line);border-radius:11px;padding:10px;min-width:0}
+.overview-history-era>small{font-weight:650}
+.overview-history-era .visual-row .visual-link{padding:8px 0 0;gap:8px}
+.overview-compare-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0}
+.overview-compare-card .comparison-card-title>div{flex:1}
+.overview-compare-card .compare-preview-photo{width:36px;height:41px;border-radius:6px;flex:0 0 36px}
+.overview-compare-card .compare-preview-photo.symbol-thumb{display:none}
+.overview-compare-card .comparison-card-title h4{font-size:15px}
+.overview-compare-card .comparison-card-title>strong{font-size:19px}
+.overview-compare-card ul{padding:0;list-style:none;margin:0 0 10px;display:grid;gap:8px}
+.overview-compare-card li{font-size:12px;line-height:1.35;display:grid;gap:2px}
+.overview-compare-card li span{color:var(--sub)}
+.overview-compare-card>.text-link{margin-top:auto;text-align:left;min-height:36px}
+@media(min-width:781px) and (max-width:1090px){
+ .report-mode .atlas-intro{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+ .report-mode .atlas-main{grid-column:1/-1}
+ .report-mode .atlas-main .ideology-lineage{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .overview-cabinet-grid,.overview-history-grid,.overview-compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:780px){
+ .hero-graphic{min-height:112px;aspect-ratio:2.5}
+ .home-compass-icon{width:95px;font-size:64px}
+ .report-mode .atlas-intro{grid-template-columns:minmax(0,1fr)}
+ .report-mode .atlas-person{display:block}
+ .report-mode .atlas-person .feature-photo{width:100%;height:100%;min-height:140px;max-height:none;object-fit:contain}
+ .report-mode .atlas-main .intro-lineage .lineage-step{padding:10px}
+ .report-mode .ideology-intro-card .ideology-lineage{grid-template-columns:1fr}
+ .report-mode .overview-axis-groups,.report-mode .compass-pair,.report-mode .overview-strategy .strategy-preview-grid,.report-mode .overview-cabinet-grid,.report-mode .overview-history-grid,.report-mode .overview-compare-grid{grid-template-columns:minmax(0,1fr)}
+ .report-mode .overview-axis-groups{gap:9px}
+ .report-mode .overview-axis-groups .axis-theme{padding:12px}
+ .overview-axis .overview-poles{font-size:12px}
+ .report-mode .compass-pair>article{padding:12px}
+ .report-mode .proximity-group .triangle-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .report-mode .proximity-group .triangle-plot{position:static}
+ .report-mode .modern-narrative,.report-mode .narrative-grid .modern-narrative{flex-direction:row;padding:14px;gap:11px}
+ .modern-narrative .narrative-icon{flex:0 0 49px;width:49px;height:49px;border-radius:11px;font-size:26px}
+ .modern-narrative .narrative-text h3{font-size:18px}
+ .overview-strategy .strategy-preview-card{padding:13px}
+ .report-mode .overview-compare-card .text-link{min-height:44px}
+}
+@media print{
+ .report-mode .proximity-group .triangle-plot{position:static}
+ .political-triangle-svg,.modern-narrative .narrative-icon,.axis-triple{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .overview-axis,.modern-narrative,.ideology-comparison-card,.overview-cabinet-grid>*,.overview-history-era,.overview-compare-card{break-inside:avoid}
+}
