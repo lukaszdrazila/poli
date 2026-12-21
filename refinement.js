@@ -501,7 +501,7 @@ for(const [n,fam] of [["Ecomodernism","Liberalism"],["Conservative environmental
 const DEFINING_AXES={"Green politics":{e:2,p:1.75,m:1.75,f:1.75,v:1.75,q:1.5}};
 
 // V28: redistribution as its own value, measured with graded statements.
-const V28_AXES=[["x","Redistribution","Equal opportunity","Whether taxes and transfers should narrow differences in income and wealth, or whether fair rules and equal chances are enough and unequal outcomes are acceptable."]];
+const V28_AXES=[["x","Redistribution","Market outcomes","Whether taxes and transfers should narrow differences in income and wealth, or whether incomes should mostly stay as the market sets them, with low taxes. Equal opportunity is measured separately as a tag."]];
 AXIS_GROUPS.find(g=>g[1].includes("m"))?.[1].splice(2,0,"x");
 CALIBRATED_TEXT.x={
  0:[["m","Higher incomes should be taxed at clearly higher rates than lower incomes.","Think of progressive income tax brackets."],
@@ -509,7 +509,7 @@ CALIBRATED_TEXT.x={
     ["c","The state should guarantee a minimum income to people who cannot support themselves.","Think of a basic safety net for people unable to work."],
     ["m","Large inheritances and very large fortunes should be taxed heavily.","Think of inheritance tax and a tax on the wealth of the richest households."]],
  1:[["m","Everyone should pay the same income tax rate, whatever they earn.","Think of a flat tax with a tax-free allowance."],
-    ["r","Taxes should not be used to reduce inequality at all; equal rules and equal opportunity are enough.","Unequal outcomes would be accepted as long as everyone plays by the same rules."],
+    ["r","Taxes should not be used to reduce differences in income and wealth at all.","Taxes would only pay for public functions, not for narrowing the gap between rich and poor."],
     ["c","People who work harder or take more risks should be able to earn much more than others.","Think of differences in pay and profit."],
     ["m","Inheritance and wealth taxes should be abolished, because people should be free to keep and pass on what they have earned.","Think of what families can pass on to their children."]]};
 CALIBRATED_KEYS.add("x");
@@ -519,3 +519,8 @@ for(const p of CATALOG)if(p.vector&&Number.isFinite(p.vector.m)&&!Number.isFinit
 for(const [n,x] of [["Minarchism",1],["Anarcho-capitalism",1],["Libertarianism",1],["Third Way",.2],["Social market liberalism",.1],["Ordoliberalism",.4]]){const p=CATALOG.find(q=>q.kind==="ideology"&&q.name===n);if(p)p.vector.x=x}
 // Moderate greens belong to the green family as well.
 for(const n of ["Green social democracy","Green liberalism"]){const p=CATALOG.find(q=>q.kind==="ideology"&&q.name===n);if(p)p.family="Green politics"}
+
+// Equal opportunity is not the opposite of redistribution: it is a separate tag under that value.
+ALL_TRAITS.eqopp=["Equal opportunity","Whether the state should actively equalise starting chances, for example through free education and support for disadvantaged children, independently of redistributing outcomes."];
+V26_QUESTIONS.push(...[[true,"The state should make sure that children from poor families have the same chances in education and work as children from rich families, even if that costs a lot.","Think of free high-quality schooling, early childhood support and scholarships."],
+ [false,"Where people end up in life is mainly their own and their family's responsibility; the state should not try to equalise starting chances.","Think of whether public policy should compensate for disadvantages of birth."]].map(([positive,question,help])=>({v17:true,trait:"eqopp",positive,question,help,answer:0,valuesYes:positive?[{axis:"eqopp",value:3}]:[],valuesNo:positive?[]:[{axis:"eqopp",value:3}]})));
