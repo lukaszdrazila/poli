@@ -328,6 +328,7 @@ const V20_FORM_TEXT={
 };
 V17_QUESTIONS.push(...Object.entries(V20_FORM_TEXT).flatMap(([trait,rows])=>rows.map(([positive,question,help])=>({v17:true,v20:true,trait,positive,question,help,answer:0,valuesYes:positive?[{axis:trait,value:3}]:[],valuesNo:positive?[]:[{axis:trait,value:3}]}))));
 const RETIRED_TRAITS=new Set(["prag","femi","vega","reli","monapower","globalexec"]);
+for(const k of RETIRED_TRAITS)delete ALL_TRAITS[k];
 const GOVERNMENT_TRAITS=["mona","presexec","techgov","directdem","anar","unionforce"];
 
 // A ceremonial crown in a democracy does not change how government works, so these shades become tags rather than ideologies.
