@@ -139,3 +139,4 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - Integration and global institutions have 4 questions in the standard test and 6 in the full test (115 and 186 questions in total).
 - The Federalism tag reads the regional and global values directly (for example Regional federation · Binding global rules), so it matches the ideology.
 - Plainer wording of the cannabis and drug statements.
+- The federal liberal variants (regional, regional-first, multilevel, global) now share one base model and differ only in regional and worldwide integration, and every democratic integrationist model expects unions to form by consent. The ideology name therefore follows the integration answers: regional and worldwide federation gives Multilevel federal liberalism, not Regional federal liberalism.

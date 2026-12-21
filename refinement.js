@@ -487,4 +487,10 @@ const CALIBRATED_KEYS=new Set(Object.keys(CALIBRATED_TEXT));
 const V26_QUESTIONS=Object.entries(CALIBRATED_TEXT).flatMap(([k,poles])=>Object.entries(poles).flatMap(([pole,rows])=>rows.map(([grade,question,help],order)=>{const [yes,no]=GRADE_VALUES[grade],P=Number(pole);return {v26:true,grade,order,question,help,answer:0,valuesYes:[{axis:k+P,value:yes}],valuesNo:[{axis:k+(1-P),value:no}]}})));
 
 // Federal liberal variants share the liberal economic profile, so the regional, worldwide or multilevel choice decides between them.
-for(const n of ["Global federal liberalism","Regional-first federal liberalism","Multilevel federal liberalism"]){const x=CATALOG.find(p=>p.kind==="ideology"&&p.name===n);if(x)Object.assign(x.vector,{p:.8,m:.4})}
+// The federal liberal shades differ from Regional federal liberalism only in how far they integrate regionally and worldwide,
+// so that the integration answers, not unrelated cultural assumptions, decide between them.
+{const base=CATALOG.find(p=>p.kind==="ideology"&&p.name==="Regional federal liberalism");
+ for(const [n,u,a,q,nn] of [["Global federal liberalism",-1,1,-.2,-.6],["Regional-first federal liberalism",1,-1,1,1],["Multilevel federal liberalism",1,1,1,1]]){const x=CATALOG.find(p=>p.kind==="ideology"&&p.name===n);if(x&&base)x.vector={...base.vector,u,a,q,n:nn}}}
+// Every democratic model that supports regional or worldwide integration expects unions to form by consent, so the question on how unions form
+// weighs equally on all of them rather than only on the explicitly federal variants.
+for(const p of CATALOG.filter(p=>p.kind==="ideology"&&(p.vector.d??0)>=.5&&((p.vector.u??0)>.1||(p.vector.a??0)>.1))){const f=FORM_TRAIT_ANCHORS[p.name]??={};if(!("unionforce" in f))f.unionforce=0}

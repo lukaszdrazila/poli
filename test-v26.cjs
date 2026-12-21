@@ -15,4 +15,8 @@ for(const mode of ["standard","full"]){
  assert(!G.fed(eu).includes("World federation"));
  const green=run(cat("Deep green politics"),mode);assert(net(green,"e")<=-85);
 }
+// The federal ideology name must agree with the measured regional and worldwide integration.
+for(const [u,a,name] of [[100,100,"Multilevel federal liberalism"],[100,20,"Regional federal liberalism"]]){
+ const base=G.CATALOG.find(p=>p.name==="Regional federal liberalism").vector,axis=Object.fromEntries(Object.entries(base).map(([k,v])=>[k,v<0?[Math.round(-100*v),0]:[0,Math.round(100*v)]]));
+ axis.u=[0,u];axis.a=[0,a];assert.equal(G.rank({axis,bonus:{unionforce:.58},questionnaire:20},"ideology")[0].name,name)}
 console.log("test-v26 ok");
