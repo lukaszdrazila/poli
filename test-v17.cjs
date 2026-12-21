@@ -23,7 +23,7 @@ for(const [i,m] of v.modes.entries()){
  assert(m.first.includes("s")&&m.first.includes("e")&&m.first.includes("p"));
  assert(!m.statements.some(x=>x.includes("Gender identity is mainly rooted")||x.includes("ordinary electronics even if imports are cheaper")));
 }
-assert.equal(v.modes[1].count,99);
+assert.equal(v.modes[1].count,103);
 const overview=v.overview;
 assert.equal((overview.match(/class="axis-detail overview-axis-card"/g)||[]).length,22);
 assert(overview.includes("preferred-pole")||overview.includes("Balanced"));
@@ -32,8 +32,8 @@ assert(overview.indexOf("Policy strategies")<overview.indexOf("Your ideological 
 assert.equal(v.tabList[2],"strategy");
 for(const html of [overview,v.ideology]){
  assert(!html.includes("class=\"ideology-comparison-card\""));assert(html.includes("Highest-scoring other family"));assert(html.includes("Lowest-scoring family"));
- assert(html.includes("Nuclear energy · 100%"));assert(html.includes("Nuclear deterrence · 100%"));
 }
+assert(overview.includes("Nuclear energy</small>Supports · 100%")&&overview.includes("Nuclear deterrence</small>Supports · 100%"));
 assert(overview.includes(">Equality</text>")&&overview.includes(">Authority</text>")&&overview.includes(">Liberty</text>"));
 assert(!overview.includes("triangle-moderate-labels"));
 assert(v.cabinet.includes("gov-identity"));assert(v.old.includes("Not measured"));assert(!v.old.includes("Nuclear energy ·"));

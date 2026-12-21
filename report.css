@@ -583,3 +583,10 @@ body:has(.report-mode) header .shell{max-width:1450px}.report-mode .top-result h
 .government-form-line span{font-size:12px;color:var(--sub)}
 .intro-trait-tags .government-chip{font-weight:700}
 .low-match-note{font-size:13px;line-height:1.4;border-left:3px solid #d9a13b;padding:6px 10px;margin:8px 0;background:#d9a13b1a;border-radius:0 8px 8px 0}
+/* V21: tags under each value */
+.axis-tags{margin:10px 0 4px}
+.axis-tags .government-form-line{margin:0 0 8px;padding-top:8px}
+.axis-tag-list{display:flex;flex-wrap:wrap;gap:6px}
+.axis-tag{display:inline-flex;flex-direction:column;gap:1px;border:1px solid #0001;background:#00000008;border-radius:9px;padding:5px 9px;font-size:12px;line-height:1.25;font-weight:600;max-width:100%}
+.axis-tag small{font-size:10px;font-weight:500;color:var(--sub);text-transform:uppercase;letter-spacing:.04em}
+.axis-tag-strong{border-color:var(--accent,#4b6b7a);background:color-mix(in srgb,var(--accent,#4b6b7a) 10%,transparent)}

@@ -124,8 +124,8 @@ food:[
 [0,"Food security should mainly rely on diverse commercial suppliers rather than publicly funded reserves.","Consider preparing for major disruptions by spreading supply risks instead of storing large emergency stocks."]
 ],
 consumer:[
-[0,"Ordinary household goods should be sourced commercially when there is no special security risk.","Think of everyday appliances or consumer goods, rather than military equipment or critical infrastructure."],
-[1,"Governments should subsidise local production of ordinary consumer goods even when reliable imported alternatives cost less.","This tests industrial protection for ordinary goods, separately from security-critical supply."]
+[0,"Basic household goods should be sourced commercially when there is no special security risk.","Think of basic everyday goods such as clothing, furniture or household items, rather than electronics, military equipment or critical infrastructure."],
+[1,"Governments should subsidise local production of basic everyday goods even when reliable imported alternatives cost less.","Think of clothing, furniture or household items. This tests industrial protection for basic goods, separately from security-critical supply."]
 ]
 };
 const V17_NEW_TRAITS={
@@ -327,8 +327,10 @@ const V20_FORM_TEXT={
  [true,"Once a larger political union is established, its member territories should not be allowed to leave it.","Answer hypothetically. This concerns holding a union together, not the original decision to form it."]]
 };
 V17_QUESTIONS.push(...Object.entries(V20_FORM_TEXT).flatMap(([trait,rows])=>rows.map(([positive,question,help])=>({v17:true,v20:true,trait,positive,question,help,answer:0,valuesYes:positive?[{axis:trait,value:3}]:[],valuesNo:positive?[]:[{axis:trait,value:3}]}))));
-const RETIRED_TRAITS=new Set(["prag","femi","vega","reli","monapower","globalexec"]);
+const RETIRED_TRAITS=new Set(["prag","reli","monapower","globalexec"]);
 for(const k of RETIRED_TRAITS)delete ALL_TRAITS[k];
+// V21: feminism and animal welfare return as tags under the progressive/conservative and ecology values.
+ALL_TRAITS.femi=["Feminism","Support for active efforts to address gender inequality."];ALL_TRAITS.vega=["Animal welfare","Support for stronger protections for animals, including in farming."];
 const GOVERNMENT_TRAITS=["mona","presexec","techgov","directdem","anar","unionforce"];
 
 // A ceremonial crown in a democracy does not change how government works, so these shades become tags rather than ideologies.

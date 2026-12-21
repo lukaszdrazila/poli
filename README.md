@@ -103,4 +103,8 @@ Hereditary succession, the powers of a monarch, and the accountability of hypoth
 - **Matching.** Overall similarity now combines 70% distance with 30% direction, so mildly held positions are no longer all matched to the most moderate model, person or party. Unusual combinations with a weak best match show a note. Absolute and theocratic monarchy now differ on religious authority.
 - **References.** Countries and historical regimes record whether they are monarchies. Saudi Arabia, Morocco, Iran, France under Louis XIV and Prussia under Frederick the Great were added. Recommended reading grows from 25 to 58 books.
 - The Ideal country section was removed.
+
+### V21: tags under each value
+
+The fifteen detailed policy indicators that were previously visible only inside Strategy, the government-form preferences, nuclear deterrence, nuclear energy, and the restored feminism and animal-welfare statements now appear as tags under the core value they refine (for example military aid and regime change under intervention, the four supply sectors under strategic resilience, monarchy and executive type under political institutions). The separate additional-tags panel was removed. The 22 core values stay, because each is a broad dimension used in matching. Question counts: Quick 51, Standard 103, Complete 174.
 - Question counts: Quick 51, Standard 99, Complete 170.
