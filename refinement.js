@@ -428,4 +428,12 @@ const V24_TEXT={
  p:[[1,"Private companies should be free to develop and profit from new frontiers such as asteroid mining, deep-sea mining or commercial space travel.","Think of whether private capital rather than the state should lead the exploitation of new resources."],
     [0,"Natural resources such as oil, minerals and water should belong to the public rather than being exploited mainly for private profit.","Consider ownership and who receives the profits, not only regulation."]]
 };
+V24_TEXT.p.push(
+ [0,"The state should own companies in strategic sectors such as energy, transport and telecommunications.","Consider ownership, not only regulation of privately owned companies."],
+ [1,"State-owned companies should be sold to private investors unless they do a task that private firms clearly cannot.","Think of privatisation as the default for firms that compete in ordinary markets."]);
+V24_TEXT.m=[
+ [0,"Health care, education and pensions should be provided mainly by the state and paid for from taxes.","Consider who should run and fund these services."],
+ [1,"Health care, education and pensions should be provided mainly by private providers, with the state limited to a basic safety net.","Consider who should run and fund these services."],
+ [0,"A tax on very large fortunes is justified to limit extreme inequality.","Think of an annual or one-off tax on the wealth of the richest households."],
+ [1,"Taxes on wealth and inheritance should be abolished or kept very low, because they punish saving and investment.","Think of whether the state should tax what people have saved and passed on."]];
 const V24_QUESTIONS=Object.entries(V24_TEXT).flatMap(([k,rows])=>rows.map(([pole,question,help])=>({v24:true,question,help,answer:0,valuesYes:[{axis:k+pole,value:3}],valuesNo:[{axis:k+(1-pole),value:3}]})));

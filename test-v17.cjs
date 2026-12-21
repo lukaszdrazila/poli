@@ -17,7 +17,7 @@ const tri=politicalTriangleModel(), tabList=tabs.map(t=>t[0]),old={axis:{d:[0,10
 return {modes,overview,ideology,cabinet,axes,tri,tabList,old:app.innerHTML};
 })()`,ctx);
 for(const [i,m] of v.modes.entries()){
- assert.equal(m.count,m.total);assert.equal(m.unique,m.count);assert(m.help&&m.balance);assert.equal(m.main,22);
+ assert.equal(m.count,m.total);assert.equal(m.unique,m.count);assert(m.help&&m.balance);assert.equal(m.main,21);
  assert.equal(m.axes,i===0?24:37);assert.equal(m.bonus.nuclearweapons,1);assert.equal(m.bonus.nuclearenergy,1);
  assert(m.statements.some(x=>x.includes("Same-sex couples")));assert(m.statements.some(x=>x.includes("environmental")));
  assert(m.first.includes("s")&&m.first.includes("e")&&m.first.includes("p"));
@@ -25,7 +25,7 @@ for(const [i,m] of v.modes.entries()){
 }
 assert.equal(v.modes[1].count,111);
 const overview=v.overview;
-assert.equal((overview.match(/class="axis-detail overview-axis-card"/g)||[]).length,22);
+assert.equal((overview.match(/class="axis-detail overview-axis-card"/g)||[]).length,21);
 assert(overview.includes("preferred-pole")||overview.includes("Balanced"));
 assert(overview.indexOf("Your values")<overview.indexOf("Policy strategies"));
 assert(overview.indexOf("Policy strategies")<overview.indexOf("Your ideological identity"));
@@ -38,4 +38,4 @@ assert(overview.includes(">Equality</text>")&&overview.includes(">Authority</tex
 assert(!overview.includes("triangle-moderate-labels"));
 assert(v.cabinet.includes("gov-identity"));assert(v.old.includes("Not measured"));assert(!v.old.includes("Nuclear energy ·"));
 assert(v.tri.weights.every(x=>Number.isFinite(x)));
-console.log("V17 passed: "+v.modes.map(m=>m.mode+" "+m.count).join(", ")+"; all 22 axes, policy coverage, balanced pairs, independent traits, relationship blocks and value cards.");
+console.log("V17 passed: "+v.modes.map(m=>m.mode+" "+m.count).join(", ")+"; all 21 axes, policy coverage, balanced pairs, independent traits, relationship blocks and value cards.");

@@ -1,5 +1,6 @@
 /* Independent visual report and interpretive models. No 12Axes code or assets. */
 const AX_META={
+ trade:["Trade and supply security","Open markets: prices and sourcing are left to competitive markets, with cross-border trade as free as possible.","Strategic autonomy: protect domestic industry and secure essential supplies of defence, technology, energy, food and basic goods even at some cost. This is a combined tendency; sector preferences appear as tags.","#548eb5","↔"],
  resilience:["Strategic supply resilience","Rely more on competitive markets for essential supplies.","Maintain secure and diversified access to essential defence, critical technology, energy and basic food supplies. This is a combined tendency; sector preferences can differ.","#6f8b86","▦"],
  ...STRATEGY_META,
  ideodip:DIPLOMACY_META,
@@ -402,20 +403,23 @@ function traitTagPanel(r=result,compact=false){
 // V21: detailed indicators and preferences shown as tags under the core value they belong to.
 const AXIS_TAGS={
  d:[["t","mona","Monarchy",["Republic","Monarchy"]],["t","presexec","Executive",["Parliamentary","Presidential"]],["t","techgov","Technocracy"],["t","directdem","Direct democracy"],["t","anar","Anarchism"]],
- s:[["c","ss","Same-sex couples"],["t","x_gendrec","Legal gender change",["Not allowed","Allowed"]],["t","transsport","Trans women in women's sport",["Not allowed","Allowed"]],["t","x_abortion","Abortion",["Restricted","Legal"]],["t","x_assisted","Assisted dying",["Oppose","Allow"]],["t","femi","Gender-equality policy",["Formal equality is enough","Active policy"]]],
+ s:[["c","ss","Same-sex couples"],["m",["x_gendrec","transsport"],"Trans rights",["Restrict","Support"]],["t","x_abortion","Abortion",["Restricted","Legal"]],["t","x_assisted","Assisted dying",["Oppose","Allow"]],["t","femi","Gender equality",["Roles may differ","Equal in principle"]]],
  l:[["t","cannabis","Cannabis",["Keep illegal","Legalise"]],["t","drugdecrim","Drug possession",["Criminal offence","Health issue"]]],
  i:[["a","h","Official language"]],
- w:[["a","depend","Authoritarian suppliers"],["a","source","Secure supply"],["a","consumer","Basic goods"]],
+ trade:[["a","depend","Authoritarian suppliers"],["a","source","Secure supply"],["a","consumer","Basic goods"],["a","defindustry","Defence industry"],["a","criticaltech","Critical technology"],["a","energy","Energy"],["a","food","Staple food"]],
  e:[["t","vega","Animal-welfare rules",["Affordability first","Stricter rules"]],["t","nuclearenergy","Nuclear energy"]],
- resilience:[["a","defindustry","Defence industry"],["a","criticaltech","Critical technology"],["a","energy","Energy"],["a","food","Staple food"]],
- u:[["a","n","Foreign policy"],["t","unionforce","How unions form",["By consent","By force"]]],
+ u:[["f","fed","Federalism"],["a","n","Foreign policy"]],
+ a:[["f","fed","Federalism"]],
  ideodip:[["a","dem","Democracy abroad"],["a","sanction","Sanctions"]],
  f:[["a","q","Defence"],["t","nuclearweapons","Nuclear deterrence"]],
  v:[["a","aid","Military aid"],["a","defend","Defending an attacked country"],["a","regime","Regime change"],["a","interest","National-interest force"]]
 };
+function federalismLabel(r){if(!r.axis?.u&&!r.axis?.a)return null;let top;try{top=strategyRank(r,integrationDoctrine)[0]}catch(e){return null}if(!top)return null;const f=r.bonus?.unionforce;return top.name+(Number.isFinite(f)&&f>=.67?" · by force":Number.isFinite(f)&&f<=.33?" · by consent":"")}
 function sameSexLabel(r){const c=r.bonus?.sscrim,m=r.bonus?.x_ssm,f=Number.isFinite;if(!f(c)&&!f(m))return null;if(f(c)&&c>=.67)return "Criminalise";if(f(m)&&m>=.67)return "Marriage and adoption";if(f(m)&&m<=.33)return f(c)&&c<=.33?"Legal, without marriage":"No marriage";if(f(m))return "Partial rights";return c<=.33?"Not a crime":"Mixed"}
 function axisTagChip([type,k,name,poles],r=result){
  if(type==="c"){const label=k==="ss"?sameSexLabel(r):null;return label?'<span class="axis-tag axis-tag-strong" title="Combines marriage and adoption statements with the separate question on criminalisation."><small>'+esc(name)+'</small>'+esc(label)+'</span>':""}
+ if(type==="f"){const label=federalismLabel(r);return label?'<span class="axis-tag axis-tag-strong" title="Combines regional and worldwide integration with whether unions form by consent or by force."><small>'+esc(name)+'</small>'+esc(label)+'</span>':""}
+ if(type==="m"){const vs=k.map(x=>r.bonus?.[x]).filter(Number.isFinite);if(!vs.length)return "";const v=vs.reduce((x,y)=>x+y,0)/vs.length,word=v>=.67?poles[1]:v<=.33?poles[0]:"Mixed";return '<span class="axis-tag '+(v>=.67||v<=.33?"axis-tag-strong":"")+'" title="Combines legal gender change and trans women in women\'s sport."><small>'+esc(name)+'</small>'+esc(word)+' · '+pct((v<.5?1-v:v)*100)+'</span>'}
  if(type==="a"){const pair=r.axis?.[k],ax=AXES.find(x=>x[0]===k);if(!pair||!ax)return "";const [l,p]=pair,net=p-l;const word=Math.abs(net)<8?"Balanced":ax[net>0?2:1];return '<span class="axis-tag" title="'+esc(ax[1]+" / "+ax[2])+'"><small>'+esc(name)+'</small>'+esc(word)+(Math.abs(net)>=8?' · '+pct(Math.max(l,p)):"")+'</span>'}
  const v=r.bonus?.[k];if(!Number.isFinite(v))return "";const word=poles?(v>=.67?poles[1]:v<=.33?poles[0]:"Mixed"):(v>=.67?"Supports":v<=.33?"Opposes":"Mixed");
  return '<span class="axis-tag '+(v>=.67||(poles&&v<=.33)?"axis-tag-strong":"")+'" title="'+esc((ALL_TRAITS[k]||[name,name])[1])+'"><small>'+esc(name)+'</small>'+esc(word)+' · '+pct((poles&&v<.5?1-v:v)*100)+'</span>';
@@ -479,7 +483,7 @@ const LAYER_SIGNALS={
  p:["collective ownership","private enterprise"],m:["active market regulation","market autonomy"],w:["ordinary trade protection","open trade"],e:["ecological limits","productive growth"],k:["technology precaution","technological innovation"],
  i:["shared civic culture","cultural pluralism"],o:["selective admission","open legal migration"],s:["socially progressive rights and norms","traditional social norms"],r:["religious public institutions","secular institutions"],h:["language heritage","functional official-language choice"],
  b:["international solidarity","national priority"],u:["sovereign cooperation","binding regional integration"],a:["voluntary global cooperation","binding global institutions"],q:["separate national defence","integrated allied defence"],n:["independent diplomacy","shared regional diplomacy"],
- f:["military restraint","defence readiness"],v:["restraint in overseas combat","willingness to intervene abroad"],ideodip:["regime-neutral diplomacy","values-based diplomacy"],dem:["limited democratic conditionality","democratic solidarity"],aid:["restraint in military aid","military aid to attacked countries"],defend:["restraint in foreign combat","collective self-defence abroad"],depend:["regime-neutral sourcing","reduced authoritarian dependence"],source:["trusted-partner capacity","domestic capacity"],resilience:["market-led essential supplies","strategic supply resilience"],
+ f:["military restraint","defence readiness"],v:["restraint in overseas combat","willingness to intervene abroad"],ideodip:["regime-neutral diplomacy","values-based diplomacy"],dem:["limited democratic conditionality","democratic solidarity"],aid:["restraint in military aid","military aid to attacked countries"],defend:["restraint in foreign combat","collective self-defence abroad"],depend:["regime-neutral sourcing","reduced authoritarian dependence"],source:["trusted-partner capacity","domestic capacity"],resilience:["market-led essential supplies","strategic supply resilience"],trade:["open markets and free trade","strategic autonomy and supply security"],
  j:["rehabilitative justice","punitive justice"],c:["socially shaped identity and traits","stable or innate identity and traits"]
 };
 const IDENTITY_LAYERS=[

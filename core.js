@@ -11,20 +11,21 @@ const BANK=[...questions,...EXTRA_QUESTIONS,...INTERNATIONAL_QUESTIONS,...STRATE
 const MAIN_GROUPS=[
  ["Government & institutions",["d","g","t","l"]],
  ["Justice, society & identity",["j","c","s","r","i","o"]],
- ["Economy, trade & development",["p","m","w","e","k","resilience"]],
+ ["Economy, trade & development",["p","m","trade","e","k"]],
  ["International outlook & cooperation",["b","u","a","ideodip"]],
  ["Defence & military intervention",["f","v"]]
 ];
 const RESILIENCE_AXES=["defindustry","criticaltech","energy","food"];
 const RESILIENCE_AXIS=["resilience","Market-led supply","Strategic resilience","Security of essential supplies across defence, critical technology, energy and food."];
-function mainAxisSpec(k){return k==="resilience"?RESILIENCE_AXIS:AXES.find(a=>a[0]===k)}
+const TRADE_AXIS=["trade","Open markets","Strategic autonomy","Free trade and market-led supply, against protection and secure supply of defence, critical technology, energy, food and basic goods."];
+function mainAxisSpec(k){return k==="trade"?TRADE_AXIS:k==="resilience"?RESILIENCE_AXIS:AXES.find(a=>a[0]===k)}
 const MAIN_AXES=MAIN_GROUPS.flatMap(([,keys])=>keys.map(mainAxisSpec));
-function mainPair(r,k){if(k!=="resilience"&&!(k==="v"&&r?.questionnaire>=9))return r?.axis?.[k];const keys=k==="v"?["v","defend","regime","interest"]:RESILIENCE_AXES;const pairs=keys.map(k=>r?.axis?.[k]).filter(x=>Array.isArray(x));if(pairs.length<2)return undefined;let l=Math.round(pairs.reduce((s,x)=>s+x[0],0)/pairs.length),p=Math.round(pairs.reduce((s,x)=>s+x[1],0)/pairs.length);if(l+p>100)p=100-l;return [l,p]}
+function mainPair(r,k){if(k==="trade"){const w=r?.axis?.w,rs=mainPair(r,"resilience"),pairs=[w?[w[1],w[0]]:null,rs].filter(Boolean);if(!pairs.length)return undefined;let l=Math.round(pairs.reduce((s,x)=>s+x[0],0)/pairs.length),p=Math.round(pairs.reduce((s,x)=>s+x[1],0)/pairs.length);if(l+p>100)p=100-l;return [l,p]}if(k!=="resilience"&&!(k==="v"&&r?.questionnaire>=9))return r?.axis?.[k];const keys=k==="v"?["v","defend","regime","interest"]:RESILIENCE_AXES;const pairs=keys.map(k=>r?.axis?.[k]).filter(x=>Array.isArray(x));if(pairs.length<2)return undefined;let l=Math.round(pairs.reduce((s,x)=>s+x[0],0)/pairs.length),p=Math.round(pairs.reduce((s,x)=>s+x[1],0)/pairs.length);if(l+p>100)p=100-l;return [l,p]}
 const measuredMain=r=>MAIN_AXES.filter(a=>mainPair(r,a[0]));
 // More weight for foundational political and social issues, fewer near-duplicate policy scenarios.
-const QUICK_DIRECT=new Set(MAIN_AXES.map(a=>a[0]).filter(k=>k!=="v"&&k!=="resilience"));
+const QUICK_DIRECT=new Set([...MAIN_AXES.map(a=>a[0]).filter(k=>k!=="v"&&k!=="resilience"&&k!=="trade"),"w"]);
 const QUICK_COMPONENTS={v:1,defend:1,defindustry:1,food:1};
-const CORE_DEPTH={c:[4,6],j:[4,6],s:[6,8],b:[4,6],p:[6,8],m:[4,6],e:[4,6],t:[4,6],d:[4,6],l:[4,4],r:[4,6]};
+const CORE_DEPTH={c:[4,6],j:[4,6],s:[4,6],b:[4,6],p:[6,8],m:[6,8],e:[4,6],t:[4,6],d:[4,6],l:[4,4],r:[4,6]};
 const V17_SINGLE_POLES={...QUICK_COMPONENTS,q:1,n:1,h:1,aid:1,dem:1,regime:0,interest:0,sanction:1,depend:1,source:1,criticaltech:1,energy:1,consumer:0};
 function questionCount(k,mode){if(mode==="quick")return QUICK_DIRECT.has(k)?2:Object.hasOwn(QUICK_COMPONENTS,k)?1:0;if(QUICK_DIRECT.has(k))return (CORE_DEPTH[k]||[2,4])[mode==="standard"?0:1];return mode==="standard"?1:2}
 function traitQuestionCount(k,mode){if(typeof RETIRED_TRAITS!=="undefined"&&RETIRED_TRAITS.has(k))return 0;if(k==="presexec")return mode==="quick"?1:mode==="standard"?2:4;if(k==="unionforce")return mode==="quick"?0:mode==="standard"?2:4;if(["sscrim","transsport","cannabis","drugdecrim"].includes(k))return mode==="quick"?1:2;const core=Object.hasOwn(INSTITUTIONAL_TRAITS,k)||k==="nuclearweapons"||k==="nuclearenergy";return mode==="quick"?(core?1:0):mode==="standard"||!core?2:4}
