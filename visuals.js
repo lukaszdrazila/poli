@@ -409,12 +409,15 @@ const AXIS_TAGS={
  trade:[["a","w","Traditional protection"],["a","depend","Authoritarian suppliers"],["a","source","Secure supply"],["a","consumer","Basic goods"],["a","defindustry","Defence industry"],["a","criticaltech","Critical technology"],["a","energy","Energy"],["a","food","Staple food"]],
  e:[["t","vega","Animal-welfare rules",["Affordability first","Stricter rules"]],["t","nuclearenergy","Nuclear energy"]],
  u:[["f","fed","Federalism"],["a","n","Foreign policy"]],
- a:[["f","fed","Federalism"]],
  ideodip:[["a","dem","Democracy abroad"],["a","sanction","Sanctions"]],
  f:[["a","q","Defence"],["t","nuclearweapons","Nuclear deterrence"]],
  v:[["a","aid","Military aid"],["a","defend","Defending an attacked country"],["a","regime","Regime change"],["a","interest","National-interest force"]]
 };
-function federalismLabel(r){if(!r.axis?.u&&!r.axis?.a)return null;let top;try{top=strategyRank(r,integrationDoctrine)[0]}catch(e){return null}if(!top)return null;const f=r.bonus?.unionforce;return top.name+(Number.isFinite(f)&&f>=.67?" · by force":Number.isFinite(f)&&f<=.33?" · by consent":"")}
+function federalismLabel(r){const net=k=>{const x=r.axis?.[k];return x?(x[1]-x[0])/100:null},u=net("u"),g=net("a");if(u===null&&g===null)return null;
+ const reg=u===null?null:u>=.5?"Regional federation":u>=.2?"Binding regional union":u<=-.2?"Regional cooperation by treaty":"Mixed on regional union";
+ const glo=g===null?null:g>=.5?"World federation":g>=.2?"Binding global rules":g<=-.2?"Global cooperation by consent":"Mixed on global institutions";
+ const f=r.bonus?.unionforce,how=Number.isFinite(f)&&(u>=.2||g>=.2)?(f>=.67?" · by force":f<=.33?" · by consent":""):"";
+ return [reg,glo].filter(Boolean).join(" · ")+how}
 function sameSexLabel(r){const c=r.bonus?.sscrim,m=r.bonus?.x_ssm,f=Number.isFinite;if(!f(c)&&!f(m))return null;if(f(c)&&c>=.67)return "Criminalise";if(f(m)&&m>=.67)return "Marriage and adoption";if(f(m)&&m<=.33)return f(c)&&c<=.33?"Legal, without marriage":"No marriage";if(f(m))return "Partial rights";return c<=.33?"Not a crime":"Mixed"}
 function axisTagChip([type,k,name,poles],r=result){
  if(type==="c"){const label=k==="ss"?sameSexLabel(r):null;return label?'<span class="axis-tag axis-tag-strong" title="Combines marriage and adoption statements with the separate question on criminalisation."><small>'+esc(name)+'</small>'+esc(label)+'</span>':""}

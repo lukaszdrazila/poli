@@ -132,3 +132,10 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - More economics: public against private provision of health, education and pensions, a tax on large fortunes, and state ownership in strategic sectors. The standard test uses 6 questions each for ownership and regulation, and fewer on social issues.
 - One Trans rights tag combines legal gender change and women's sport.
 - A Federalism tag under Integration and Global institutions reads the integration doctrine, for example Multilevel, Regional-first or Global-first federalism, with by consent or by force.
+
+## V26 (21/12/2026)
+- Graded statements on ownership, regulation, ecology, civil liberties and regional and worldwide integration. Each statement is radical, moderate or widely shared. Agreeing with a widely shared statement counts little and disagreeing with it counts a lot. For radical statements it is the reverse. Both poles use the same sequence, so agreeing with everything stays neutral.
+- New radical statements let communists, libertarians, deep greens, sovereigntists and world federalists express their position: abolition of private ownership of firms and land, economic planning, a minimal state, wholesale privatisation, degrowth, scrapping environmental rules, censorship against unrestricted speech, leaving binding unions, regional and world federation.
+- Integration and global institutions have 4 questions in the standard test and 6 in the full test (115 and 186 questions in total).
+- The Federalism tag reads the regional and global values directly (for example Regional federation · Binding global rules), so it matches the ideology.
+- Plainer wording of the cannabis and drug statements.

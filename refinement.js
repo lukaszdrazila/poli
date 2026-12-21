@@ -149,7 +149,7 @@ const V17_TRAIT_TEXT={
  [true,"Nuclear energy should have a role in reducing emissions and ensuring reliable electricity.","Consider its role alongside renewables and other power sources."],
  [false,"The long-term risks and costs of nuclear power generally outweigh its benefits.","Think of waste, safety and construction costs compared with alternative energy sources."]],
  prag:[[true,"A policy that works should be adopted even if it conflicts with my usual ideology.","Think of evidence and results rather than absolute consistency."],[false,"Political principles should not be compromised merely because another policy may be more convenient.","Think of commitments that remain important even under practical pressure."]],
- femi:[[true,"Women and men should have exactly the same legal rights and duties in every area of law, including family, property and inheritance.","Answer about what the law should be in principle, whatever it is in your country today."],[false,"Some roles in family and public life are better reserved for men or for women because of natural differences.","Answer about what you think is right in principle, not about what is common where you live."]],
+ femi:[[true,"Women and men should have exactly the same legal rights and duties in every area of law, including family, property and inheritance.","Answer about what you think the law should be."],[false,"Some roles in family and public life are better reserved for men or for women because of natural differences.","Think of roles such as leading the family, military combat or religious office."]],
  vega:[[true,"Animal welfare should justify stricter rules on farming and industrial use of animals.","Consider meaningful restrictions to prevent unnecessary suffering."],[false,"Animal welfare rules should not significantly increase the cost of ordinary food production.","Consider the trade-off between additional protections and affordability."]],
  reli:[[true,"Spreading my religious beliefs to others is an important social goal.","This concerns religious outreach, not coercion or a requirement to have religious beliefs."],[false,"Religious beliefs should mainly be a private matter rather than a social mission.","Consider organised religious outreach as a goal in itself."]]
 };
@@ -386,10 +386,10 @@ const V22_TAG_TEXT={
   [false,"Consenting adults should never face prosecution because of a same-sex relationship.","This concerns criminal law only, separately from marriage or adoption rights."]],
  transsport:[[true,"Transgender women should be able to compete in women's sports categories.","Think of competitive sport, where eligibility rules may differ between amateur and elite levels."],
   [false,"Women's sports categories should be reserved for people who were born female.","Consider fairness and inclusion in competitive sport."]],
- cannabis:[[true,"Adults should be allowed by law to buy and use cannabis, whatever the law in my country is today.","Answer about what the law should be, not about what it currently is. Think of a licensed and taxed market with age limits, similar to alcohol."],
-  [false,"Recreational cannabis should be prohibited by law for adults, whatever the law in my country is today.","Answer about what the law should be, not about what it currently is. This concerns recreational use, not medical cannabis."]],
- drugdecrim:[[true,"Possessing a small amount of any drug for personal use should be treated as a health issue and not as a crime, whatever the law is today.","Dealing and trafficking would remain criminal. This concerns personal possession only."],
-  [false,"Possessing a small amount of an illegal drug for personal use should be punishable by law, whatever the law is today.","Think of possession for personal use, not dealing or trafficking."]]
+ cannabis:[[true,"Adults should be legally allowed to buy and use cannabis.","Answer about what you think the law should be. Think of a licensed and taxed market with age limits, similar to alcohol."],
+  [false,"Recreational cannabis use by adults should be banned by law.","Answer about what you think the law should be. This concerns recreational use, not medical cannabis."]],
+ drugdecrim:[[true,"Possessing a small amount of any drug for personal use should be treated as a health issue, not a crime.","Dealing and trafficking would remain criminal. This concerns personal possession only."],
+  [false,"Possessing a small amount of an illegal drug for personal use should be a criminal offence.","Think of possession for personal use, not dealing or trafficking."]]
 };
 V17_QUESTIONS.push(...Object.entries(V22_TAG_TEXT).flatMap(([trait,rows])=>rows.map(([positive,question,help])=>({v17:true,v22:true,trait,positive,question,help,answer:0,valuesYes:positive?[{axis:trait,value:3}]:[],valuesNo:positive?[]:[{axis:trait,value:3}]}))));
 // Tags derived from answers to existing statements on the progressive/conservative value, with the direction in which agreement counts.
@@ -437,3 +437,54 @@ V24_TEXT.m=[
  [0,"A tax on very large fortunes is justified to limit extreme inequality.","Think of an annual or one-off tax on the wealth of the richest households."],
  [1,"Taxes on wealth and inheritance should be abolished or kept very low, because they punish saving and investment.","Think of whether the state should tax what people have saved and passed on."]];
 const V24_QUESTIONS=Object.entries(V24_TEXT).flatMap(([k,rows])=>rows.map(([pole,question,help])=>({v24:true,question,help,answer:0,valuesYes:[{axis:k+pole,value:3}],valuesNo:[{axis:k+(1-pole),value:3}]})));
+
+
+// V26: statements graded by how radical they are. Agreeing with a widely shared statement says little, disagreeing with it says a lot;
+// for a radical statement it is the other way round. Each pole uses the same sequence of grades, so agreeing with everything stays neutral.
+// Grades: r radical (agree 3, disagree 1), m moderate (2, 2), c consensus (agree 1, disagree 3). Order: what quick, standard and full tests take first.
+const GRADE_VALUES={r:[3,1],m:[2,2],c:[1,3]};
+const CALIBRATED_TEXT={
+ p:{0:[["m","The state should own companies in strategic sectors such as energy, transport and telecommunications.","Consider ownership, not only regulation of privately owned companies."],
+       ["r","Private ownership of factories, land and large companies should be abolished in favour of common or state ownership.","Personal belongings such as a home or a car would remain private."],
+       ["m","Workers or communities should jointly own a large share of major businesses.","Think of cooperatives or employee ownership rather than state ownership."],
+       ["c","Natural resources such as oil, minerals and water should belong to the public rather than being exploited mainly for private profit.","Consider ownership and who receives the profits, not only regulation."]],
+    1:[["m","State-owned companies should be sold to private investors unless they do a task that private firms clearly cannot.","Think of privatisation as the default for firms that compete in ordinary markets."],
+       ["r","Almost everything the state owns today, including railways, utilities, hospitals and public broadcasters, should be sold to private owners.","Consider a state that keeps only the functions no private owner could perform."],
+       ["m","Private companies should be free to develop and profit from new frontiers such as asteroid mining, deep-sea mining or commercial space travel.","Think of whether private capital rather than the state should lead the exploitation of new resources."],
+       ["c","Most businesses should be privately owned.","Think of ordinary shops, factories and service firms."]]},
+ m:{0:[["m","Health care, education and pensions should be provided mainly by the state and paid for from taxes.","Consider who should run and fund these services."],
+       ["r","The main decisions about what is produced and at what prices should be planned by the state or by workers' councils rather than left to markets.","Think of economic planning replacing markets in most sectors, not only in emergencies."],
+       ["c","A legal minimum wage should ensure a reasonable standard of living for full-time workers.","Think of a wage floor set by law."],
+       ["m","A tax on very large fortunes is justified to limit extreme inequality.","Think of an annual or one-off tax on the wealth of the richest households."]],
+    1:[["m","Health care, education and pensions should be provided mainly by private providers, with the state limited to a basic safety net.","Consider who should run and fund these services."],
+       ["r","Taxes should fund only a minimal state: courts, police, defence and little else.","Public health care, schools and pensions would be left to private choice and charity."],
+       ["c","In competitive markets, prices should usually be set by buyers and sellers rather than the government.","Think of ordinary goods and services, not emergencies."],
+       ["m","Taxes on wealth and inheritance should be abolished or kept very low, because they punish saving and investment.","Think of whether the state should tax what people have saved and passed on."]]},
+ e:{0:[["m","Slower economic growth is an acceptable price for reducing serious environmental damage.","Think of real trade-offs, such as fewer new industrial projects."],
+       ["r","Rich countries should deliberately stop economic growth, and even shrink their economies, to stay within ecological limits.","This is the idea of degrowth: lower production and consumption by design."],
+       ["c","Polluting industries should pay the full cost of cleaning up their environmental damage.","Think of the polluter pays principle."]],
+    1:[["m","Raising living standards and economic output should usually take priority when they conflict with ambitious environmental targets.","Think of real trade-offs, such as delaying a climate target to protect jobs."],
+       ["r","Most environmental regulations should be scrapped, because economic growth matters more than environmental protection.","Think of removing rather than adjusting rules."],
+       ["c","Governments should permit continued use of fossil fuels where rapid replacement would seriously harm the economy.","Think of a gradual rather than an abrupt transition."]]},
+ l:{0:[["m","Authorities should be able to monitor private communications without prior independent approval when they suspect a security threat.","Think of intelligence and police surveillance without a judge's prior consent."],
+       ["r","The state should be able to censor media and ban political groups it considers a threat to national stability.","This concerns peaceful groups and media, not those planning violence."]],
+    1:[["m","Government surveillance should require strict legal rules and independent approval.","Think of a judge or independent body approving surveillance in advance."],
+       ["r","The state should have no power to restrict peaceful speech, assembly or private communication, even during a security crisis.","Violence and direct threats would remain illegal."]]},
+ u:{0:[["m","Regional organisations should cooperate through treaties rather than have their own binding lawmaking powers.","Think of a region such as Europe, Southeast Asia or Africa."],
+       ["r","My country should leave any regional union that makes decisions binding on its members.","Ordinary treaties and trade agreements would remain possible."],
+       ["c","Independent countries in a region should remain politically separate rather than merge into a single regional state.","Think of a full merger with one government, not cooperation."]],
+    1:[["m","A regional political union should be able to make binding decisions in its agreed areas without every member government approving each decision.","Think of majority voting among member countries."],
+       ["r","I would support a regional federation in which independent countries share a common constitutional government.","Think of a federal state for the region with its own elected government."],
+       ["c","Countries in a region should coordinate closely on trade, infrastructure and security.","Coordination does not require a shared government."]]},
+ a:{0:[["m","Worldwide organisations should depend on voluntary agreements among countries rather than make binding laws of their own.","Think of the United Nations and similar bodies."],
+       ["r","My country should withdraw from worldwide organisations and courts whose decisions can bind it.","Ordinary treaties with other countries would remain possible."],
+       ["c","Even if worldwide cooperation is valuable, countries should not form a world federation with a common government.","Think of one government for the whole world, not cooperation."]],
+    1:[["m","Worldwide institutions should be able to make binding decisions in agreed global policy areas without every national government approving each decision.","Think of climate, pandemics or trade rules."],
+       ["r","I would support a world federation in which countries share a common constitutional government with defined powers.","Think of an elected world government above national governments."],
+       ["c","An agreed international court's rulings should bind the countries that joined it, even when their governments disagree.","Think of courts that countries chose to join."]]}
+};
+const CALIBRATED_KEYS=new Set(Object.keys(CALIBRATED_TEXT));
+const V26_QUESTIONS=Object.entries(CALIBRATED_TEXT).flatMap(([k,poles])=>Object.entries(poles).flatMap(([pole,rows])=>rows.map(([grade,question,help],order)=>{const [yes,no]=GRADE_VALUES[grade],P=Number(pole);return {v26:true,grade,order,question,help,answer:0,valuesYes:[{axis:k+P,value:yes}],valuesNo:[{axis:k+(1-P),value:no}]}})));
+
+// Federal liberal variants share the liberal economic profile, so the regional, worldwide or multilevel choice decides between them.
+for(const n of ["Global federal liberalism","Regional-first federal liberalism","Multilevel federal liberalism"]){const x=CATALOG.find(p=>p.kind==="ideology"&&p.name===n);if(x)Object.assign(x.vector,{p:.8,m:.4})}

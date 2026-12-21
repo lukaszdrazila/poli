@@ -6,7 +6,7 @@ const AXIS_KEYS=AXES.map(x=>x[0]);
 const ORDERED_AXES=AXIS_GROUPS.flatMap(([name,keys])=>keys.map(k=>AXES.find(a=>a[0]===k)));
 const MODERN_OFFSET=questions.length+EXTRA_QUESTIONS.length;
 const copyCount={};
-const BANK=[...questions,...EXTRA_QUESTIONS,...INTERNATIONAL_QUESTIONS,...STRATEGY_QUESTIONS,...DIPLOMACY_QUESTIONS,...TRAIT_QUESTIONS,...REVISED_QUESTIONS,...RESTORED_QUESTIONS,...V17_QUESTIONS,...(typeof V24_QUESTIONS!=="undefined"?V24_QUESTIONS:[])].map((q,i)=>{if(i<MODERN_OFFSET||q.trait||q.v9||q.v14||q.v17||q.v24)return {...q,id:i};const k=q.valuesYes[0].axis.slice(0,-1),n=copyCount[k]??0;copyCount[k]=n+1;const item=QUESTION_COPY[k]?.[n];return {...q,id:i,question:item?.[0]??q.question,help:item?.[1]??q.help??""}});
+const BANK=[...questions,...EXTRA_QUESTIONS,...INTERNATIONAL_QUESTIONS,...STRATEGY_QUESTIONS,...DIPLOMACY_QUESTIONS,...TRAIT_QUESTIONS,...REVISED_QUESTIONS,...RESTORED_QUESTIONS,...V17_QUESTIONS,...(typeof V24_QUESTIONS!=="undefined"?V24_QUESTIONS:[]),...(typeof V26_QUESTIONS!=="undefined"?V26_QUESTIONS:[])].map((q,i)=>{if(i<MODERN_OFFSET||q.trait||q.v9||q.v14||q.v17||q.v24||q.v26)return {...q,id:i};const k=q.valuesYes[0].axis.slice(0,-1),n=copyCount[k]??0;copyCount[k]=n+1;const item=QUESTION_COPY[k]?.[n];return {...q,id:i,question:item?.[0]??q.question,help:item?.[1]??q.help??""}});
 // Visible broad axes; narrower policy indicators remain available only for doctrine and contextual breakdowns.
 const MAIN_GROUPS=[
  ["Government & institutions",["d","g","t","l"]],
@@ -25,7 +25,7 @@ const measuredMain=r=>MAIN_AXES.filter(a=>mainPair(r,a[0]));
 // More weight for foundational political and social issues, fewer near-duplicate policy scenarios.
 const QUICK_DIRECT=new Set([...MAIN_AXES.map(a=>a[0]).filter(k=>k!=="v"&&k!=="resilience"&&k!=="trade"),"w"]);
 const QUICK_COMPONENTS={v:1,defend:1,defindustry:1,food:1};
-const CORE_DEPTH={c:[4,6],j:[4,6],s:[4,6],b:[4,6],p:[6,8],m:[6,8],e:[4,6],t:[4,6],d:[4,6],l:[4,4],r:[4,6]};
+const CORE_DEPTH={c:[4,6],j:[4,6],s:[4,6],b:[4,6],p:[6,8],m:[6,8],e:[4,6],t:[4,6],d:[4,6],l:[4,4],r:[4,6],u:[4,6],a:[4,6]};
 const V17_SINGLE_POLES={...QUICK_COMPONENTS,q:1,n:1,h:1,aid:1,dem:1,regime:0,interest:0,sanction:1,depend:1,source:1,criticaltech:1,energy:1,consumer:0};
 function questionCount(k,mode){if(mode==="quick")return QUICK_DIRECT.has(k)?2:Object.hasOwn(QUICK_COMPONENTS,k)?1:0;if(QUICK_DIRECT.has(k))return (CORE_DEPTH[k]||[2,4])[mode==="standard"?0:1];return mode==="standard"?1:2}
 function traitQuestionCount(k,mode){if(typeof RETIRED_TRAITS!=="undefined"&&RETIRED_TRAITS.has(k))return 0;if(k==="presexec")return mode==="quick"?1:mode==="standard"?2:4;if(k==="unionforce")return mode==="quick"?0:mode==="standard"?2:4;if(["sscrim","transsport","cannabis","drugdecrim"].includes(k))return mode==="quick"?1:2;const core=Object.hasOwn(INSTITUTIONAL_TRAITS,k)||k==="nuclearweapons"||k==="nuclearenergy";return mode==="quick"?(core?1:0):mode==="standard"||!core?2:4}
@@ -42,6 +42,7 @@ function pickQuestions(mode){
  const candidates=pool.filter(q=>!q.v17&&!q.trait&&q.valuesYes[0]?.axis===k+pole&&(RESTORED_KEYS.has(k)?q.v14:!q.v14&&(REVISED_KEYS.has(k)?q.v9:!q.v9)));
  const ordered=RESTORED_KEYS.has(k)||REVISED_KEYS.has(k)?candidates:QUESTION_ORDER[k]?.[pole]?.map(i=>candidates[i]).filter(Boolean)||candidates;
  // Economic, ecological and civil-liberty axes use the original balanced trade-off statements plus a few priority additions, not the V17 consensus wording.
+ if(typeof CALIBRATED_KEYS!=="undefined"&&CALIBRATED_KEYS.has(k)){out.push(...pool.filter(q=>q.v26&&q.valuesYes[0]?.axis===k+pole).sort((a,b)=>a.order-b.order).slice(0,n));continue}
  const priority=LEGACY_POOL_KEYS.has(k)?pool.filter(q=>q.v24&&!q.trait&&q.valuesYes[0]?.axis===k+pole):[];
  out.push(...(LEGACY_POOL_KEYS.has(k)?[...priority,...ordered]:fresh.length?fresh:ordered).slice(0,n))}}
  for(const k of Object.keys(ALL_TRAITS)){const count=traitQuestionCount(k,mode);if(!count)continue;const qs=pool.filter(q=>q.trait===k).sort((a,b)=>Number(!!b.v19)-Number(!!a.v19));for(const positive of [true,false]){if(count===1&&!positive)continue;out.push(...qs.filter(q=>q.positive===positive).slice(0,count===1?1:count/2))}}
