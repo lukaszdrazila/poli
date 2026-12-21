@@ -416,7 +416,7 @@ function axisTagChip([type,k,name,poles],r=result){
  if(type==="c"){const label=k==="ss"?sameSexLabel(r):null;return label?'<span class="axis-tag axis-tag-strong" title="Combines marriage and adoption statements with the separate question on criminalisation."><small>'+esc(name)+'</small>'+esc(label)+'</span>':""}
  if(type==="a"){const pair=r.axis?.[k],ax=AXES.find(x=>x[0]===k);if(!pair||!ax)return "";const [l,p]=pair,net=p-l;const word=Math.abs(net)<8?"Balanced":ax[net>0?2:1];return '<span class="axis-tag" title="'+esc(ax[1]+" / "+ax[2])+'"><small>'+esc(name)+'</small>'+esc(word)+(Math.abs(net)>=8?' · '+pct(Math.max(l,p)):"")+'</span>'}
  const v=r.bonus?.[k];if(!Number.isFinite(v))return "";const word=poles?(v>=.67?poles[1]:v<=.33?poles[0]:"Mixed"):(v>=.67?"Supports":v<=.33?"Opposes":"Mixed");
- return '<span class="axis-tag '+(v>=.67||(poles&&v<=.33)?"axis-tag-strong":"")+'" title="'+esc((ALL_TRAITS[k]||[name,name])[1])+'"><small>'+esc(name)+'</small>'+esc(word)+' · '+pct(v*100)+'</span>';
+ return '<span class="axis-tag '+(v>=.67||(poles&&v<=.33)?"axis-tag-strong":"")+'" title="'+esc((ALL_TRAITS[k]||[name,name])[1])+'"><small>'+esc(name)+'</small>'+esc(word)+' · '+pct((poles&&v<.5?1-v:v)*100)+'</span>';
 }
 function axisTagsHTML(k,r=result){
  const chips=(AXIS_TAGS[k]||[]).map(t=>axisTagChip(t,r)).filter(Boolean);
