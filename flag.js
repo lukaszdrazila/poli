@@ -2437,12 +2437,12 @@ spriteImage.src = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD
 // The same deterministic PolitiScales motto is available to every report panel.
 function flagCharacteristics(scores,bonus){
   const characteristics=[];
-  // Strength is the net lean, not the share of one pole, so a balanced axis gives no colour. Widely held positions (reform rather than revolution,
-  // humanitarian rather than nationalist outlook, growth-first) weigh less than the positions that set a profile apart, so the flag shows what defines the result.
+  // Which colours appear follows PolitiScales (the share of each pole). Their order follows the net lean,
+  // weighted so that widely held positions (reform, humanitarian outlook) rank below those that set a profile apart: the main colour shows what defines the result.
   const FLAG_POLE_WEIGHT={p0:1.2,p1:1.2,m0:1.1,m1:1.1,e0:1.15,e1:.85,s0:.85,s1:1,c0:.85,c1:.85,b0:.7,b1:1,j0:.7,j1:.85,t0:1,t1:.45};
-  for(const k of ["c","b","p","m","s","j","e","t"]){const a=scores[k]||[0,0],name=k+(a[0]>a[1]?"0":"1");characteristics.push({name,value:Math.min(1,Math.abs(a[1]-a[0])*(FLAG_POLE_WEIGHT[name]??1))});}
-  for(const [name,value] of Object.entries(bonus||{})){const threshold={anar:.9,prag:.5,femi:.95,vega:.85,reli:.5,mona:.5}[name];if(value>threshold)characteristics.push({name,value});}
-  return characteristics.sort((a,b)=>b.value-a.value);
+  for(const k of ["c","b","p","m","s","j","e","t"]){const a=scores[k]||[0,0],name=k+(a[0]>a[1]?"0":"1");characteristics.push({name,value:Math.max(...a),rank:Math.min(1,Math.abs(a[1]-a[0])*(FLAG_POLE_WEIGHT[name]??1))});}
+  for(const [name,value] of Object.entries(bonus||{})){const threshold={anar:.9,prag:.5,femi:.95,vega:.85,reli:.5,mona:.5}[name];if(value>threshold)characteristics.push({name,value,rank:value});}
+  return characteristics.sort((a,b)=>b.rank-a.rank);
 }
 function flagMotto(scores,bonus){
   const wordMap={b0:"Humanity",b1:"Fatherland",c0:"Equality",e0:"Ecology",j0:"Justice",j1:"Order",m1:"Liberty",p0:"Socialism",p1:"Work",s1:"Family",t0:"Revolution"};
@@ -2476,7 +2476,7 @@ function findFlagColors(relax) {
             accepted = 0;
           else if (!mainValueFound) {
             mainValueFound = 1;
-            mainValue = characteristics[k].value;
+            mainValue = characteristics[k].rank ?? characteristics[k].value;
           }
 
           break;
