@@ -455,11 +455,11 @@ const CALIBRATED_TEXT={
  m:{0:[["m","Health care, education and pensions should be provided mainly by the state and paid for from taxes.","Consider who should run and fund these services."],
        ["r","The main decisions about what is produced and at what prices should be planned by the state or by workers' councils rather than left to markets.","Think of economic planning replacing markets in most sectors, not only in emergencies."],
        ["c","A legal minimum wage should ensure a reasonable standard of living for full-time workers.","Think of a wage floor set by law."],
-       ["m","A tax on very large fortunes is justified to limit extreme inequality.","Think of an annual or one-off tax on the wealth of the richest households."]],
+       ["m","Rents should be capped by law in areas with a housing shortage.","Think of a legal limit on how much landlords may charge or raise rents."]],
     1:[["m","Health care, education and pensions should be provided mainly by private providers, with the state limited to a basic safety net.","Consider who should run and fund these services."],
        ["r","Most of what governments now spend on welfare, health care, schools and pensions should be cut, leaving these to private choice and charity.","Think of a state that no longer provides social services or redistributes income."],
        ["c","In competitive markets, prices should usually be set by buyers and sellers rather than the government.","Think of ordinary goods and services, not emergencies."],
-       ["m","Taxes on wealth and inheritance should be abolished or kept very low, because they punish saving and investment.","Think of whether the state should tax what people have saved and passed on."]]},
+       ["m","Most rules on hiring, firing and working conditions should be removed so that firms can compete freely.","Basic safety rules would remain."]]},
  e:{0:[["m","Slower economic growth is an acceptable price for reducing serious environmental damage.","Think of real trade-offs, such as fewer new industrial projects."],
        ["r","Rich countries should deliberately stop economic growth, and even shrink their economies, to stay within ecological limits.","This is the idea of degrowth: lower production and consumption by design."],
        ["c","Polluting industries should pay the full cost of cleaning up their environmental damage.","Think of the polluter pays principle."]],
@@ -499,3 +499,23 @@ for(const p of CATALOG.filter(p=>p.kind==="ideology"&&(p.vector.d??0)>=.5&&((p.v
 for(const [n,fam] of [["Ecomodernism","Liberalism"],["Conservative environmentalism","Conservatism"]]){const x=CATALOG.find(p=>p.kind==="ideology"&&p.name===n);if(x)x.family=fam}
 // Axes that define a family count more when comparing with its ideologies: for greens, ecology together with left economics and anti-militarism.
 const DEFINING_AXES={"Green politics":{e:2,p:1.75,m:1.75,f:1.75,v:1.75,q:1.5}};
+
+// V28: redistribution as its own value, measured with graded statements.
+const V28_AXES=[["x","Redistribution","Equal opportunity","Whether taxes and transfers should narrow differences in income and wealth, or whether fair rules and equal chances are enough and unequal outcomes are acceptable."]];
+AXIS_GROUPS.find(g=>g[1].includes("m"))?.[1].splice(2,0,"x");
+CALIBRATED_TEXT.x={
+ 0:[["m","Higher incomes should be taxed at clearly higher rates than lower incomes.","Think of progressive income tax brackets."],
+    ["r","Income and wealth should be redistributed until the differences between rich and poor are small.","Think of a deliberate policy of narrowing outcomes, not only helping the poorest."],
+    ["c","The state should guarantee a minimum income to people who cannot support themselves.","Think of a basic safety net for people unable to work."],
+    ["m","Large inheritances and very large fortunes should be taxed heavily.","Think of inheritance tax and a tax on the wealth of the richest households."]],
+ 1:[["m","Everyone should pay the same income tax rate, whatever they earn.","Think of a flat tax with a tax-free allowance."],
+    ["r","Taxes should not be used to reduce inequality at all; equal rules and equal opportunity are enough.","Unequal outcomes would be accepted as long as everyone plays by the same rules."],
+    ["c","People who work harder or take more risks should be able to earn much more than others.","Think of differences in pay and profit."],
+    ["m","Inheritance and wealth taxes should be abolished, because people should be free to keep and pass on what they have earned.","Think of what families can pass on to their children."]]};
+CALIBRATED_KEYS.add("x");
+V26_QUESTIONS.push(...Object.entries(CALIBRATED_TEXT.x).flatMap(([pole,rows])=>rows.map(([grade,question,help],order)=>{const [yes,no]=GRADE_VALUES[grade],P=Number(pole);return {v26:true,grade,order,question,help,answer:0,valuesYes:[{axis:"x"+P,value:yes}],valuesNo:[{axis:"x"+(1-P),value:no}]}})));
+// Reference models: redistribution follows their regulation stance unless set explicitly.
+for(const p of CATALOG)if(p.vector&&Number.isFinite(p.vector.m)&&!Number.isFinite(p.vector.x))p.vector.x=p.vector.m;
+for(const [n,x] of [["Minarchism",1],["Anarcho-capitalism",1],["Libertarianism",1],["Third Way",.2],["Social market liberalism",.1],["Ordoliberalism",.4]]){const p=CATALOG.find(q=>q.kind==="ideology"&&q.name===n);if(p)p.vector.x=x}
+// Moderate greens belong to the green family as well.
+for(const n of ["Green social democracy","Green liberalism"]){const p=CATALOG.find(q=>q.kind==="ideology"&&q.name===n);if(p)p.family="Green politics"}

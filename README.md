@@ -145,3 +145,8 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - Green politics is treated as a left family. Ecomodernism moves to Liberalism and Conservative environmentalism to Conservatism, and for green ideologies ecology, left economics and anti-militarism (defence, use of force, alliances) count more in the comparison. A market-oriented, pro-defence respondent with environmental concerns no longer lands in the green family.
 - Regional integration and global institutions are one core scale, Sovereign cooperation to Federation, with regional union midway. The Federalism tag shows the level (regional, worldwide or both). There are 20 core axes.
 - The quick test asks a moderate and a radical statement on each side of ownership, regulation, ecology, regional integration and global institutions (65 questions), so that graded scoring works there too.
+
+## V28 (21/12/2026)
+- New core value Redistribution ↔ Equal opportunity with graded statements on progressive income tax, inheritance and wealth taxes, a minimum income, flat tax and narrowing outcomes. Regulation keeps statements on public services, planning, rents and labour rules. 21 core axes; quick 69, standard 119, full 192 questions.
+- Trade and supply security now has Protection & autonomy on the left and Open markets on the right.
+- Green social democracy and Green liberalism join the green family, so moderate greens are represented there; Ecomodernism stays in Liberalism.
