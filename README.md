@@ -107,4 +107,11 @@ Hereditary succession, the powers of a monarch, and the accountability of hypoth
 ### V21: tags under each value
 
 The fifteen detailed policy indicators that were previously visible only inside Strategy, the government-form preferences, nuclear deterrence, nuclear energy, and the restored feminism and animal-welfare statements now appear as tags under the core value they refine (for example military aid and regime change under intervention, the four supply sectors under strategic resilience, monarchy and executive type under political institutions). The separate additional-tags panel was removed. The 22 core values stay, because each is a broad dimension used in matching. Question counts: Quick 51, Standard 103, Complete 174.
+
+### V22: clearer monarchy and union questions, social-policy tags
+
+- Monarchy statements now ask only about hereditary succession, with the powers of the head of state measured by the political-institutions questions.
+- Union-formation statements are framed as trade-offs (for example, whether a union rejected by some of its peoples is still legitimate), so that they separate voluntary from imposed integration.
+- New tags under Social rights & traditions: same-sex couples (marriage and adoption versus criminalisation, which has its own question), legal gender change, transgender women in women's sport, abortion and assisted dying. New tags under Civil liberties: cannabis and drug possession. Feminism and animal welfare are labelled by what the statements measure (gender-equality policy, animal-welfare rules).
+- Tags do not affect matching. Question counts: Quick 55, Standard 111, Complete 182.
 - Question counts: Quick 51, Standard 99, Complete 170.
