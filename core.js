@@ -69,7 +69,8 @@ function similarity(result,profile,focus=[]){const vec=vectorFor(result);let sum
   // In a democracy a ceremonial crown does not change how government works: monarchy is then a tag, not an ideological difference.
   if(k==="mona"&&democratic)continue;
   if(k==="unionforce"&&!(a>.1))continue;
-  const weight=k==="mona"?2:1.25;sum+=(2*(v-target))**2*weight;weights+=weight}}
+  const weight=k==="mona"?2:1.25;sum+=(2*(v-target))**2*weight;weights+=weight}
+  if(typeof tagAnchorsFor==="function")for(const [k,target] of Object.entries(tagAnchorsFor(profile))){const v=result.bonus?.[k];if(!Number.isFinite(v))continue;sum+=(2*(v-target))**2*TAG_ANCHOR_WEIGHT;weights+=TAG_ANCHOR_WEIGHT}}
  if(!weights||(profile.kind==="fiction"&&shared<4))return null;
  const distance=Math.max(0,100-50*Math.sqrt(sum/weights));
  // Blend in the direction of the profile so that weakly held positions are not all drawn to the most moderate reference.

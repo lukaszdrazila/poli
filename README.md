@@ -113,5 +113,9 @@ The fifteen detailed policy indicators that were previously visible only inside 
 - Monarchy statements now ask only about hereditary succession, with the powers of the head of state measured by the political-institutions questions.
 - Union-formation statements are framed as trade-offs (for example, whether a union rejected by some of its peoples is still legitimate), so that they separate voluntary from imposed integration.
 - New tags under Social rights & traditions: same-sex couples (marriage and adoption versus criminalisation, which has its own question), legal gender change, transgender women in women's sport, abortion and assisted dying. New tags under Civil liberties: cannabis and drug possession. Feminism and animal welfare are labelled by what the statements measure (gender-equality policy, animal-welfare rules).
-- Tags do not affect matching. Question counts: Quick 55, Standard 111, Complete 182.
+- Question counts: Quick 55, Standard 111, Complete 182.
+
+### V23: tags refine the ideological match
+
+Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules and cannabis are compared with editorial expectations for each ideological family, with exceptions for specific models (for example ecomodernism and pro-nuclear technocratic liberalism). Nuclear deterrence follows each model's defence position. Social topics already captured by the progressive/conservative value are not counted twice. This stops, for example, a pro-market, pro-defence and pro-nuclear respondent with a mild ecological lean from being placed in the green family only because the green model is neutral on defence.
 - Question counts: Quick 51, Standard 99, Complete 170.

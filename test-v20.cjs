@@ -28,4 +28,6 @@ assert.equal(data.forms.demMon.title,"Parliamentary monarchy");assert.equal(data
 assert.equal(data.forms.theo.title,"Theocratic absolute monarchy");assert(data.forms.global.parts.includes("Worldwide authoritarian authority")&&data.forms.global.parts.includes("Union by force or revolution"));
 assert.equal(data.theoCountry,"Saudi Arabia");assert.equal(data.strategy,"Global-first authoritarian integration");
 assert(data.books>=55&&data.booksOk);
+const hawk=vm.runInContext(`(()=>{const mk=v=>Object.fromEntries(Object.entries(v).map(([k,x])=>[k,x<0?[Math.round(-x*85),0]:[0,Math.round(x*85)]]));const r={axis:mk({c:0,j:.2,s:-.2,b:-.4,p:.5,m:.3,e:-.4,t:.9,g:-.2,d:.9,l:.6,i:0,f:.8,v:.5,w:.8,r:.8,k:.9,u:.6,a:.3,q:.7,n:.5,h:.5,o:.2,aid:.9,defend:.7,regime:-.2,interest:-.2,dem:.6,ideodip:.5}),bonus:{nuclearenergy:.9,vega:.2,nuclearweapons:.8,femi:.3,mona:0},questionnaire:20};return rank(r,"ideology")[0].family})()`,ctx);
+assert.notEqual(hawk,"Green politics","a pro-defence, pro-nuclear respondent who opposes stricter animal-welfare rules should not lead with the green family");
 console.log("V20 passed:",data.modes.map(m=>m.mode+" "+m.count).join(", ")+"; democratic monarchist keeps",data.demMon,"with",data.forms.demMon.title);

@@ -400,3 +400,24 @@ const TOPIC_STATEMENTS={
  "Abortion should generally be prohibited except in serious exceptional circumstances.":["x_abortion",-1],
  "Adults with a terminal illness should be able to request assisted dying under strict safeguards.":["x_assisted",1]
 };
+
+// V23: additional tags also refine the ideological match. Editorial expectations per family, with model-specific exceptions.
+// Nuclear deterrence follows each model's defence position. Social topics already measured by the broad axes are not counted twice.
+const FAMILY_TAG_ANCHORS={
+ "Green politics":{nuclearenergy:.2,vega:.85,femi:.75,cannabis:.65},
+ "Social democracy & socialism":{nuclearenergy:.45,vega:.6,femi:.8,cannabis:.55},
+ "Liberalism":{nuclearenergy:.65,vega:.5,femi:.6,cannabis:.65},
+ "Conservatism":{nuclearenergy:.7,vega:.4,femi:.3,cannabis:.2},
+ "Nationalism & authoritarianism":{nuclearenergy:.7,vega:.3,femi:.15,cannabis:.1},
+ "Libertarianism & anarchism":{nuclearenergy:.6,vega:.4,femi:.4,cannabis:.9},
+ "Centrism & governance":{nuclearenergy:.6,vega:.5,femi:.55,cannabis:.45}
+};
+const MODEL_TAG_ANCHORS={
+ "Ecomodernism":{nuclearenergy:.95,vega:.55},
+ "Conservative environmentalism":{nuclearenergy:.45,vega:.7,femi:.35,cannabis:.25},
+ "Deep green politics":{nuclearenergy:.05,vega:.95},
+ "Technoliberalism":{nuclearenergy:.85},
+ "Developmentalism":{nuclearenergy:.8,vega:.3}
+};
+const TAG_ANCHOR_WEIGHT=1.1;
+function tagAnchorsFor(p){const f=p.vector.f;return {...(FAMILY_TAG_ANCHORS[p.family]||{}),...(Number.isFinite(f)?{nuclearweapons:Math.max(.05,Math.min(.95,.5+.45*f))}:{}),...(MODEL_TAG_ANCHORS[p.name]||{})}}
