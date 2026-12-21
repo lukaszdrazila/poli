@@ -590,3 +590,4 @@ body:has(.report-mode) header .shell{max-width:1450px}.report-mode .top-result h
 .axis-tag{display:inline-flex;flex-direction:column;gap:1px;border:1px solid #0001;background:#00000008;border-radius:9px;padding:5px 9px;font-size:12px;line-height:1.25;font-weight:600;max-width:100%}
 .axis-tag small{font-size:10px;font-weight:500;color:var(--sub);text-transform:uppercase;letter-spacing:.04em}
 .axis-tag-strong{border-color:var(--accent,#4b6b7a);background:color-mix(in srgb,var(--accent,#4b6b7a) 10%,transparent)}
+.share-link{display:block;width:100%;margin-top:6px;font-size:12px;word-break:break-all;resize:vertical}
