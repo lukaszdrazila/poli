@@ -457,7 +457,7 @@ const CALIBRATED_TEXT={
        ["c","A legal minimum wage should ensure a reasonable standard of living for full-time workers.","Think of a wage floor set by law."],
        ["m","A tax on very large fortunes is justified to limit extreme inequality.","Think of an annual or one-off tax on the wealth of the richest households."]],
     1:[["m","Health care, education and pensions should be provided mainly by private providers, with the state limited to a basic safety net.","Consider who should run and fund these services."],
-       ["r","Taxes should fund only a minimal state: courts, police, defence and little else.","Public health care, schools and pensions would be left to private choice and charity."],
+       ["r","Most of what governments now spend on welfare, health care, schools and pensions should be cut, leaving these to private choice and charity.","Think of a state that no longer provides social services or redistributes income."],
        ["c","In competitive markets, prices should usually be set by buyers and sellers rather than the government.","Think of ordinary goods and services, not emergencies."],
        ["m","Taxes on wealth and inheritance should be abolished or kept very low, because they punish saving and investment.","Think of whether the state should tax what people have saved and passed on."]]},
  e:{0:[["m","Slower economic growth is an acceptable price for reducing serious environmental damage.","Think of real trade-offs, such as fewer new industrial projects."],
