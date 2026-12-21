@@ -27,7 +27,7 @@ const QUICK_COMPONENTS={v:1,defend:1,defindustry:1,food:1};
 const CORE_DEPTH={c:[4,6],j:[4,6],s:[6,8],b:[4,6],p:[4,6],m:[4,6],e:[6,8],t:[4,6],d:[4,6],l:[4,4],r:[4,6]};
 const V17_SINGLE_POLES={...QUICK_COMPONENTS,q:1,n:1,h:1,aid:1,dem:1,regime:0,interest:0,sanction:1,depend:1,source:1,criticaltech:1,energy:1,consumer:0};
 function questionCount(k,mode){if(mode==="quick")return QUICK_DIRECT.has(k)?2:Object.hasOwn(QUICK_COMPONENTS,k)?1:0;if(QUICK_DIRECT.has(k))return (CORE_DEPTH[k]||[2,4])[mode==="standard"?0:1];return mode==="standard"?1:2}
-function traitQuestionCount(k,mode){if(k==="monapower"||k==="globalexec")return mode==="quick"?1:2;const core=Object.hasOwn(INSTITUTIONAL_TRAITS,k)||k==="nuclearweapons"||k==="nuclearenergy";return mode==="quick"?(core?1:0):mode==="standard"||!core?2:4}
+function traitQuestionCount(k,mode){if(typeof RETIRED_TRAITS!=="undefined"&&RETIRED_TRAITS.has(k))return 0;if(k==="presexec")return mode==="quick"?1:mode==="standard"?2:4;if(k==="unionforce")return mode==="quick"?0:mode==="standard"?2:4;const core=Object.hasOwn(INSTITUTIONAL_TRAITS,k)||k==="nuclearweapons"||k==="nuclearenergy";return mode==="quick"?(core?1:0):mode==="standard"||!core?2:4}
 const MODES=Object.fromEntries(["quick","standard","full"].map((mode,i)=>[mode,{title:["Quick","Standard","Complete"][i],total:AXIS_KEYS.reduce((s,k)=>s+questionCount(k,mode),0)+Object.keys(ALL_TRAITS).reduce((s,k)=>s+traitQuestionCount(k,mode),0)}]));MODES.classic={title:"Previous classic session",total:116};
 function shuffleCopy(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function primary(q){return [...q.valuesYes,...q.valuesNo].find(x=>AXIS_KEYS.includes(x.axis.slice(0,-1)))?.axis.slice(0,-1)}
@@ -62,7 +62,20 @@ function scoreQuestions(ids,answers,questionnaire=8){
 function validResult(r){if(!r||!r.axis||typeof r.axis!=="object")return false;const ks=Object.keys(r.axis);return ks.length>0&&ks.every(k=>AXIS_KEYS.includes(k)&&Array.isArray(r.axis[k])&&r.axis[k].length===2&&r.axis[k].every(v=>Number.isFinite(v)&&v>=0&&v<=100)&&r.axis[k][0]+r.axis[k][1]<=100)}
 function rawVectorFor(r){return Object.fromEntries(Object.entries(r.axis).map(([k,a])=>[k,(a[1]-a[0])/100]))}
 function vectorFor(r){const vec=rawVectorFor(r);if(r.questionnaire>=9){const v=mainPair(r,"v");if(v)vec.v=(v[1]-v[0])/100;else delete vec.v}return vec}
-function similarity(result,profile,focus=[]){const vec=vectorFor(result);let sum=0,weights=0,shared=0;for(const [k,v] of Object.entries(vec)){if(!Number.isFinite(profile.vector[k])||(focus.length&&!focus.includes(k)))continue;const w=axisWeight(k);sum+=(v-profile.vector[k])**2*w;weights+=w;shared++}if(!focus.length&&profile.kind==="ideology"){for(const [k,target] of Object.entries(FORM_TRAIT_ANCHORS[profile.name]||{})){const v=result.bonus?.[k];if(Number.isFinite(v)&&(k!=="monapower"||result.bonus?.mona>.5)&&(k!=="globalexec"||vec.a>.1)){const weight=k==="mona"?2:k==="monapower"||k==="globalexec"?2:1.25;sum+=(2*(v-target))**2*weight;weights+=weight}}}return weights&&(profile.kind!=="fiction"||shared>=4)?Math.max(0,100-50*Math.sqrt(sum/weights)):null}
+function similarity(result,profile,focus=[]){const vec=vectorFor(result);let sum=0,weights=0,shared=0,dot=0,nx=0,ny=0;for(const [k,v] of Object.entries(vec)){if(!Number.isFinite(profile.vector[k])||(focus.length&&!focus.includes(k)))continue;const w=axisWeight(k),y=profile.vector[k];sum+=(v-y)**2*w;weights+=w;shared++;dot+=v*y*w;nx+=v*v*w;ny+=y*y*w}
+ // Monarchy as a reference trait for countries and historical regimes.
+ if(!focus.length&&["country","regime","region"].includes(profile.kind)&&Number.isFinite(profile.mona)&&Number.isFinite(result.bonus?.mona)){const w=1;sum+=(2*(result.bonus.mona-profile.mona))**2*w;weights+=w}
+ if(!focus.length&&profile.kind==="ideology"){const d=vec.d,democratic=Number.isFinite(d)&&d>=.5,a=Math.max(vec.a??-1,vec.u??-1);for(const [k,target] of Object.entries(FORM_TRAIT_ANCHORS[profile.name]||{})){const v=result.bonus?.[k];if(!Number.isFinite(v)||k==="monapower"||k==="globalexec")continue;
+  // In a democracy a ceremonial crown does not change how government works: monarchy is then a tag, not an ideological difference.
+  if(k==="mona"&&democratic)continue;
+  if(k==="unionforce"&&!(a>.1))continue;
+  const weight=k==="mona"?2:1.25;sum+=(2*(v-target))**2*weight;weights+=weight}}
+ if(!weights||(profile.kind==="fiction"&&shared<4))return null;
+ const distance=Math.max(0,100-50*Math.sqrt(sum/weights));
+ // Blend in the direction of the profile so that weakly held positions are not all drawn to the most moderate reference.
+ if(focus.length||shared<6||!(nx>.0001&&ny>.0001))return distance;const direction=50*(1+dot/Math.sqrt(nx*ny));
+ return (1-SIMILARITY_DIRECTION_WEIGHT)*distance+SIMILARITY_DIRECTION_WEIGHT*direction}
+var SIMILARITY_DIRECTION_WEIGHT=.3,LOW_MATCH_SCORE=64;
 function rank(result,kind,focus=[]){return CATALOG.filter(x=>x.kind===kind&&!x.referenceOnly).map(p=>({...p,focus:[...focus],score:similarity(result,p,focus)})).sort((a,b)=>(b.score??-1)-(a.score??-1)||a.name.localeCompare(b.name))}
 function importLegacy(text){let code=text.trim();try{if(code.includes("?"))code=code.split("?")[1].split("#")[0];code=decodeURIComponent(code);if(!code.includes("c0=")&&!code.includes("c1="))code=atob(code);const p=new URLSearchParams(code),axis={},bonus={};for(const k of LEGACY_KEYS){let a=Number(p.get(k+"0")||0),b=Number(p.get(k+"1")||0);if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<0||a+b>101)throw Error("Invalid score");if(a+b>100)b=100-a;axis[k]=[a,b]}for(const k of ["anar","prag","femi","vega","reli","mona"])if(p.has(k))bonus[k]=Math.max(0,Math.min(1,Number(p.get(k))/100));if(![...p.keys()].some(k=>/^[cbpmsjet][01]$/.test(k)))throw Error("No values");return {axis,bonus,mode:"import",coverage:{},answered:null};}catch(e){throw Error("Paste a complete PolitiScales result URL or encoded query.")}}
 

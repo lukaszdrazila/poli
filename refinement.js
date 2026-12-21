@@ -297,7 +297,7 @@ for(const p of CATALOG.filter(x=>x.kind==="ideology"&&!x.referenceOnly)){
 const geographicScopeRank=strategyRank;
 strategyRank=function(r,group){
  const rows=geographicScopeRank(r,group);
- if(group!==integrationDoctrine||!(rawVectorFor(r).a>.1)||!(r.bonus?.globalexec>=.67))return rows;
+ const rv=rawVectorFor(r),legacyAuth=!(r.questionnaire>=20)&&r.bonus?.globalexec>=.67;if(group!==integrationDoctrine||!(rv.a>.1)||!(legacyAuth||rv.d<=-.2))return rows;
  const labels={
   "Global-first federalism": ["Global-first authoritarian integration","Supports binding worldwide political authority with limited executive accountability, while preferring regional autonomy."],
   "Multilevel federalism": ["Multilevel authoritarian integration","Supports regional and worldwide political institutions, including a global executive with limited accountability."],
@@ -305,3 +305,68 @@ strategyRank=function(r,group){
  };
  return rows.map(p=>labels[p.name]?{...p,name:labels[p.name][0],description:labels[p.name][1]}:p);
 };
+
+// V20: government form. Monarchy, executive type, technocracy and direct democracy describe how power is organised.
+// They are read together with the political-institutions axis instead of acting as separate ideological tags.
+// Pragmatism, feminism, animal rights and religious mission are no longer asked: the broad axes already cover them.
+// Crown powers and worldwide authoritarian rule are derived from monarchy, the political-institutions axis and global integration.
+Object.assign(ALL_TRAITS,{
+ presexec:["Executive type","Parliamentary government accountable to the legislature versus a separately elected, strong single executive."],
+ unionforce:["How unions are formed","Whether regional or worldwide political unions should arise only by consent or may be created and held together by force or revolution."]
+});
+const V20_FORM_TEXT={
+ presexec:[
+ [true,"The head of government should be a directly elected president rather than a prime minister chosen by parliament.","Compare presidential systems, such as the United States, with parliamentary systems, such as Germany or Czechia."],
+ [false,"The government should depend on the confidence of parliament and be removable by a parliamentary vote.","In parliamentary systems a majority of legislators can dismiss the cabinet without a new election."],
+ [true,"A single elected leader should be able to choose ministers without needing the approval of parliament.","Think of a separately elected executive with its own mandate, not of unlimited power."],
+ [false,"Executive power is best exercised by a cabinet that answers to parliament, rather than by one elected leader.","Consider collective cabinet government compared with a single powerful executive."]],
+ unionforce:[
+ [false,"Countries should join a regional or worldwide political union only with the free consent of their own citizens.","Answer hypothetically even if you oppose such unions. This concerns how a union is formed, not whether it should exist."],
+ [true,"A political union of countries can legitimately be created through revolution or military force if it serves a just cause.","Think of historical attempts to unify peoples by revolutionary or military expansion, rather than by negotiated accession."],
+ [false,"A member country should be able to leave a political union by peaceful, democratic means.","Consider the right of member countries to secede from a regional or worldwide union."],
+ [true,"Once a larger political union is established, its member territories should not be allowed to leave it.","Answer hypothetically. This concerns holding a union together, not the original decision to form it."]]
+};
+V17_QUESTIONS.push(...Object.entries(V20_FORM_TEXT).flatMap(([trait,rows])=>rows.map(([positive,question,help])=>({v17:true,v20:true,trait,positive,question,help,answer:0,valuesYes:positive?[{axis:trait,value:3}]:[],valuesNo:positive?[]:[{axis:trait,value:3}]}))));
+const RETIRED_TRAITS=new Set(["prag","femi","vega","reli","monapower","globalexec"]);
+const GOVERNMENT_TRAITS=["mona","presexec","techgov","directdem","anar","unionforce"];
+
+// A ceremonial crown in a democracy does not change how government works, so these shades become tags rather than ideologies.
+for(const name of ["Parliamentary liberal monarchism","Social-democratic monarchism","Constitutional monarchism"]){
+ const p=CATALOG.find(x=>x.kind==="ideology"&&x.name===name);if(p)p.referenceOnly=true;
+}
+// Absolute monarchy rests on an established religion but is not necessarily theocratic; the theocratic shade keeps full religious authority.
+{const abs=CATALOG.find(x=>x.kind==="ideology"&&x.name==="Absolute monarchism");abs.vector.r=-.4;}
+// How a union comes about: voluntary federation versus revolution or conquest.
+for(const [name,v] of Object.entries({"Global federal liberalism":0,"Multilevel federal liberalism":0,"Regional-first federal liberalism":0,"Global federal socialism":0,"Global democratic federal socialism":0,"Global federalism":0,"Regional federalism":0,"Multilevel federalism":0,"Global green federalism":0,"Trotskyism":.7,"Global Soviet federal communism":.8,"Global centralised communism":.9,"Soviet federal communism":.8,"Worldwide dictatorship":1,"Global authoritarian federalism":.7,"Global fascist imperialism":1,"Imperial theocratic monarchism":1,"Stalinism":.8})){
+ if(CATALOG.some(x=>x.kind==="ideology"&&x.name===name))(FORM_TRAIT_ANCHORS[name]??={}).unionforce=v;
+}
+
+// V20: monarchy as a reference trait for countries and regimes, plus examples of non-parliamentary monarchy and theocracy.
+const ORIGINAL_KEYS=["c","j","s","b","p","m","e","t","g","d","l","i","f","v","w","r","k"];
+const MONARCHIES=new Set(["United Kingdom","Japan","Sweden","Norway","Denmark","Netherlands","Spain","Canada","Australia","New Zealand","Kingdom of Sardinia (constitutional era)","Meiji Japan","United Kingdom under Churchill","Postwar economic growth Japan"]);
+for(const p of CATALOG.filter(x=>x.kind==="country"||x.kind==="regime"))p.mona=MONARCHIES.has(p.name)?1:0;
+const V20_REFERENCES=[
+ ["country","Saudi Arabia","Theocratic absolute monarchism",{p:.5,m:-.3,e:.8,t:.5,b:.8,i:-.7,f:.8,v:.3,w:.5,k:.5},{icon:"🇸🇦",mona:1}],
+ ["country","Morocco","Executive constitutional monarchism",{d:.1,l:-.2,r:-.6,s:.8,c:.6,b:.5,e:.3,p:.5,m:-.2,w:.6,i:-.4},{icon:"🇲🇦",mona:1}],
+ ["country","Iran","Clerical authoritarianism",{p:-.2,m:-.7,w:-.6,f:.9,v:.4,b:.6,t:-.2,k:.2},{icon:"🇮🇷",mona:0}],
+ ["regime","France under Louis XIV","Absolute monarchism",{r:-.8,f:1,v:.6,g:1,m:-.8,w:-.8,e:.5},{year:1661,mona:1}],
+ ["regime","Prussia under Frederick the Great","Enlightened absolutism",{f:1,g:.9,v:.5,m:-.4,r:.4},{year:1740,mona:1}]
+];
+for(const [kind,name,base,patch,extra] of V20_REFERENCES){
+ const b=CATALOG.find(x=>x.kind==="ideology"&&x.name===base);
+ if(!CATALOG.some(x=>x.kind===kind&&x.name===name))CATALOG.push({kind,name,vector:Object.fromEntries(ORIGINAL_KEYS.map(k=>[k,{...b.vector,...patch}[k]])),...extra});
+}
+// More reading, all by authors already modeled in the catalog.
+BOOKS.push(...[
+ ["Mary Wollstonecraft","A Vindication of the Rights of Woman",1792],["Václav Havel","The Power of the Powerless",1978],["Tomáš G. Masaryk","The Making of a State",1927],
+ ["Winston Churchill","The Second World War",1948],["Benjamin Franklin","The Autobiography of Benjamin Franklin",1791],["Charles de Gaulle","The Edge of the Sword",1932],
+ ["Nelson Mandela","Long Walk to Freedom",1994],["Margaret Thatcher","The Downing Street Years",1993],["Ludwig Erhard","Prosperity Through Competition",1957],
+ ["Wangari Maathai","Unbowed",2006],["Dag Hammarskjöld","Markings",1963],["Tim Berners-Lee","Weaving the Web",1999],
+ ["Francis Fukuyama","The End of History and the Last Man",1992],["Friedrich Hayek","The Constitution of Liberty",1960],["Karl Popper","The Poverty of Historicism",1957],
+ ["Alexis de Tocqueville","The Old Regime and the Revolution",1856],["Vladimir Lenin","The State and Revolution",1917],["Leon Trotsky","The Revolution Betrayed",1936],
+ ["Louis XIV","Mémoires for the Instruction of the Dauphin",1670],["Frederick the Great","Anti-Machiavel",1740],["Amartya Sen","The Idea of Justice",2009],
+ ["Lee Teng-hui","The Road to Democracy",1999],["Raymond Aron","Peace and War",1962],["Alex Karp","The Technological Republic",2025],
+ ["Wu Jinglian","Understanding and Interpreting Chinese Economic Reform",2005],["Fukuzawa Yukichi","An Outline of a Theory of Civilization",1875],["Paul Volcker","Keeping At It",2018],
+ ["Angela Merkel","Freedom",2024],["Averroes","The Incoherence of the Incoherence",1180],["John Stuart Mill","Considerations on Representative Government",1861],
+ ["Montesquieu","Persian Letters",1721],["Thomas Paine","Common Sense",1776],["Niccolò Machiavelli","Discourses on Livy",1531]
+]);

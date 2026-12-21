@@ -1,0 +1,31 @@
+const fs=require("fs"),vm=require("vm"),assert=require("assert");
+const ctx=vm.createContext({console,Math,Date,JSON,esc:String,pct:n=>n+"%",Image:function(){this.addEventListener=()=>{};this.complete=false;this.naturalWidth=0}});
+for(const f of ["questions.js","catalog.js","international.js","ideologies.js","strategy.js","question-copy.js","refinement.js","core.js","flag.js","ideology-context.js","visuals.js"])vm.runInContext(fs.readFileSync(f,"utf8"),ctx);
+const data=vm.runInContext(`(()=>{
+const modes=["quick","standard","full"].map(mode=>{const qs=pickQuestions(mode);return {mode,count:qs.length,unique:new Set(qs.map(q=>q.id)).size,traits:[...new Set(qs.filter(q=>q.trait).map(q=>q.trait))]}});
+const toAxis=vec=>Object.fromEntries(Object.entries(vec).map(([k,v])=>[k,v<0?[Math.round(-100*v),0]:[0,Math.round(100*v)]]));
+const clean=b=>Object.fromEntries(Object.entries(b||{}).filter(([k])=>k!=="monapower"&&k!=="globalexec"));
+const names=["Absolute monarchism","Theocratic absolute monarchism","Executive constitutional monarchism","Global Soviet federal communism","Global centralised communism","Global democratic federal socialism","Worldwide dictatorship","Global authoritarian federalism","National Socialism (Nazism)","Stalinism"];
+const models=names.map(name=>{const p=CATALOG.find(p=>p.kind==="ideology"&&p.name===name);return {name,best:rank({axis:toAxis(p.vector),bonus:clean(FORM_TRAIT_ANCHORS[name]),questionnaire:20},"ideology")[0].name}});
+const sd=CATALOG.find(p=>p.kind==="ideology"&&p.name==="Social democracy");
+const demMon={axis:toAxis(sd.vector),bonus:{mona:1,presexec:0},questionnaire:20},demRep={axis:toAxis(sd.vector),bonus:{mona:0,presexec:0},questionnaire:20};
+const abs=CATALOG.find(p=>p.kind==="ideology"&&p.name==="Theocratic absolute monarchism");
+const theo={axis:toAxis(abs.vector),bonus:{mona:1},questionnaire:20};
+const forms={demMon:governmentForm(demMon),pres:governmentForm({axis:{d:[0,100]},bonus:{presexec:1,mona:0},questionnaire:20}),theo:governmentForm(theo),
+ global:governmentForm({axis:{d:[100,0],a:[0,100]},bonus:{mona:0,unionforce:1},questionnaire:20})};
+return {modes,models,demMon:rank(demMon,"ideology")[0].name,demRep:rank(demRep,"ideology")[0].name,forms,
+ theoCountry:rank(theo,"country")[0].name,
+ strategy:strategyRank({axis:{u:[100,0],a:[0,100],d:[100,0]},bonus:{},questionnaire:20},integrationDoctrine)[0].name,
+ books:BOOKS.length,booksOk:BOOKS.every(([a])=>CATALOG.some(p=>p.kind==="person"&&p.name===a)),
+ hidden:["Parliamentary liberal monarchism","Social-democratic monarchism","Constitutional monarchism"].every(n=>!rank(demMon,"ideology").some(p=>p.name===n))};
+})()`,ctx);
+assert.deepEqual(Array.from(data.modes,m=>m.count),[51,99,170]);
+for(const m of data.modes){assert.equal(m.count,m.unique);for(const t of ["prag","femi","vega","reli","monapower","globalexec"])assert(!m.traits.includes(t),t);assert(m.traits.includes("presexec"));assert(m.traits.includes("nuclearweapons")&&m.traits.includes("nuclearenergy"));}
+assert(data.modes[2].traits.includes("unionforce"));
+for(const m of data.models)assert.equal(m.best,m.name);
+assert.equal(data.demMon,data.demRep,"a ceremonial monarchy must not change a democrat's ideology");assert(data.hidden);
+assert.equal(data.forms.demMon.title,"Parliamentary monarchy");assert.equal(data.forms.pres.title,"Presidential republic");
+assert.equal(data.forms.theo.title,"Theocratic absolute monarchy");assert(data.forms.global.parts.includes("Worldwide authoritarian authority")&&data.forms.global.parts.includes("Union by force or revolution"));
+assert.equal(data.theoCountry,"Saudi Arabia");assert.equal(data.strategy,"Global-first authoritarian integration");
+assert(data.books>=55&&data.booksOk);
+console.log("V20 passed:",data.modes.map(m=>m.mode+" "+m.count).join(", ")+"; democratic monarchist keeps",data.demMon,"with",data.forms.demMon.title);
