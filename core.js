@@ -6,7 +6,7 @@ const AXIS_KEYS=AXES.map(x=>x[0]);
 const ORDERED_AXES=AXIS_GROUPS.flatMap(([name,keys])=>keys.map(k=>AXES.find(a=>a[0]===k)));
 const MODERN_OFFSET=questions.length+EXTRA_QUESTIONS.length;
 const copyCount={};
-const BANK=[...questions,...EXTRA_QUESTIONS,...INTERNATIONAL_QUESTIONS,...STRATEGY_QUESTIONS,...DIPLOMACY_QUESTIONS,...TRAIT_QUESTIONS,...REVISED_QUESTIONS,...RESTORED_QUESTIONS].map((q,i)=>{if(i<MODERN_OFFSET||q.trait||q.v9||q.v14)return {...q,id:i};const k=q.valuesYes[0].axis.slice(0,-1),n=copyCount[k]??0;copyCount[k]=n+1;const item=QUESTION_COPY[k]?.[n];return {...q,id:i,question:item?.[0]??q.question,help:item?.[1]??q.help??""}});
+const BANK=[...questions,...EXTRA_QUESTIONS,...INTERNATIONAL_QUESTIONS,...STRATEGY_QUESTIONS,...DIPLOMACY_QUESTIONS,...TRAIT_QUESTIONS,...REVISED_QUESTIONS,...RESTORED_QUESTIONS,...V17_QUESTIONS].map((q,i)=>{if(i<MODERN_OFFSET||q.trait||q.v9||q.v14||q.v17)return {...q,id:i};const k=q.valuesYes[0].axis.slice(0,-1),n=copyCount[k]??0;copyCount[k]=n+1;const item=QUESTION_COPY[k]?.[n];return {...q,id:i,question:item?.[0]??q.question,help:item?.[1]??q.help??""}});
 // Visible broad axes; narrower policy indicators remain available only for doctrine and contextual breakdowns.
 const MAIN_GROUPS=[
  ["Government & institutions",["d","g","t","l"]],
@@ -21,20 +21,32 @@ function mainAxisSpec(k){return k==="resilience"?RESILIENCE_AXIS:AXES.find(a=>a[
 const MAIN_AXES=MAIN_GROUPS.flatMap(([,keys])=>keys.map(mainAxisSpec));
 function mainPair(r,k){if(k!=="resilience"&&!(k==="v"&&r?.questionnaire>=9))return r?.axis?.[k];const keys=k==="v"?["v","defend","regime","interest"]:RESILIENCE_AXES;const pairs=keys.map(k=>r?.axis?.[k]).filter(x=>Array.isArray(x));if(pairs.length<2)return undefined;let l=Math.round(pairs.reduce((s,x)=>s+x[0],0)/pairs.length),p=Math.round(pairs.reduce((s,x)=>s+x[1],0)/pairs.length);if(l+p>100)p=100-l;return [l,p]}
 const measuredMain=r=>MAIN_AXES.filter(a=>mainPair(r,a[0]));
-// Quick measures each broad axis, but only samples one statement per composite component.
+// More weight for foundational political and social issues, fewer near-duplicate policy scenarios.
 const QUICK_DIRECT=new Set(MAIN_AXES.map(a=>a[0]).filter(k=>k!=="v"&&k!=="resilience"));
-const QUICK_COMPONENTS={v:1,defend:0,regime:1,interest:0,defindustry:1,criticaltech:0,energy:1,food:0};
-function questionCount(k,mode){return mode==="quick"?(QUICK_DIRECT.has(k)?2:Object.hasOwn(QUICK_COMPONENTS,k)?1:0):mode==="standard"||SHORT_FACETS.has(k)?4:8}
-const MODES=Object.fromEntries(["quick","standard","full"].map((mode,i)=>[mode,{title:["Quick","Standard","Complete"][i],total:AXIS_KEYS.reduce((s,k)=>s+questionCount(k,mode),0)+(mode==="quick"?Object.keys(INSTITUTIONAL_TRAITS).length:TRAIT_QUESTIONS.length)}]));MODES.classic={title:"Previous classic session",total:116};
+const QUICK_COMPONENTS={v:1,defend:1,defindustry:1,food:1};
+const CORE_DEPTH={c:[4,6],j:[4,6],s:[6,8],b:[4,6],p:[4,6],m:[4,6],e:[6,8],t:[4,6],d:[4,6],l:[4,4],r:[4,6]};
+const V17_SINGLE_POLES={...QUICK_COMPONENTS,q:1,n:1,h:1,aid:1,dem:1,regime:0,interest:0,sanction:1,depend:1,source:1,criticaltech:1,energy:1,consumer:0};
+function questionCount(k,mode){if(mode==="quick")return QUICK_DIRECT.has(k)?2:Object.hasOwn(QUICK_COMPONENTS,k)?1:0;if(QUICK_DIRECT.has(k))return (CORE_DEPTH[k]||[2,4])[mode==="standard"?0:1];return mode==="standard"?1:2}
+function traitQuestionCount(k,mode){const core=Object.hasOwn(INSTITUTIONAL_TRAITS,k)||k==="nuclearweapons"||k==="nuclearenergy";return mode==="quick"?(core?1:0):mode==="standard"||!core?2:4}
+const MODES=Object.fromEntries(["quick","standard","full"].map((mode,i)=>[mode,{title:["Quick","Standard","Complete"][i],total:AXIS_KEYS.reduce((s,k)=>s+questionCount(k,mode),0)+Object.keys(ALL_TRAITS).reduce((s,k)=>s+traitQuestionCount(k,mode),0)}]));MODES.classic={title:"Previous classic session",total:116};
 function shuffleCopy(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function primary(q){return [...q.valuesYes,...q.valuesNo].find(x=>AXIS_KEYS.includes(x.axis.slice(0,-1)))?.axis.slice(0,-1)}
 function pickQuestions(mode){
  if(!["quick","standard","full"].includes(mode))throw Error("Unknown current mode");
  const pool=BANK.slice(MODERN_OFFSET),out=[];
  for(const k of AXIS_KEYS){const count=questionCount(k,mode);if(!count)continue;
- for(const pole of [0,1]){const n=count===1?(QUICK_COMPONENTS[k]===pole?1:0):count/2;if(!n)continue;const candidates=pool.filter(q=>!q.trait&&q.valuesYes[0]?.axis===k+pole&&(RESTORED_KEYS.has(k)?q.v14:!q.v14&&(REVISED_KEYS.has(k)?q.v9:!q.v9)));const ordered=RESTORED_KEYS.has(k)||REVISED_KEYS.has(k)?candidates:QUESTION_ORDER[k]?.[pole]?.map(i=>candidates[i]).filter(Boolean)||candidates;out.push(...ordered.slice(0,n))}}
- for(const [i,k] of Object.keys(INSTITUTIONAL_TRAITS).entries()){const questions=pool.filter(q=>q.trait===k);if(mode==="quick"){const q=questions.find(q=>q.positive===(i%2===0));if(q)out.push(q)}else out.push(...questions)}
- return shuffleCopy(out);
+ for(const pole of [0,1]){const n=count===1?((V17_SINGLE_POLES[k]??1)===pole?1:0):count/2;if(!n)continue;
+ const fresh=pool.filter(q=>q.v17&&!q.trait&&q.valuesYes[0]?.axis===k+pole);
+ const candidates=pool.filter(q=>!q.v17&&!q.trait&&q.valuesYes[0]?.axis===k+pole&&(RESTORED_KEYS.has(k)?q.v14:!q.v14&&(REVISED_KEYS.has(k)?q.v9:!q.v9)));
+ const ordered=RESTORED_KEYS.has(k)||REVISED_KEYS.has(k)?candidates:QUESTION_ORDER[k]?.[pole]?.map(i=>candidates[i]).filter(Boolean)||candidates;
+ out.push(...(fresh.length?fresh:ordered).slice(0,n))}}
+ for(const k of Object.keys(ALL_TRAITS)){const count=traitQuestionCount(k,mode);if(!count)continue;const qs=pool.filter(q=>q.trait===k);for(const positive of [true,false]){if(count===1&&!positive)continue;out.push(...qs.filter(q=>q.positive===positive).slice(0,count===1?1:count/2))}}
+ // Start with a spread of the fundamental issues. Then distribute themes across the entire quiz.
+ const first=shuffleCopy(["s","p","e","d","c","m","j","b"].map(k=>out.find(q=>primary(q)===k)).filter(Boolean));
+ const buckets=new Map();
+ for(const q of out.filter(q=>!first.includes(q))){const k=primary(q),group=q.trait?"traits":MAIN_GROUPS.find(([,keys])=>keys.includes(k))?.[0]||"policy detail";if(!buckets.has(group))buckets.set(group,[]);buckets.get(group).push(q)}
+ const spread=[...buckets.values()].flatMap(qs=>shuffleCopy(qs).map((q,i)=>({q,pos:(i+.3+Math.random()*.4)/qs.length}))).sort((a,b)=>a.pos-b.pos).map(x=>x.q);
+ return [...first,...spread];
 }
 function scoreQuestions(ids,answers,questionnaire=8){
  const sums={}, coverage={},traitTotals={};for(const id of ids){const q=BANK[id],ans=answers[id];if(!q||ans===undefined||ans===null)continue;const a=Number(ans);if(!Number.isFinite(a)||Math.abs(a)>1)continue;

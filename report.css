@@ -542,3 +542,33 @@ body:has(.report-mode) header .shell{max-width:1450px}.report-mode .top-result h
 .report-mode .atlas-person .feature-photo.person-photo img{object-fit:contain;object-position:center}
 
 .hero .hero-graphic{grid-template-columns:minmax(0,1fr)}
+
+/* V17: full, identical value cards in both views; compact cabinet portraits. */
+.report-mode .overview-axis-groups{grid-template-columns:minmax(0,1fr);gap:12px}
+.report-mode .overview-axis-groups .axis-theme{border:0;padding:0;margin:6px 0}
+.report-mode .overview-axis-groups .axis-theme>h3{font-size:15px;margin-bottom:12px}
+.report-mode .overview-axis-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.axis-detail .bar-label .preferred-pole{color:var(--ink);font-weight:850;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;text-decoration-thickness:2px}
+.axis-detail-head>b{background:var(--report-soft,var(--soft));padding:6px 9px;border-radius:7px;overflow-wrap:anywhere}
+.relationship-family{border-radius:8px;background:var(--report-soft,var(--soft));padding:11px 12px;margin:9px 0 6px}
+.relationship-family>small{font-size:11px;color:var(--sub);font-weight:650}
+.relationship-family>div{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px}
+.relationship-family b{display:flex;gap:7px;align-items:center;font-size:14px}
+.relationship-family b i{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.relationship-family strong{font-variant-numeric:tabular-nums;color:var(--green)}
+.intro-trait-tags{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}
+.intro-trait-tags span{font-size:12px;font-weight:650;border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:var(--report-soft,var(--soft));color:var(--ink)}
+.atlas-main .intro-trait-tags span{background:#ffffff15;border-color:#ffffff30;color:#fff}
+.intro-trait-note{font-size:11px;display:block;margin-bottom:9px;color:var(--sub)}
+.atlas-main .intro-trait-note{color:#e1e7eb}
+.gov-card .gov-identity{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.gov-card .gov-photo{width:82px;height:99px;border-radius:8px;border:1px solid var(--line);background:var(--report-soft,var(--soft));flex-shrink:0}
+.gov-card .gov-photo img{object-fit:contain;object-position:center;background:var(--report-soft,var(--soft))}
+.gov-card .gov-name{min-width:0;flex:1}
+.gov-card .gov-name h3{margin:0;line-height:1.2}
+.gov-card .gov-name .plain{padding:0;text-align:left;overflow-wrap:anywhere}
+.gov-card .gov-name .score{display:block;font-size:24px}
+.gov-card .gov-name .muted{display:block;font-size:12px}
+.gov-card select{min-width:0}
+@media(max-width:780px){.report-mode .overview-axis-list{grid-template-columns:minmax(0,1fr);gap:9px}}
+@media print{.report-mode .overview-axis-list{grid-template-columns:repeat(2,minmax(0,1fr))}}

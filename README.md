@@ -1,6 +1,6 @@
 # Poli
 
-A static political-values explorer with 22 core axes, three balanced test lengths (52, 164 or 240), independent international questions, 96 editorial ideological models arranged in seven broad families and branches, and original PolitiScales DBHQ flag and motto logic.
+A static political-values explorer with 22 core axes, three test lengths (50, 103 or 170), independent international questions, 96 editorial ideological models arranged in seven broad families and branches, and original PolitiScales DBHQ flag and motto logic.
 
 ## Run
 Serve the repository root with any static HTTP server. GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
@@ -80,3 +80,10 @@ The active revision contains 80 new or selected statements across ten existing a
 
 ### V16
 Restores the home mosaic and per-axis icons, frames portraits in the selected ideology palette, expands family/branch/shade explanations in the Ideology section (on both Overview and Ideology), includes all four archetype cards in Overview, and swaps the Conservatism and Nationalism family colours. The three-corner compass now excludes the classic green quadrant and normalises the remaining red, blue and yellow weights. Its displayed alignment is geometric, not a forecast of political coalitions. No questions or matching weights were changed.
+
+## V17: foundational questions and clearer results
+
+- Quick 50, Standard 103, Complete 170. Standard and Complete cover all 37 policy indicators; all three cover the 22 broad values. Narrow strategy questions are sampled once in Standard and twice in Complete, with balanced opposing statements for core axes. Single-item details are preliminary.
+- The current bank prioritises core political and social issues, including LGBT civil rights, gender identity and roles, ownership, redistribution, political pluralism, and environment. Older question IDs remain available for saved sessions.
+- Independent nuclear deterrence and civilian nuclear power traits are measured separately. Newly measured preferences above 50% appear in the result introduction. Standard and Complete additionally measure pragmatism, feminism, animal welfare and religious mission.
+- Overview uses full Values cards. Strategy follows Values; allied and distant traditions are shown without the affinity triangle. The separate political triangle uses Equality, Liberty and Authority. Cabinet portraits are framed beside the name.
