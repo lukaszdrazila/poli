@@ -162,9 +162,11 @@ const FAMILIES=IDEOLOGY_TREE.map(([family,color])=>[family,CATALOG.filter(p=>p.k
 function familyScores(){return FAMILIES.map(([name,keys,color])=>({name,color,score:Math.max(...keys.map(k=>similarity(result,byName("ideology",k))))})).sort((a,b)=>b.score-a.score)}
 function spectrum(){let f=familyScores();return '<div class="spectrum-grid"><div class="radial-wrap"><canvas id="spectrum-canvas" height="420" width="420" aria-label="Political family affinities"></canvas><div class="radial-center"><b>'+pct(f[0].score)+'</b><span>'+esc(f[0].name)+'</span></div></div><div class="spectrum-list">'+f.map(x=>'<div class="spectrum-line"><div><span class="legend-dot" style="background:'+x.color+'"></span><button class="plain" data-rank="'+esc(JSON.stringify({kind:"ideology",focus:[],filter:"family:"+x.name,title:x.name}))+'" onclick="openRanking(this.dataset.rank)">'+esc(x.name)+'</button><strong>'+pct(x.score)+'</strong></div><span class="spectrum-track"><i style="background:'+x.color+';width:'+x.score+'%"></i></span></div>').join("")+'</div></div>'}
 function paintSpectrum(){const c=$("spectrum-canvas");if(!c)return;const ctx=c.getContext("2d");ctx.clearRect(0,0,420,420);const f=FAMILIES.map(([name])=>familyScores().find(x=>x.name===name));f.forEach((v,i)=>{let a=-Math.PI/2+i*2*Math.PI/f.length,b=a+2*Math.PI/f.length-.045;for(const [r,alpha] of [[202,.15],[74+128*v.score/100,1]]){ctx.beginPath();ctx.arc(210,210,r,a+.025,b);ctx.arc(210,210,74,b,a+.025,true);ctx.closePath();ctx.globalAlpha=alpha;ctx.fillStyle=v.color;ctx.fill()}});ctx.globalAlpha=1}
+// Vertical compass: civil liberties against security first dominate. Democracy counts less, because a democrat may still want a strong state, and a strong defence reads as authority.
+function authorityScore(v){const parts=[["l",.55],["d",.25],["f",-.2]].filter(([k])=>Number.isFinite(v[k]));if(!parts.length)return null;const w=parts.reduce((a,[,x])=>a+Math.abs(x),0);return parts.reduce((a,[k,x])=>a+v[k]*x,0)/w}
 function compassCoordinates(r=result){
  const v=vectorFor(r),avg=ks=>{const a=ks.filter(k=>Number.isFinite(v[k])).map(k=>v[k]);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null};
- const econ=avg(["p","m"]),lib=avg(["l","d"]),justice=Number.isFinite(v.j)?v.j:null;
+ const econ=avg(["p","m"]),lib=authorityScore(v),justice=Number.isFinite(v.j)?v.j:null;
  if(econ===null||(lib===null&&justice===null))return null;
  const clamp=x=>Math.max(0,Math.min(1,x));
  return {x:clamp(.5+.46*econ),y:clamp(.5+.299*(lib??0)-.28*(justice??0))};

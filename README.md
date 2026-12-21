@@ -119,3 +119,10 @@ The fifteen detailed policy indicators that were previously visible only inside 
 
 Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules and cannabis are compared with editorial expectations for each ideological family, with exceptions for specific models (for example ecomodernism and pro-nuclear technocratic liberalism). Nuclear deterrence follows each model's defence position. Social topics already captured by the progressive/conservative value are not counted twice. This stops, for example, a pro-market, pro-defence and pro-nuclear respondent with a mild ecological lean from being placed in the green family only because the green model is neutral on defence.
 - Question counts: Quick 51, Standard 99, Complete 170.
+
+## V24 (21/12/2026)
+- Ecology, ownership, regulation and civil liberties use the original balanced trade-off statements again. The V17 consensus statements (for example polluter pays) made ordinary European views read as strongly green.
+- Ecology has 4 questions in the standard test and 6 in the full test. Ownership has 6 and 8, with new statements on private capital in new frontiers such as space mining and on public ownership of natural resources.
+- The vertical compass axis is civil liberties against security first (55%), democracy (25%) and defence readiness (20%), so a democrat who wants a strong state is no longer placed at Liberty.
+- Cannabis, drug possession and gender-equality statements no longer assume where the respondent lives. They ask what the law should be in principle.
+- Animal welfare and feminism only recolour the flag at strong values.

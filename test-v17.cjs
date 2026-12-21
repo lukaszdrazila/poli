@@ -19,7 +19,7 @@ return {modes,overview,ideology,cabinet,axes,tri,tabList,old:app.innerHTML};
 for(const [i,m] of v.modes.entries()){
  assert.equal(m.count,m.total);assert.equal(m.unique,m.count);assert(m.help&&m.balance);assert.equal(m.main,22);
  assert.equal(m.axes,i===0?24:37);assert.equal(m.bonus.nuclearweapons,1);assert.equal(m.bonus.nuclearenergy,1);
- assert(m.statements.some(x=>x.includes("Same-sex couples")));assert(m.statements.some(x=>x.includes("greenhouse gas")));
+ assert(m.statements.some(x=>x.includes("Same-sex couples")));assert(m.statements.some(x=>x.includes("environmental")));
  assert(m.first.includes("s")&&m.first.includes("e")&&m.first.includes("p"));
  assert(!m.statements.some(x=>x.includes("Gender identity is mainly rooted")||x.includes("ordinary electronics even if imports are cheaper")));
 }

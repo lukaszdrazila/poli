@@ -132,7 +132,7 @@ const V17_NEW_TRAITS={
  nuclearweapons:["Nuclear deterrence","Support for retaining nuclear weapons as a deterrent."],
  nuclearenergy:["Nuclear energy","Support for civilian nuclear power."],
  prag:["Pragmatism","Preference for workable solutions over ideological consistency."],
- femi:["Feminism","Support for active efforts to address gender inequality."],
+ femi:["Feminism","Commitment to equal rights and status for women and men."],
  vega:["Animal rights","Support for stronger protections for animals."],
  reli:["Religious mission","Preference for spreading one's religious beliefs."]
 };
@@ -149,7 +149,7 @@ const V17_TRAIT_TEXT={
  [true,"Nuclear energy should have a role in reducing emissions and ensuring reliable electricity.","Consider its role alongside renewables and other power sources."],
  [false,"The long-term risks and costs of nuclear power generally outweigh its benefits.","Think of waste, safety and construction costs compared with alternative energy sources."]],
  prag:[[true,"A policy that works should be adopted even if it conflicts with my usual ideology.","Think of evidence and results rather than absolute consistency."],[false,"Political principles should not be compromised merely because another policy may be more convenient.","Think of commitments that remain important even under practical pressure."]],
- femi:[[true,"Governments should actively address persistent inequalities between women and men.","Examples include barriers to equal opportunities and discriminatory practices."],[false,"Equal formal rights are sufficient; governments need not pursue additional gender-equality policies.","This concerns additional public policy rather than equal basic legal rights."]],
+ femi:[[true,"Women and men should have exactly the same legal rights and duties in every area of law, including family, property and inheritance.","Answer about what the law should be in principle, whatever it is in your country today."],[false,"Some roles in family and public life are better reserved for men or for women because of natural differences.","Answer about what you think is right in principle, not about what is common where you live."]],
  vega:[[true,"Animal welfare should justify stricter rules on farming and industrial use of animals.","Consider meaningful restrictions to prevent unnecessary suffering."],[false,"Animal welfare rules should not significantly increase the cost of ordinary food production.","Consider the trade-off between additional protections and affordability."]],
  reli:[[true,"Spreading my religious beliefs to others is an important social goal.","This concerns religious outreach, not coercion or a requirement to have religious beliefs."],[false,"Religious beliefs should mainly be a private matter rather than a social mission.","Consider organised religious outreach as a goal in itself."]]
 };
@@ -386,10 +386,10 @@ const V22_TAG_TEXT={
   [false,"Consenting adults should never face prosecution because of a same-sex relationship.","This concerns criminal law only, separately from marriage or adoption rights."]],
  transsport:[[true,"Transgender women should be able to compete in women's sports categories.","Think of competitive sport, where eligibility rules may differ between amateur and elite levels."],
   [false,"Women's sports categories should be reserved for people who were born female.","Consider fairness and inclusion in competitive sport."]],
- cannabis:[[true,"Adults should be able to buy cannabis legally from regulated shops.","Think of a licensed and taxed market with age limits, similar to alcohol."],
-  [false,"Recreational cannabis use should remain illegal.","This concerns recreational use, not medical cannabis."]],
- drugdecrim:[[true,"Possession of small amounts of any drug for personal use should be treated as a health issue rather than a crime.","Dealing and trafficking would remain criminal. This concerns personal possession only."],
-  [false,"Possession of illegal drugs for personal use should remain a criminal offence.","Think of possession for personal use, not dealing or trafficking."]]
+ cannabis:[[true,"Adults should be allowed by law to buy and use cannabis, whatever the law in my country is today.","Answer about what the law should be, not about what it currently is. Think of a licensed and taxed market with age limits, similar to alcohol."],
+  [false,"Recreational cannabis should be prohibited by law for adults, whatever the law in my country is today.","Answer about what the law should be, not about what it currently is. This concerns recreational use, not medical cannabis."]],
+ drugdecrim:[[true,"Possessing a small amount of any drug for personal use should be treated as a health issue and not as a crime, whatever the law is today.","Dealing and trafficking would remain criminal. This concerns personal possession only."],
+  [false,"Possessing a small amount of an illegal drug for personal use should be punishable by law, whatever the law is today.","Think of possession for personal use, not dealing or trafficking."]]
 };
 V17_QUESTIONS.push(...Object.entries(V22_TAG_TEXT).flatMap(([trait,rows])=>rows.map(([positive,question,help])=>({v17:true,v22:true,trait,positive,question,help,answer:0,valuesYes:positive?[{axis:trait,value:3}]:[],valuesNo:positive?[]:[{axis:trait,value:3}]}))));
 // Tags derived from answers to existing statements on the progressive/conservative value, with the direction in which agreement counts.
@@ -421,3 +421,11 @@ const MODEL_TAG_ANCHORS={
 };
 const TAG_ANCHOR_WEIGHT=1.1;
 function tagAnchorsFor(p){const f=p.vector.f;return {...(FAMILY_TAG_ANCHORS[p.family]||{}),...(Number.isFinite(f)?{nuclearweapons:Math.max(.05,Math.min(.95,.5+.45*f))}:{}),...(MODEL_TAG_ANCHORS[p.name]||{})}}
+
+
+// V24: balanced additions for private capital, public ownership, resources and frontiers. They sit ahead of the original statements for their pole.
+const V24_TEXT={
+ p:[[1,"Private companies should be free to develop and profit from new frontiers such as asteroid mining, deep-sea mining or commercial space travel.","Think of whether private capital rather than the state should lead the exploitation of new resources."],
+    [0,"Natural resources such as oil, minerals and water should belong to the public rather than being exploited mainly for private profit.","Consider ownership and who receives the profits, not only regulation."]]
+};
+const V24_QUESTIONS=Object.entries(V24_TEXT).flatMap(([k,rows])=>rows.map(([pole,question,help])=>({v24:true,question,help,answer:0,valuesYes:[{axis:k+pole,value:3}],valuesNo:[{axis:k+(1-pole),value:3}]})));

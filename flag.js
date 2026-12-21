@@ -2438,7 +2438,7 @@ spriteImage.src = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD
 function flagCharacteristics(scores,bonus){
   const characteristics=[];
   for(const k of ["c","b","p","m","s","j","e","t"]){const a=scores[k]||[0,0];characteristics.push({name:k+(a[0]>a[1]?"0":"1"),value:Math.max(...a)});}
-  for(const [name,value] of Object.entries(bonus||{})){const threshold={anar:.9,prag:.5,femi:.9,vega:.5,reli:.5,mona:.5}[name];if(value>threshold)characteristics.push({name,value});}
+  for(const [name,value] of Object.entries(bonus||{})){const threshold={anar:.9,prag:.5,femi:.95,vega:.85,reli:.5,mona:.5}[name];if(value>threshold)characteristics.push({name,value});}
   return characteristics.sort((a,b)=>b.value-a.value);
 }
 function flagMotto(scores,bonus){
