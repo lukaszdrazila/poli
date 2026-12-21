@@ -479,3 +479,61 @@ body:has(.report-mode) header .shell{max-width:1450px}.report-mode .top-result h
  .political-triangle-svg,.modern-narrative .narrative-icon,.axis-triple{print-color-adjust:exact;-webkit-print-color-adjust:exact}
  .overview-axis,.modern-narrative,.ideology-comparison-card,.overview-cabinet-grid>*,.overview-history-era,.overview-compare-card{break-inside:avoid}
 }
+
+/* V16: restore the graphic grid and coloured axis symbols; centre the
+   ideological explanation in the Ideology section rather than the hero. */
+.hero .hero-graphic{display:grid;place-items:center;min-height:180px;aspect-ratio:1.55;border:0;background:transparent;box-shadow:none;padding:12px}
+.hero .hero-graphic .home-rectangles{display:grid;width:min(100%,360px);height:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:transparent;border-radius:0}
+.home-rectangles span{display:block;width:100%;height:clamp(34px,4.2vw,52px);background:#d3d9d3;border-radius:6px;box-shadow:0 4px 10px #0001}
+.home-rectangles span:nth-child(3n){background:#e5ad4a}
+.home-rectangles span:nth-child(3n+1){background:#5dbda9}
+.home-rectangles span:nth-child(5n){background:#598fad}
+.home-rectangles span:nth-child(7n){background:#b4a1bf}
+.report-mode .atlas-intro{grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr) minmax(0,1fr)}
+.report-mode .atlas-main{justify-content:center;gap:12px}
+.report-mode .atlas-main .inverse-button{align-self:flex-start;margin-top:8px}
+.report-mode .atlas-person .profile-feature{flex:1}
+.report-mode .atlas-person .feature-photo.person-photo,.report-mode .feature-photo.person-photo,.report-mode .feature-photo.person-photo .initials,.dark .report-mode .feature-photo.person-photo,.dark .report-mode .feature-photo.person-photo .initials{background:var(--report-hero)!important;color:var(--report-light)}
+.report-mode .feature-photo.person-photo img,.dark .report-mode .feature-photo.person-photo img{background:var(--report-hero)!important;object-fit:cover;object-position:50% 27%}
+.report-mode .atlas-person .feature-photo.person-photo{height:clamp(190px,21vw,265px);max-height:265px;min-height:190px;border-radius:10px;width:calc(100% - 24px);margin:12px 12px 0;border:1px solid #ffffff26}
+.report-mode .atlas-person .feature-copy{flex:1;justify-content:center}
+.report-mode .overview-axis-title{align-items:center;gap:8px;margin-bottom:8px}
+.overview-axis-title .axis-symbol{width:32px;height:32px;border-radius:8px;font-size:17px}
+.overview-axis-title>b{flex:1;min-width:0;font-size:13px}
+.overview-axis-title>small{flex-shrink:0}
+.report-mode .ideology-story .ideology-lineage{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.ideology-story .lineage-step{gap:9px;padding:17px;line-height:1.55}
+.ideology-story .lineage-step p{font-size:14px;line-height:1.6;color:var(--ink)}
+.ideology-story .lineage-step h4{font-size:19px}
+.shade-lineage .text-link{margin-top:auto;text-align:left}
+.ideology-story .lineage-step.shade-lineage{background:var(--soft)}
+.shade-card .shade-tile-description{font-size:12px;line-height:1.45;color:var(--sub);margin:6px 0;grid-column:1/-1}
+.political-triangle-svg .triangle-moderate-labels text{font:650 10px system-ui,sans-serif;fill:#25333f;paint-order:stroke;stroke:#ffffffa0;stroke-width:2px;stroke-linejoin:round}
+.political-triangle-svg .corner-label{font-size:12px;font-weight:760}
+.triangle-alignment{background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:12px;display:grid;gap:8px;margin-top:6px}
+.triangle-alignment>small{font-size:11px;line-height:1.4;color:var(--sub)}
+.triangle-alignment-row,.triangle-opposes{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.triangle-alignment-row span,.triangle-opposes span{border-left:4px solid var(--corner);background:var(--paper);border-radius:4px;padding:5px 8px;font-size:12px;font-weight:700;color:var(--ink)}
+.triangle-alignment-row i{font-style:normal;color:var(--sub);font-weight:700}
+.triangle-opposes small{font-size:12px;color:var(--sub)}
+.overview-archetypes .narrative-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.overview-archetypes .modern-narrative{flex-direction:row;align-items:center}
+@media(min-width:781px) and (max-width:1090px){
+ .report-mode .atlas-intro{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .report-mode .atlas-main{grid-column:1/-1}
+ .report-mode .ideology-story .ideology-lineage{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ideology-story .shade-lineage{grid-column:1/-1}
+}
+@media(max-width:780px){
+ .hero .hero-graphic{min-height:0;aspect-ratio:auto;padding:3px 0 7px}
+ .hero .hero-graphic .home-rectangles{width:100%;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
+ .home-rectangles span{height:27px;border-radius:4px}
+ .report-mode .atlas-intro{grid-template-columns:minmax(0,1fr)}
+ .report-mode .atlas-person .feature-photo.person-photo{width:100%;height:100%;max-height:none;min-height:140px;margin:0;border:0;border-radius:0}
+ .report-mode .ideology-story .ideology-lineage{grid-template-columns:minmax(0,1fr)}
+ .ideology-story .lineage-step{padding:14px}
+ .ideology-story .lineage-step h4{font-size:18px}
+ .report-mode .overview-archetypes .narrative-grid{grid-template-columns:minmax(0,1fr)}
+ .report-mode .shade-card .shade-tile-description{grid-column:1/-1}
+ .overview-axis-title .axis-symbol{width:30px;height:30px;font-size:16px}
+}

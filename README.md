@@ -77,3 +77,6 @@ The active revision contains 80 new or selected statements across ten existing a
 - Ideology starts with the closest shade, family and branch descriptions and historical context. Respondent-specific policy summaries remain in Strategy. The affinity triangle, evidence of overlap/difference, and nearby/distant traditions are grouped; the three named anchors have their evidence in the same cards rather than repeated lists.
 - Overview includes all eight model-based strategy previews (with coverage/missing-data states), a role-specific cabinet, a representative match for each history era, and meaningful comparison cards that open the selected profile in Compare.
 - Question selection, scoring, imported result fragments and original flag/motto logic are unchanged.
+
+### V16
+Restores the home mosaic and per-axis icons, frames portraits in the selected ideology palette, expands family/branch/shade explanations in the Ideology section (on both Overview and Ideology), includes all four archetype cards in Overview, and swaps the Conservatism and Nationalism family colours. The three-corner compass now excludes the classic green quadrant and normalises the remaining red, blue and yellow weights. Its displayed alignment is geometric, not a forecast of political coalitions. No questions or matching weights were changed.
