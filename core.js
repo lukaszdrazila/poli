@@ -17,7 +17,7 @@ const MAIN_GROUPS=[
 ];
 const RESILIENCE_AXES=["defindustry","criticaltech","energy","food"];
 const RESILIENCE_AXIS=["resilience","Market-led supply","Strategic resilience","Security of essential supplies across defence, critical technology, energy and food."];
-const TRADE_AXIS=["trade","Open markets","Strategic autonomy","Free trade and market-led supply, against protection and secure supply of defence, critical technology, energy, food and basic goods."];
+const TRADE_AXIS=["trade","Open markets","Protection & autonomy","Free trade and market-led supply, against traditional protection of domestic industry and strategic autonomy in defence, critical technology, energy, food and basic goods."];
 function mainAxisSpec(k){return k==="trade"?TRADE_AXIS:k==="resilience"?RESILIENCE_AXIS:AXES.find(a=>a[0]===k)}
 const MAIN_AXES=MAIN_GROUPS.flatMap(([,keys])=>keys.map(mainAxisSpec));
 function mainPair(r,k){if(k==="trade"){const w=r?.axis?.w,rs=mainPair(r,"resilience"),pairs=[w?[w[1],w[0]]:null,rs].filter(Boolean);if(!pairs.length)return undefined;let l=Math.round(pairs.reduce((s,x)=>s+x[0],0)/pairs.length),p=Math.round(pairs.reduce((s,x)=>s+x[1],0)/pairs.length);if(l+p>100)p=100-l;return [l,p]}if(k!=="resilience"&&!(k==="v"&&r?.questionnaire>=9))return r?.axis?.[k];const keys=k==="v"?["v","defend","regime","interest"]:RESILIENCE_AXES;const pairs=keys.map(k=>r?.axis?.[k]).filter(x=>Array.isArray(x));if(pairs.length<2)return undefined;let l=Math.round(pairs.reduce((s,x)=>s+x[0],0)/pairs.length),p=Math.round(pairs.reduce((s,x)=>s+x[1],0)/pairs.length);if(l+p>100)p=100-l;return [l,p]}

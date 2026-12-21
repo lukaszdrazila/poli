@@ -1,6 +1,6 @@
 /* Independent visual report and interpretive models. No 12Axes code or assets. */
 const AX_META={
- trade:["Trade and supply security","Open markets: prices and sourcing are left to competitive markets, with cross-border trade as free as possible.","Strategic autonomy: protect domestic industry and secure essential supplies of defence, technology, energy, food and basic goods even at some cost. This is a combined tendency; sector preferences appear as tags.","#548eb5","↔"],
+ trade:["Trade and supply security","Open markets: prices and sourcing are left to competitive markets, with cross-border trade as free as possible.","Protection and autonomy: shield domestic industry with tariffs and other trade barriers, and secure essential supplies of defence, technology, energy, food and basic goods even at some cost. This is a combined tendency; traditional protectionism and each sector appear as tags.","#548eb5","↔"],
  resilience:["Strategic supply resilience","Rely more on competitive markets for essential supplies.","Maintain secure and diversified access to essential defence, critical technology, energy and basic food supplies. This is a combined tendency; sector preferences can differ.","#6f8b86","▦"],
  ...STRATEGY_META,
  ideodip:DIPLOMACY_META,
@@ -406,7 +406,7 @@ const AXIS_TAGS={
  s:[["c","ss","Same-sex couples"],["m",["x_gendrec","transsport"],"Trans rights",["Restrict","Support"]],["t","x_abortion","Abortion",["Restricted","Legal"]],["t","x_assisted","Assisted dying",["Oppose","Allow"]],["t","femi","Gender equality",["Roles may differ","Equal in principle"]]],
  l:[["t","cannabis","Cannabis",["Keep illegal","Legalise"]],["t","drugdecrim","Drug possession",["Criminal offence","Health issue"]]],
  i:[["a","h","Official language"]],
- trade:[["a","depend","Authoritarian suppliers"],["a","source","Secure supply"],["a","consumer","Basic goods"],["a","defindustry","Defence industry"],["a","criticaltech","Critical technology"],["a","energy","Energy"],["a","food","Staple food"]],
+ trade:[["a","w","Traditional protection"],["a","depend","Authoritarian suppliers"],["a","source","Secure supply"],["a","consumer","Basic goods"],["a","defindustry","Defence industry"],["a","criticaltech","Critical technology"],["a","energy","Energy"],["a","food","Staple food"]],
  e:[["t","vega","Animal-welfare rules",["Affordability first","Stricter rules"]],["t","nuclearenergy","Nuclear energy"]],
  u:[["f","fed","Federalism"],["a","n","Foreign policy"]],
  a:[["f","fed","Federalism"]],
@@ -483,7 +483,7 @@ const LAYER_SIGNALS={
  p:["collective ownership","private enterprise"],m:["active market regulation","market autonomy"],w:["ordinary trade protection","open trade"],e:["ecological limits","productive growth"],k:["technology precaution","technological innovation"],
  i:["shared civic culture","cultural pluralism"],o:["selective admission","open legal migration"],s:["socially progressive rights and norms","traditional social norms"],r:["religious public institutions","secular institutions"],h:["language heritage","functional official-language choice"],
  b:["international solidarity","national priority"],u:["sovereign cooperation","binding regional integration"],a:["voluntary global cooperation","binding global institutions"],q:["separate national defence","integrated allied defence"],n:["independent diplomacy","shared regional diplomacy"],
- f:["military restraint","defence readiness"],v:["restraint in overseas combat","willingness to intervene abroad"],ideodip:["regime-neutral diplomacy","values-based diplomacy"],dem:["limited democratic conditionality","democratic solidarity"],aid:["restraint in military aid","military aid to attacked countries"],defend:["restraint in foreign combat","collective self-defence abroad"],depend:["regime-neutral sourcing","reduced authoritarian dependence"],source:["trusted-partner capacity","domestic capacity"],resilience:["market-led essential supplies","strategic supply resilience"],trade:["open markets and free trade","strategic autonomy and supply security"],
+ f:["military restraint","defence readiness"],v:["restraint in overseas combat","willingness to intervene abroad"],ideodip:["regime-neutral diplomacy","values-based diplomacy"],dem:["limited democratic conditionality","democratic solidarity"],aid:["restraint in military aid","military aid to attacked countries"],defend:["restraint in foreign combat","collective self-defence abroad"],depend:["regime-neutral sourcing","reduced authoritarian dependence"],source:["trusted-partner capacity","domestic capacity"],resilience:["market-led essential supplies","strategic supply resilience"],trade:["open markets and free trade","trade protection and strategic autonomy"],
  j:["rehabilitative justice","punitive justice"],c:["socially shaped identity and traits","stable or innate identity and traits"]
 };
 const IDENTITY_LAYERS=[

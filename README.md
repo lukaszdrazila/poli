@@ -128,7 +128,7 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - Animal welfare and feminism only recolour the flag at strong values.
 
 ## V25 (21/12/2026)
-- Free trade and supply resilience are one core scale, Open markets against Strategic autonomy. The sector indicators (defence, technology, energy, food, basic goods, authoritarian suppliers) are tags under it. Values-based diplomacy stays a separate scale. There are now 21 core axes.
+- Free trade and supply resilience are one core scale, Open markets against Protection and autonomy, with a separate Traditional protection tag for tariffs and domestic-industry protection. The sector indicators (defence, technology, energy, food, basic goods, authoritarian suppliers) are tags under it. Values-based diplomacy stays a separate scale. There are now 21 core axes.
 - More economics: public against private provision of health, education and pensions, a tax on large fortunes, and state ownership in strategic sectors. The standard test uses 6 questions each for ownership and regulation, and fewer on social issues.
 - One Trans rights tag combines legal gender change and women's sport.
 - A Federalism tag under Integration and Global institutions reads the integration doctrine, for example Multilevel, Regional-first or Global-first federalism, with by consent or by force.
