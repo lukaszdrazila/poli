@@ -19,7 +19,7 @@ const shades=FEDERAL_SHADES.map(([name])=>{
 });
 return {rows,shades,missing:strategyRank({axis:{u:[0,100]},bonus:{}},group).length};
 })()`,ctx);
-for(const row of result.rows){assert.equal(row.actual,row.expected);assert.equal(row.explicit,row.mode==="quick"?0:2);}
+for(const row of result.rows){assert.equal(row.actual,row.expected);assert.equal(row.explicit,2);}
 for(const s of result.shades){assert.equal(s.first,s.name);assert(s.description.length>100);}
 assert.equal(result.missing,0);
 console.log(result.rows);console.log(result.shades.map(x=>x.name));console.log("V18 passed");

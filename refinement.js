@@ -494,3 +494,8 @@ const V26_QUESTIONS=Object.entries(CALIBRATED_TEXT).flatMap(([k,poles])=>Object.
 // Every democratic model that supports regional or worldwide integration expects unions to form by consent, so the question on how unions form
 // weighs equally on all of them rather than only on the explicitly federal variants.
 for(const p of CATALOG.filter(p=>p.kind==="ideology"&&(p.vector.d??0)>=.5&&((p.vector.u??0)>.1||(p.vector.a??0)>.1))){const f=FORM_TRAIT_ANCHORS[p.name]??={};if(!("unionforce" in f))f.unionforce=0}
+
+// Green politics is a left family: market environmentalism and conservative environmentalism sit with liberalism and conservatism.
+for(const [n,fam] of [["Ecomodernism","Liberalism"],["Conservative environmentalism","Conservatism"]]){const x=CATALOG.find(p=>p.kind==="ideology"&&p.name===n);if(x)x.family=fam}
+// Axes that define a family count more when comparing with its ideologies: for greens, ecology together with left economics and anti-militarism.
+const DEFINING_AXES={"Green politics":{e:2,p:1.75,m:1.75,f:1.75,v:1.75,q:1.5}};

@@ -140,3 +140,8 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - The Federalism tag reads the regional and global values directly (for example Regional federation · Binding global rules), so it matches the ideology.
 - Plainer wording of the cannabis and drug statements.
 - The federal liberal variants (regional, regional-first, multilevel, global) now share one base model and differ only in regional and worldwide integration, and every democratic integrationist model expects unions to form by consent. The ideology name therefore follows the integration answers: regional and worldwide federation gives Multilevel federal liberalism, not Regional federal liberalism.
+
+## V27 (21/12/2026)
+- Green politics is treated as a left family. Ecomodernism moves to Liberalism and Conservative environmentalism to Conservatism, and for green ideologies ecology, left economics and anti-militarism (defence, use of force, alliances) count more in the comparison. A market-oriented, pro-defence respondent with environmental concerns no longer lands in the green family.
+- Regional integration and global institutions are one core scale, Sovereign cooperation to Federation, with regional union midway. The Federalism tag shows the level (regional, worldwide or both). There are 20 core axes.
+- The quick test asks a moderate and a radical statement on each side of ownership, regulation, ecology, regional integration and global institutions (65 questions), so that graded scoring works there too.

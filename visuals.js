@@ -1,5 +1,6 @@
 /* Independent visual report and interpretive models. No 12Axes code or assets. */
 const AX_META={
+ integ:["Integration between countries","Sovereign cooperation: independent states cooperate through treaties they can leave, without shared lawmaking.","Federation: countries pool sovereignty in binding unions, regionally (midway on this scale) or both regionally and worldwide. The Federalism tag shows the level.","#5f8fa8","↔"],
  trade:["Trade and supply security","Open markets: prices and sourcing are left to competitive markets, with cross-border trade as free as possible.","Protection and autonomy: shield domestic industry with tariffs and other trade barriers, and secure essential supplies of defence, technology, energy, food and basic goods even at some cost. This is a combined tendency; traditional protectionism and each sector appear as tags.","#548eb5","↔"],
  resilience:["Strategic supply resilience","Rely more on competitive markets for essential supplies.","Maintain secure and diversified access to essential defence, critical technology, energy and basic food supplies. This is a combined tendency; sector preferences can differ.","#6f8b86","▦"],
  ...STRATEGY_META,
@@ -408,7 +409,7 @@ const AXIS_TAGS={
  i:[["a","h","Official language"]],
  trade:[["a","w","Traditional protection"],["a","depend","Authoritarian suppliers"],["a","source","Secure supply"],["a","consumer","Basic goods"],["a","defindustry","Defence industry"],["a","criticaltech","Critical technology"],["a","energy","Energy"],["a","food","Staple food"]],
  e:[["t","vega","Animal-welfare rules",["Affordability first","Stricter rules"]],["t","nuclearenergy","Nuclear energy"]],
- u:[["f","fed","Federalism"],["a","n","Foreign policy"]],
+ integ:[["f","fed","Federalism"],["a","n","Foreign policy"]],
  ideodip:[["a","dem","Democracy abroad"],["a","sanction","Sanctions"]],
  f:[["a","q","Defence"],["t","nuclearweapons","Nuclear deterrence"]],
  v:[["a","aid","Military aid"],["a","defend","Defending an attacked country"],["a","regime","Regime change"],["a","interest","National-interest force"]]
@@ -486,7 +487,7 @@ const LAYER_SIGNALS={
  p:["collective ownership","private enterprise"],m:["active market regulation","market autonomy"],w:["ordinary trade protection","open trade"],e:["ecological limits","productive growth"],k:["technology precaution","technological innovation"],
  i:["shared civic culture","cultural pluralism"],o:["selective admission","open legal migration"],s:["socially progressive rights and norms","traditional social norms"],r:["religious public institutions","secular institutions"],h:["language heritage","functional official-language choice"],
  b:["international solidarity","national priority"],u:["sovereign cooperation","binding regional integration"],a:["voluntary global cooperation","binding global institutions"],q:["separate national defence","integrated allied defence"],n:["independent diplomacy","shared regional diplomacy"],
- f:["military restraint","defence readiness"],v:["restraint in overseas combat","willingness to intervene abroad"],ideodip:["regime-neutral diplomacy","values-based diplomacy"],dem:["limited democratic conditionality","democratic solidarity"],aid:["restraint in military aid","military aid to attacked countries"],defend:["restraint in foreign combat","collective self-defence abroad"],depend:["regime-neutral sourcing","reduced authoritarian dependence"],source:["trusted-partner capacity","domestic capacity"],resilience:["market-led essential supplies","strategic supply resilience"],trade:["open markets and free trade","trade protection and strategic autonomy"],
+ f:["military restraint","defence readiness"],v:["restraint in overseas combat","willingness to intervene abroad"],ideodip:["regime-neutral diplomacy","values-based diplomacy"],dem:["limited democratic conditionality","democratic solidarity"],aid:["restraint in military aid","military aid to attacked countries"],defend:["restraint in foreign combat","collective self-defence abroad"],depend:["regime-neutral sourcing","reduced authoritarian dependence"],source:["trusted-partner capacity","domestic capacity"],resilience:["market-led essential supplies","strategic supply resilience"],integ:["sovereign cooperation between states","regional or worldwide federation"],trade:["open markets and free trade","trade protection and strategic autonomy"],
  j:["rehabilitative justice","punitive justice"],c:["socially shaped identity and traits","stable or innate identity and traits"]
 };
 const IDENTITY_LAYERS=[

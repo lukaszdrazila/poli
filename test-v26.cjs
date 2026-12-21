@@ -19,4 +19,7 @@ for(const mode of ["standard","full"]){
 for(const [u,a,name] of [[100,100,"Multilevel federal liberalism"],[100,20,"Regional federal liberalism"]]){
  const base=G.CATALOG.find(p=>p.name==="Regional federal liberalism").vector,axis=Object.fromEntries(Object.entries(base).map(([k,v])=>[k,v<0?[Math.round(-100*v),0]:[0,Math.round(100*v)]]));
  axis.u=[0,u];axis.a=[0,a];assert.equal(G.rank({axis,bonus:{unionforce:.58},questionnaire:20},"ideology")[0].name,name)}
+// Green politics is a left family: a market-oriented, pro-defence respondent with mild ecology must not land in it.
+{const g=vm.runInContext("({fam:n=>CATALOG.find(p=>p.kind==='ideology'&&p.name===n).family})",ctx);assert.equal(g.fam("Ecomodernism"),"Liberalism");assert.equal(g.fam("Conservative environmentalism"),"Conservatism");
+ for(const mode of ["quick","standard"]){const r=run({p:.7,m:.6,e:-.3,d:.9,l:-.3,f:.9,v:.8,q:.9,u:.5},mode);const top=G.rank(r,"ideology")[0];assert.notEqual(g.fam(top.name),"Green politics",mode+": "+top.name)}}
 console.log("test-v26 ok");

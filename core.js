@@ -12,22 +12,23 @@ const MAIN_GROUPS=[
  ["Government & institutions",["d","g","t","l"]],
  ["Justice, society & identity",["j","c","s","r","i","o"]],
  ["Economy, trade & development",["p","m","trade","e","k"]],
- ["International outlook & cooperation",["b","u","a","ideodip"]],
+ ["International outlook & cooperation",["b","integ","ideodip"]],
  ["Defence & military intervention",["f","v"]]
 ];
 const RESILIENCE_AXES=["defindustry","criticaltech","energy","food"];
 const RESILIENCE_AXIS=["resilience","Market-led supply","Strategic resilience","Security of essential supplies across defence, critical technology, energy and food."];
 const TRADE_AXIS=["trade","Open markets","Protection & autonomy","Free trade and market-led supply, against traditional protection of domestic industry and strategic autonomy in defence, critical technology, energy, food and basic goods."];
-function mainAxisSpec(k){return k==="trade"?TRADE_AXIS:k==="resilience"?RESILIENCE_AXIS:AXES.find(a=>a[0]===k)}
+const INTEG_AXIS=["integ","Sovereign cooperation","Federation","How far countries should pool sovereignty, from treaty cooperation between independent states, through regional union, to federation at regional and worldwide level. The Federalism tag shows at which level."];
+function mainAxisSpec(k){return k==="integ"?INTEG_AXIS:k==="trade"?TRADE_AXIS:k==="resilience"?RESILIENCE_AXIS:AXES.find(a=>a[0]===k)}
 const MAIN_AXES=MAIN_GROUPS.flatMap(([,keys])=>keys.map(mainAxisSpec));
-function mainPair(r,k){if(k==="trade"){const w=r?.axis?.w,rs=mainPair(r,"resilience"),pairs=[w?[w[1],w[0]]:null,rs].filter(Boolean);if(!pairs.length)return undefined;let l=Math.round(pairs.reduce((s,x)=>s+x[0],0)/pairs.length),p=Math.round(pairs.reduce((s,x)=>s+x[1],0)/pairs.length);if(l+p>100)p=100-l;return [l,p]}if(k!=="resilience"&&!(k==="v"&&r?.questionnaire>=9))return r?.axis?.[k];const keys=k==="v"?["v","defend","regime","interest"]:RESILIENCE_AXES;const pairs=keys.map(k=>r?.axis?.[k]).filter(x=>Array.isArray(x));if(pairs.length<2)return undefined;let l=Math.round(pairs.reduce((s,x)=>s+x[0],0)/pairs.length),p=Math.round(pairs.reduce((s,x)=>s+x[1],0)/pairs.length);if(l+p>100)p=100-l;return [l,p]}
+function mainPair(r,k){if(k==="integ"){const ps=["u","a"].map(x=>r?.axis?.[x]).filter(Boolean);if(!ps.length)return undefined;let l=Math.round(ps.reduce((s,x)=>s+x[0],0)/ps.length),p=Math.round(ps.reduce((s,x)=>s+x[1],0)/ps.length);if(l+p>100)p=100-l;return [l,p]}if(k==="trade"){const w=r?.axis?.w,rs=mainPair(r,"resilience"),pairs=[w?[w[1],w[0]]:null,rs].filter(Boolean);if(!pairs.length)return undefined;let l=Math.round(pairs.reduce((s,x)=>s+x[0],0)/pairs.length),p=Math.round(pairs.reduce((s,x)=>s+x[1],0)/pairs.length);if(l+p>100)p=100-l;return [l,p]}if(k!=="resilience"&&!(k==="v"&&r?.questionnaire>=9))return r?.axis?.[k];const keys=k==="v"?["v","defend","regime","interest"]:RESILIENCE_AXES;const pairs=keys.map(k=>r?.axis?.[k]).filter(x=>Array.isArray(x));if(pairs.length<2)return undefined;let l=Math.round(pairs.reduce((s,x)=>s+x[0],0)/pairs.length),p=Math.round(pairs.reduce((s,x)=>s+x[1],0)/pairs.length);if(l+p>100)p=100-l;return [l,p]}
 const measuredMain=r=>MAIN_AXES.filter(a=>mainPair(r,a[0]));
 // More weight for foundational political and social issues, fewer near-duplicate policy scenarios.
-const QUICK_DIRECT=new Set([...MAIN_AXES.map(a=>a[0]).filter(k=>k!=="v"&&k!=="resilience"&&k!=="trade"),"w"]);
+const QUICK_DIRECT=new Set([...MAIN_AXES.map(a=>a[0]).filter(k=>k!=="v"&&k!=="resilience"&&k!=="trade"&&k!=="integ"),"w","u","a"]);
 const QUICK_COMPONENTS={v:1,defend:1,defindustry:1,food:1};
 const CORE_DEPTH={c:[4,6],j:[4,6],s:[4,6],b:[4,6],p:[6,8],m:[6,8],e:[4,6],t:[4,6],d:[4,6],l:[4,4],r:[4,6],u:[4,6],a:[4,6]};
 const V17_SINGLE_POLES={...QUICK_COMPONENTS,q:1,n:1,h:1,aid:1,dem:1,regime:0,interest:0,sanction:1,depend:1,source:1,criticaltech:1,energy:1,consumer:0};
-function questionCount(k,mode){if(mode==="quick")return QUICK_DIRECT.has(k)?2:Object.hasOwn(QUICK_COMPONENTS,k)?1:0;if(QUICK_DIRECT.has(k))return (CORE_DEPTH[k]||[2,4])[mode==="standard"?0:1];return mode==="standard"?1:2}
+function questionCount(k,mode){if(mode==="quick")return ["p","m","e","u","a"].includes(k)?4:QUICK_DIRECT.has(k)?2:Object.hasOwn(QUICK_COMPONENTS,k)?1:0;if(QUICK_DIRECT.has(k))return (CORE_DEPTH[k]||[2,4])[mode==="standard"?0:1];return mode==="standard"?1:2}
 function traitQuestionCount(k,mode){if(typeof RETIRED_TRAITS!=="undefined"&&RETIRED_TRAITS.has(k))return 0;if(k==="presexec")return mode==="quick"?1:mode==="standard"?2:4;if(k==="unionforce")return mode==="quick"?0:mode==="standard"?2:4;if(["sscrim","transsport","cannabis","drugdecrim"].includes(k))return mode==="quick"?1:2;const core=Object.hasOwn(INSTITUTIONAL_TRAITS,k)||k==="nuclearweapons"||k==="nuclearenergy";return mode==="quick"?(core?1:0):mode==="standard"||!core?2:4}
 const MODES=Object.fromEntries(["quick","standard","full"].map((mode,i)=>[mode,{title:["Quick","Standard","Complete"][i],total:AXIS_KEYS.reduce((s,k)=>s+questionCount(k,mode),0)+Object.keys(ALL_TRAITS).reduce((s,k)=>s+traitQuestionCount(k,mode),0)}]));MODES.classic={title:"Previous classic session",total:116};
 function shuffleCopy(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -67,7 +68,7 @@ function scoreQuestions(ids,answers,questionnaire=8){
 function validResult(r){if(!r||!r.axis||typeof r.axis!=="object")return false;const ks=Object.keys(r.axis);return ks.length>0&&ks.every(k=>AXIS_KEYS.includes(k)&&Array.isArray(r.axis[k])&&r.axis[k].length===2&&r.axis[k].every(v=>Number.isFinite(v)&&v>=0&&v<=100)&&r.axis[k][0]+r.axis[k][1]<=100)}
 function rawVectorFor(r){return Object.fromEntries(Object.entries(r.axis).map(([k,a])=>[k,(a[1]-a[0])/100]))}
 function vectorFor(r){const vec=rawVectorFor(r);if(r.questionnaire>=9){const v=mainPair(r,"v");if(v)vec.v=(v[1]-v[0])/100;else delete vec.v}return vec}
-function similarity(result,profile,focus=[]){const vec=vectorFor(result);let sum=0,weights=0,shared=0,dot=0,nx=0,ny=0;for(const [k,v] of Object.entries(vec)){if(!Number.isFinite(profile.vector[k])||(focus.length&&!focus.includes(k)))continue;const w=axisWeight(k),y=profile.vector[k];sum+=(v-y)**2*w;weights+=w;shared++;dot+=v*y*w;nx+=v*v*w;ny+=y*y*w}
+function similarity(result,profile,focus=[]){const vec=vectorFor(result);let sum=0,weights=0,shared=0,dot=0,nx=0,ny=0;for(const [k,v] of Object.entries(vec)){if(!Number.isFinite(profile.vector[k])||(focus.length&&!focus.includes(k)))continue;const w=axisWeight(k)*(!focus.length&&typeof DEFINING_AXES!=="undefined"?(DEFINING_AXES[profile.family]?.[k]??1):1),y=profile.vector[k];sum+=(v-y)**2*w;weights+=w;shared++;dot+=v*y*w;nx+=v*v*w;ny+=y*y*w}
  // Monarchy as a reference trait for countries and historical regimes.
  if(!focus.length&&["country","regime","region"].includes(profile.kind)&&Number.isFinite(profile.mona)&&Number.isFinite(result.bonus?.mona)){const w=1;sum+=(2*(result.bonus.mona-profile.mona))**2*w;weights+=w}
  if(!focus.length&&profile.kind==="ideology"){const d=vec.d,democratic=Number.isFinite(d)&&d>=.5,a=Math.max(vec.a??-1,vec.u??-1);for(const [k,target] of Object.entries(FORM_TRAIT_ANCHORS[profile.name]||{})){const v=result.bonus?.[k];if(!Number.isFinite(v)||k==="monapower"||k==="globalexec")continue;
