@@ -2437,7 +2437,10 @@ spriteImage.src = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD
 // The same deterministic PolitiScales motto is available to every report panel.
 function flagCharacteristics(scores,bonus){
   const characteristics=[];
-  for(const k of ["c","b","p","m","s","j","e","t"]){const a=scores[k]||[0,0];characteristics.push({name:k+(a[0]>a[1]?"0":"1"),value:Math.max(...a)});}
+  // Strength is the net lean, not the share of one pole, so a balanced axis gives no colour. Widely held positions (reform rather than revolution,
+  // humanitarian rather than nationalist outlook, growth-first) weigh less than the positions that set a profile apart, so the flag shows what defines the result.
+  const FLAG_POLE_WEIGHT={p0:1.2,p1:1.2,m0:1.1,m1:1.1,e0:1.15,e1:.85,s0:.85,s1:1,c0:.85,c1:.85,b0:.7,b1:1,j0:.7,j1:.85,t0:1,t1:.45};
+  for(const k of ["c","b","p","m","s","j","e","t"]){const a=scores[k]||[0,0],name=k+(a[0]>a[1]?"0":"1");characteristics.push({name,value:Math.min(1,Math.abs(a[1]-a[0])*(FLAG_POLE_WEIGHT[name]??1))});}
   for(const [name,value] of Object.entries(bonus||{})){const threshold={anar:.9,prag:.5,femi:.95,vega:.85,reli:.5,mona:.5}[name];if(value>threshold)characteristics.push({name,value});}
   return characteristics.sort((a,b)=>b.value-a.value);
 }
@@ -2451,7 +2454,8 @@ function makeFlag(canvas, scores, bonus, customColors, customShape){
   const characteristics=flagCharacteristics(scores,bonus),axesValues={};
   for(const k of ["c","b","p","m","s","j","e","t"]){const a=scores[k]||[0,0];axesValues[k]=a[1]-a[0];}
 
-function findFlagColors() {
+function findFlagColors(relax) {
+  relax = relax || 1;
   var colors = [];
 
   for (var i = 0; i < flagColors.length; i++) {
@@ -2466,7 +2470,7 @@ function findFlagColors() {
         if (characteristics[k].name == flagColors[i].cond[j].name) {
           charFound = 1;
           if (
-            characteristics[k].value < flagColors[i].cond[j].vmin ||
+            Math.min(1, characteristics[k].value * relax) < flagColors[i].cond[j].vmin ||
             characteristics[k].value > flagColors[i].cond[j].vmax
           )
             accepted = 0;
@@ -2497,6 +2501,8 @@ function findFlagColors() {
     return b.value - a.value;
   });
 
+  // A flag needs at least two colours: if only one value is strong, let the next clearest values in at a lower threshold.
+  if (colors.length < 2 && relax === 1) return findFlagColors(1.6);
   return colors;
 }
 
