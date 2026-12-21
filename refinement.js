@@ -201,3 +201,107 @@ for(const [name,base,family,branch,international,description] of FEDERAL_SHADES)
  const p=CATALOG.find(p=>p.kind==="ideology"&&p.name===base);
  CATALOG.push({...p,name,parent:base,family,branch,description,vector:{...p.vector,...Object.fromEntries(NEW_KEYS.map((k,i)=>[k,international[i]]))}});
 }
+
+// V19: constitutional form is separate from economic ideology and geographic scope.
+// These are supplementary traits, not additional main axes.
+Object.assign(ALL_TRAITS,{
+ monapower:["Monarchical executive power","If there is a hereditary monarch, should the crown govern directly or be constrained by elected institutions?"],
+ globalexec:["Worldwide authoritarian rule","If worldwide political institutions exist, should their executive be free from competitive elections and independent constitutional checks?"]
+});
+const V19_FORM_TEXT={
+ mona:[
+ [true,"A hereditary monarch is an acceptable head of state, regardless of how much governing power the office has.","This asks about hereditary succession itself. The powers of the monarch are a separate question."],
+ [false,"The head of state should be chosen by a nonhereditary process, rather than inheriting the office.","This concerns succession, independently of whether government is democratic or authoritarian."]],
+ monapower:[
+ [true,"If a country has a monarch, the monarch should personally hold ultimate governing power rather than answer to elected institutions.","Answer hypothetically if you prefer a republic. This asks specifically about absolute versus constitutional monarchy."],
+ [false,"If a country has a monarch, elected institutions and independent courts should be able to limit the monarch's governing decisions.","The crown could be ceremonial or have defined powers, but would not possess unlimited authority."]],
+ globalexec:[
+ [true,"If a worldwide political government exists, it should be able to govern without competitive elections or independent constitutional checks.","Answer hypothetically even if you oppose a world government. This concerns the way its authority would be exercised, not whether it should exist."],
+ [false,"If a worldwide political government exists, it should be accountable through political competition and enforceable constitutional limits.","This is about the distribution and accountability of global political power, independently of whether you support global integration."]]
+};
+V17_QUESTIONS.push(...Object.entries(V19_FORM_TEXT).flatMap(([trait,rows])=>rows.map(([positive,question,help])=>({v17:true,v19:true,trait,positive,question,help,answer:0,valuesYes:positive?[{axis:trait,value:3}]:[],valuesNo:positive?[]:[{axis:trait,value:3}]}))));
+// The generic parent remains for explanatory context and legacy references, not as a competing final shade.
+const monarchParent=CATALOG.find(p=>p.kind==="ideology"&&p.name==="Monarchism");
+monarchParent.referenceOnly=true;
+CATALOG.find(p=>p.kind==="ideology"&&p.name==="Absolute monarchism").branch="Absolute & imperial monarchy";
+const newShade=(name,base,family,branch,patch,description,anchors={})=>{
+ const p=CATALOG.find(p=>p.kind==="ideology"&&p.name===base);
+ if(!p)throw Error("Unknown base "+base);
+ CATALOG.push({kind:"ideology",name,parent:base,family,branch,description,vector:{...p.vector,...patch}});
+ FORM_TRAIT_ANCHORS[name]=anchors;
+};
+const AUTH="Nationalism & authoritarianism", CONS="Conservatism", LIB="Liberalism", SOC="Social democracy & socialism";
+newShade("Parliamentary liberal monarchism","Civic liberalism",LIB,"Civic & constitutional",{d:1,l:1,g:-.2,s:-.2,r:.8},"A hereditary, primarily ceremonial crown alongside parliamentary government, civil liberties and constitutional checks.",{mona:1,monapower:0});
+newShade("Social-democratic monarchism","Social democracy",SOC,"Reformist left",{d:1,l:.9,g:-.3,s:-.7},"A parliamentary monarchy with elected governments, civil rights and social-democratic economic policy.",{mona:1,monapower:0});
+newShade("Executive constitutional monarchism","Liberal conservatism",CONS,"Liberal & constitutional",{d:.35,l:.45,g:.6,s:.65},"A crown with substantive executive powers, constrained by a constitution and representative institutions; unlike absolute monarchy, its authority is not unlimited.",{mona:1,monapower:.5});
+newShade("Enlightened absolutism","Absolute monarchism",AUTH,"Absolute & imperial monarchy",{d:-1,l:-.3,s:-.3,r:.6,k:.7,t:.8},"A hereditary ruler retains ultimate authority while pursuing administrative, educational or social reforms from above.",{mona:1,monapower:1});
+newShade("Theocratic absolute monarchism","Absolute monarchism",AUTH,"Absolute & imperial monarchy",{d:-1,l:-1,r:-1,s:.8,g:1},"Hereditary sovereign rule justified through religious authority, without effective elected constraints.",{mona:1,monapower:1});
+newShade("Imperial theocratic monarchism","Theocratic absolute monarchism",AUTH,"Absolute & imperial monarchy",{a:1,u:.5,n:.9,q:.9,b:.1,f:1,v:.7},"A religiously legitimised hereditary ruler exercises supreme political authority over multiple peoples and territories.",{mona:1,monapower:1,globalexec:1});
+newShade("Stalinism","Centralised state socialism",AUTH,"Revolutionary state socialism",{d:-1,l:-1,j:.95,g:1,s:.45,b:.3,u:.3,a:-.7,q:.6,n:.3,k:.9},"A highly centralised one-party system with forced collectivisation, command economics, personal dictatorship and political repression.");
+newShade("Trotskyism","Internationalist state socialism",AUTH,"Revolutionary state socialism",{b:-1,u:.6,a:1,g:.2,d:-.5,l:-.4,t:-1},"A revolutionary Marxist tradition centred on international revolution and opposition to Stalinist bureaucracy; historical Trotskyist currents differ over political institutions.");
+newShade("Maoism","Centralised state socialism",AUTH,"Revolutionary state socialism",{d:-1,l:-1,j:.8,k:-.3,g:.8,b:.3,u:-.7,a:-.5,e:.3,t:-1},"Revolutionary Marxism emphasising peasant mobilisation, party leadership and continuing political transformation.");
+newShade("Soviet federal communism","Internationalist state socialism",AUTH,"Revolutionary state socialism",{u:1,a:-.5,g:.5,d:-.85,l:-.85},"A union of socialist republics under one-party political authority, without necessarily establishing a worldwide federal state.");
+newShade("Global Soviet federal communism","Internationalist state socialism",AUTH,"Revolutionary state socialism",{u:.3,a:1,g:.35,d:-1,l:-1,q:.7,n:.8},"A hypothetical worldwide federation of socialist republics with common planning and a dominant revolutionary party, distinct from democratic federal socialism.",{globalexec:1});
+newShade("Global centralised communism","Internationalist state socialism",AUTH,"Revolutionary state socialism",{u:-1,a:1,g:1,d:-1,l:-1,q:.7,n:.9},"A hypothetical worldwide centralised communist state, with concentrated political and economic authority rather than autonomous regional federations.",{globalexec:1});
+newShade("Global democratic federal socialism","Democratic federal socialism",SOC,"Democratic socialism",{u:.5,a:1,d:1,l:.9,g:-.7,b:-1},"A worldwide socialist federation governed by competitive democratic institutions and constitutional safeguards, rather than a worldwide one-party state.",{globalexec:0});
+newShade("Worldwide dictatorship","Authoritarian developmentalism",AUTH,"Global authoritarian governance",{a:1,u:-1,d:-1,l:-1,g:1,n:.9,q:.7,p:0,m:0,b:-.4},"A hypothetical centralised worldwide political authority with few independent checks. It is not necessarily socialist, nationalist or hereditary.",{globalexec:1});
+newShade("Global authoritarian federalism","Authoritarian developmentalism",AUTH,"Global authoritarian governance",{a:1,u:1,d:-1,l:-1,g:-.3,n:.8,q:.7},"A hypothetical worldwide political federation in which territorial units retain some powers, but political competition and civil liberties are restricted.",{globalexec:1});
+newShade("Military authoritarianism","Authoritarian developmentalism",AUTH,"Authoritarian right",{d:-1,l:-.9,g:.8,f:1,j:.8,s:.6,b:.7,u:-.7,a:-.8},"Political authority concentrated in military leaders rather than elected institutions, with a strong emphasis on order and security.");
+newShade("National Socialism (Nazism)","Fascism",AUTH,"Authoritarian right",{c:1,b:1,i:-1,o:-1,d:-1,l:-1,j:1,m:-.8,t:-.8,a:-1,u:-1},"A racist totalitarian ideology combining extreme ethnonationalism, antisemitism, dictatorship and expansionism. Nazi rule perpetrated the Holocaust and other crimes.");
+newShade("Global fascist imperialism","Fascism",AUTH,"Global authoritarian governance",{a:1,u:-1,b:1,g:1,d:-1,l:-1,n:1,q:1},"A hypothetical expansionist fascist order under a dominant central political authority. Unlike voluntary world federalism, it is based on imposed hierarchy and suppression of political pluralism.",{globalexec:1});
+newShade("Clerical authoritarianism","Traditional conservatism",AUTH,"Authoritarian right",{d:-.8,l:-.8,r:-1,g:.7,s:1,b:.7,a:-.8,u:-.6},"Authoritarian government justified through religious institutions and traditional social hierarchy, without requiring hereditary monarchy.");
+Object.assign(FORM_TRAIT_ANCHORS,{
+ "Absolute monarchism":{mona:1,monapower:1,anar:0},
+ "Constitutional monarchism":{mona:1,monapower:0,anar:0},
+ "Monarchism":{mona:1,anar:0},
+ "Global federal liberalism":{globalexec:0},
+ "Multilevel federal liberalism":{globalexec:0},
+ "Global federal socialism":{globalexec:0},
+ "Global federalism":{globalexec:0},
+ "Multilevel federalism":{globalexec:0},
+ "Global green federalism":{globalexec:0}
+});
+// Historical references use illustrative policy estimates, not endorsements or psychometric evidence.
+const HISTORICAL_AUTHORITARIANS=[
+ ["Joseph Stalin","Soviet dictator; command economy, forced collectivisation and political repression.","Stalinism",{},true],
+ ["Adolf Hitler","Nazi dictator; racist totalitarian rule, the Holocaust and aggressive expansion.","National Socialism (Nazism)",{},true],
+ ["Benito Mussolini","Italian fascist dictator; one-party rule and state-directed corporatism.","Fascism",{p:.3,m:-.9,r:0},true],
+ ["Vladimir Lenin","Bolshevik revolutionary; founding leader of the Soviet state and one-party rule.","Marxism–Leninism",{t:-1,d:-.85,l:-.85,b:-.9,k:.7},true],
+ ["Leon Trotsky","Marxist revolutionary and theorist of permanent revolution, opponent of Stalin.","Trotskyism",{},true],
+ ["Mao Zedong","Chinese Communist leader; revolutionary one-party rule and collectivisation.","Maoism",{},true],
+ ["Francisco Franco","Spanish military dictator; conservative, nationalist and repressive rule.","Military authoritarianism",{r:-.85,p:.6,m:-.5,s:1},true],
+ ["António de Oliveira Salazar","Portuguese authoritarian leader; corporatist and Catholic conservative politics.","Clerical authoritarianism",{p:.6,m:-.6,f:.2},true],
+ ["Augusto Pinochet","Chilean military dictator; political repression and market-oriented economic reforms.","Military authoritarianism",{p:1,m:.8,w:.7,r:-.2},true],
+ ["Kim Il Sung","North Korean dictator; one-party state, Juche and dynastic succession.","Stalinism",{b:1,u:-1,a:-1,w:-1},true],
+ ["Pol Pot","Khmer Rouge leader; radical agrarian communism and genocidal rule.","Maoism",{k:-1,e:-.5,b:1,i:-1,o:-1},true],
+ ["Nicolae Ceaușescu","Romanian Communist dictator; central planning, personal rule and nationalist independence.","Stalinism",{b:.9,u:-.8,a:-.8},true],
+ ["Josip Broz Tito","Yugoslav Communist leader; one-party rule, worker self-management and nonalignment.","Internationalist state socialism",{g:-.65,u:.8,a:-.5,m:-.65,p:-.8,n:-.4,q:-.5},true],
+ ["Ruhollah Khomeini","Founder of the Islamic Republic of Iran; clerical political authority.","Clerical authoritarianism",{p:.1,m:-.65,t:-.8},true],
+ ["Saddam Hussein","Iraqi Ba'athist dictator; authoritarian Arab nationalism and state-directed development.","Military authoritarianism",{p:-.2,m:-.8,r:.25,b:1},true],
+ ["Louis XIV","French king associated with royal absolutism and centralisation.","Absolute monarchism",{r:-.8,s:1},false],
+ ["Joseph II","Habsburg ruler associated with enlightened absolutism and reforms from above.","Enlightened absolutism",{},false],
+ ["Frederick the Great","Prussian king associated with enlightened absolutism and military state-building.","Enlightened absolutism",{f:1,g:.9},false]
+];
+for(const [name,role,base,patch,excludeCabinet] of HISTORICAL_AUTHORITARIANS){
+ const p=CATALOG.find(x=>x.kind==="ideology"&&x.name===base);
+ if(!CATALOG.some(x=>x.kind==="person"&&x.name===name))CATALOG.push({kind:"person",name,role,vector:{...p.vector,...patch},excludeCabinet});
+}
+
+for(const p of CATALOG.filter(x=>x.kind==="ideology"&&!x.referenceOnly)){
+ const anchors=FORM_TRAIT_ANCHORS[p.name]??={};
+ if(!Object.hasOwn(anchors,"mona"))anchors.mona=0;
+ if(p.vector.a>.5&&!Object.hasOwn(anchors,"globalexec"))anchors.globalexec=p.vector.d<-.4?1:p.vector.d>.4?0:.5;
+}
+
+// Do not describe an answer supporting an unaccountable global executive as liberal federalism.
+const geographicScopeRank=strategyRank;
+strategyRank=function(r,group){
+ const rows=geographicScopeRank(r,group);
+ if(group!==integrationDoctrine||!(rawVectorFor(r).a>.1)||!(r.bonus?.globalexec>=.67))return rows;
+ const labels={
+  "Global-first federalism": ["Global-first authoritarian integration","Supports binding worldwide political authority with limited executive accountability, while preferring regional autonomy."],
+  "Multilevel federalism": ["Multilevel authoritarian integration","Supports regional and worldwide political institutions, including a global executive with limited accountability."],
+  "Selective global integration":["Selective global authoritarian integration","Favours binding worldwide authority with limited executive accountability, while taking a mixed position on regional integration."]
+ };
+ return rows.map(p=>labels[p.name]?{...p,name:labels[p.name][0],description:labels[p.name][1]}:p);
+};
