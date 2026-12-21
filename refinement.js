@@ -157,3 +157,47 @@ const V17_QUESTIONS=[
  ...Object.entries(V17_TEXT).flatMap(([k,rows])=>rows.map(([pole,question,help])=>({v17:true,question,help,answer:0,valuesYes:[{axis:k+pole,value:3}],valuesNo:[{axis:k+(1-pole),value:3}]}))),
  ...Object.entries(V17_TRAIT_TEXT).flatMap(([trait,rows])=>rows.map(([positive,question,help])=>({v17:true,trait,positive,question,help,answer:0,valuesYes:positive?[{axis:trait,value:3}]:[],valuesNo:positive?[]:[{axis:trait,value:3}]})))
 ];
+
+// V18: distinguish political integration at the regional and worldwide levels.
+// Append rather than replace questions so saved sessions keep their original IDs.
+V17_QUESTIONS.push(...[
+ ["u",0,"Independent countries should remain politically autonomous within their own region, rather than form a regional federation.","Consider only a regional political union of sovereign countries, such as a hypothetical federation in Europe, Africa or Asia. Your position on worldwide government is a separate question."],
+ ["u",1,"I would support a regional federation in which independent countries share a common constitutional government.","A regional federation could have its own elected or otherwise constituted institutions and defined lawmaking powers. This does not imply support for a worldwide federation."],
+ ["u",0,"Regional organisations should cooperate through treaties rather than have their own binding lawmaking powers.","Think of cooperation among neighbouring independent countries, not provinces or states within one country."],
+ ["u",1,"A regional political union should be able to make binding decisions in its agreed areas without every member government approving each decision.","Consider delegated regional powers. Assume countries retain authority in other areas."],
+ ["a",0,"Even if worldwide cooperation is valuable, countries should not form a world federation with a common political government.","Consider a federation of countries on a worldwide scale, not a regional federation or ordinary international agreements."],
+ ["a",1,"I would support a world federation in which countries share a common constitutional government with defined powers.","Think of worldwide political institutions with powers of their own, while countries can retain autonomy in other areas. You can support this even if you oppose regional federations."],
+ ["a",0,"Worldwide organisations should depend on voluntary agreements among countries rather than make binding laws of their own.","Consider the powers of genuinely global institutions, independently of any regional organisations."],
+ ["a",1,"Worldwide institutions should be able to make binding decisions in agreed global policy areas without every national government approving each decision.","Think of shared global powers for issues requiring worldwide action, not cooperation limited to a particular region."]
+].map(([k,pole,question,help])=>({v17:true,v18:true,question,help,answer:0,valuesYes:[{axis:k+pole,value:3}],valuesNo:[{axis:k+(1-pole),value:3}]})));
+
+// The two geographical scales are independent of one another and of security alliances.
+const integrationDoctrine=STRATEGY_MODELS.find(g=>g[0]==="Regional and global integration");
+integrationDoctrine[1]=integrationDoctrine[3]=["u","a"];
+integrationDoctrine[2]=[
+ ["Global-first federalism","Favours binding worldwide political authority, while preferring sovereign countries to cooperate regionally without forming regional federations.",[-1,1]],
+ ["Regional-first federalism","Favours binding regional political unions, while preferring voluntary agreements between countries or blocs at the worldwide level.",[1,-1]],
+ ["Multilevel federalism","Supports shared constitutional authority both within regional unions and at the worldwide level, with defined country-level responsibilities.",[1,1]],
+ ["Sovereign multilateralism","Supports sovereign decision-making at both levels; regional and worldwide cooperation can still take place through treaties.",[-1,-1]],
+ ["Selective global integration","Supports binding worldwide institutions but takes a more mixed position on regional political integration.",[0,1]],
+ ["Selective regional integration","Supports binding regional institutions but takes a more mixed position on worldwide political integration.",[1,0]],
+ ["Regional autonomy with mixed global cooperation","Prefers regional sovereignty, with a mixed position on binding worldwide powers.",[-1,0]],
+ ["Global autonomy with mixed regional cooperation","Prefers voluntary worldwide cooperation, with a mixed position on binding regional powers.",[0,-1]],
+ ["Balanced institutional cooperation","Takes a mixed or moderate position on binding political authority at both scales.",[0,0]]
+];
+
+// Keep the existing ideological families and add distinct combinations inside them.
+const FEDERAL_SHADES=[
+ ["Global federal liberalism","Liberal internationalism","Liberalism","Internationalist",[-1,1,-.2,-.6,.6,.4],"Constitutional liberalism on a worldwide scale, with a preference for a direct federation of countries rather than separate regional political federations."],
+ ["Regional-first federal liberalism","Liberal internationalism","Liberalism","Internationalist",[1,-1,.7,.7,.6,.4],"Liberal constitutional government and regional federal unions, with global cooperation remaining primarily treaty-based."],
+ ["Multilevel federal liberalism","Liberal internationalism","Liberalism","Internationalist",[1,1,.7,.7,.6,.4],"A liberal constitutional order sharing powers at both regional and worldwide levels while retaining individual rights and other national responsibilities."],
+ ["Global federalism","Federalism","Centrism & governance","International relations",[-1,1,-.2,-.6,.2,.1],"A direct worldwide federation with constitutionally limited common institutions, without requiring the formation of regional federal blocs."],
+ ["Regional federalism","Federalism","Centrism & governance","International relations",[1,-1,.6,.7,.2,.1],"Regional political federation combined with voluntary international cooperation rather than a worldwide federal government."],
+ ["Multilevel federalism","Federalism","Centrism & governance","International relations",[1,1,.6,.7,.2,.1],"A federal arrangement in which national, regional and worldwide institutions have their own defined responsibilities."],
+ ["Global federal socialism","Democratic federal socialism","Social democracy & socialism","Democratic socialism",[-1,1,-.2,-.6,.6,.5],"Democratic social ownership and solidarity paired with a worldwide federation, without making regional federal blocs a prerequisite."],
+ ["Global green federalism","Green politics","Green politics","Ecological",[-1,1,-.3,-.6,.2,.5],"Ecological governance with enforceable worldwide institutions and decentralised regional cooperation rather than mandatory regional political federation."]
+];
+for(const [name,base,family,branch,international,description] of FEDERAL_SHADES){
+ const p=CATALOG.find(p=>p.kind==="ideology"&&p.name===base);
+ CATALOG.push({...p,name,parent:base,family,branch,description,vector:{...p.vector,...Object.fromEntries(NEW_KEYS.map((k,i)=>[k,international[i]]))}});
+}

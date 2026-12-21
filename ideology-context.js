@@ -98,6 +98,15 @@ function ideologyOverlap(model,compact=false){
 
 /* Conceptual explanations of the catalog shades. */
 const SHADE_CONTEXT={
+ "Global federal liberalism":"It applies constitutional limits, civil rights and representative government to worldwide institutions. Unlike regional federal liberalism, it does not require neighbouring countries to first unite into political blocs.",
+ "Regional-first federal liberalism":"It extends the liberal constitutional tradition to regional federations while reserving worldwide cooperation for treaties and negotiated agreements.",
+ "Multilevel federal liberalism":"It combines regional and worldwide federal institutions with constitutional safeguards. Powers are allocated to the level that can exercise them effectively while protecting individual rights.",
+ "Global federalism":"It envisages a common worldwide political constitution with directly shared powers, while countries can retain domestic autonomy. Regional federations are not a necessary intermediate level.",
+ "Regional federalism":"It pools constitutional powers among countries in a geographical region, while rejecting the need for a world government.",
+ "Multilevel federalism":"It distributes political responsibilities across national, regional and worldwide levels, limiting each level to its defined powers.",
+ "Global federal socialism":"It combines democratic socialism with cross-border political institutions capable of addressing worldwide economic and social problems, without requiring regional federal blocs.",
+ "Global green federalism":"It applies ecological political principles to worldwide governance, giving common institutions powers over global environmental problems while leaving regional political organisation open.",
+
  "Civic liberalism": "Unlike a purely individualist reading of liberalism, it treats equal citizenship and shared institutions as foundations for durable freedom.",
  "Social liberalism": "Associated with thinkers such as T. H. Green and L. T. Hobhouse, it regards education, security and opportunity as conditions for exercising liberty rather than alternatives to it.",
  "Classical liberalism": "Its roots include John Locke and classical political economy; the emphasis is on limiting arbitrary power and allowing individuals to pursue their own purposes.",
