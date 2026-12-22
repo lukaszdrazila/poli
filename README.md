@@ -194,3 +194,4 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - The result image takes the colours of the resulting ideology family: header gradient, background tint, accent lines and dark cards.
 - Cabinet: a portfolio counts only where it was the person's theme. Heads of state and government count for the leadership seats, ministers and others for the fields in which they served (a list of known fields complements the main role). Otherwise the portfolio match is discounted and a penalty applies; each card says whether the person served in the field, or whether it is a core, partial or no core theme.
 - Report tabs: rounded bar with inner padding, one evenly filled row on wide screens and equal-width rows on medium screens.
+- History timeline: living people are excluded, the last era is 'Since 1900', and personalities added from V29 on are placed at their period of activity rather than their birth year.
