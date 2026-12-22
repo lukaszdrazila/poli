@@ -205,3 +205,4 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - New trade doctrine "Common-market strategic autonomy"; trade doctrines also compare the position on tariffs against allies.
 - Question counts: Quick 72, Standard 126, Complete 199.
 - The start page says that a shorter test can be continued to a longer one with answers kept.
+- Neutral tag wording: "Trans rights: Restrict / Support" is now "Sex and gender rules: Birth sex first / Gender identity first"; abortion reads "Only in exceptional cases / Generally legal".

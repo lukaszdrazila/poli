@@ -456,7 +456,7 @@ function traitTagPanel(r=result,compact=false){
 // V21: detailed indicators and preferences shown as tags under the core value they belong to.
 const AXIS_TAGS={
  d:[["t","mona","Monarchy",["Republic","Monarchy"]],["t","presexec","Executive",["Parliamentary","Presidential"]],["t","techgov","Technocracy"],["t","directdem","Direct democracy"],["t","anar","Anarchism"]],
- s:[["c","ss","Same-sex couples"],["m",["x_gendrec","transsport"],"Trans rights",["Restrict","Support"]],["t","x_abortion","Abortion",["Restricted","Legal"]],["t","x_assisted","Assisted dying",["Oppose","Allow"]],["t","femi","Gender equality",["Roles may differ","Equal in principle"]]],
+ s:[["c","ss","Same-sex couples"],["m",["x_gendrec","transsport"],"Sex and gender rules",["Birth sex first","Gender identity first"]],["t","x_abortion","Abortion",["Only in exceptional cases","Generally legal"]],["t","x_assisted","Assisted dying",["Oppose","Allow"]],["t","femi","Gender equality",["Roles may differ","Equal in principle"]]],
  l:[["t","cannabis","Cannabis",["Keep illegal","Legalise"]],["t","drugdecrim","Drug possession",["Criminal offence","Health issue"]]],
  i:[["a","h","Official language"]],
  trade:[["g","circle","Economic security"],["a","w","Traditional protection"],["a","depend","Authoritarian suppliers"],["a","consumer","Basic goods"],["a","defindustry","Defence industry"],["a","criticaltech","Critical technology"],["a","energy","Energy"],["a","food","Staple food"]],
