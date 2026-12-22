@@ -219,3 +219,4 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - Quick asks one statement per side on the economic and ecological scales. The integration scales keep four, because federation and majority voting are different questions. Complete asks fewer ownership, regulation and union-by-force statements.
 - The header badges use the same thresholds as the Federalism tag.
 - Question counts: Quick 67, Standard 133, Complete 200.
+- Any answer can be changed from a list: "All answers" during a test and "Change answers" on the result. After a test this works for the last one completed in the same browser.
