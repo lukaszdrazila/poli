@@ -647,3 +647,6 @@ body:has(.report-mode) header .shell{max-width:1450px}.report-mode .top-result h
 @media (min-width:761px){.report-nav{border-radius:14px}.report-nav button{border-radius:10px}}
 @media (min-width:761px){.report-nav{padding-top:2px;padding-bottom:2px}.report-tab-list{padding-top:6px!important;padding-bottom:6px!important}}
 @media (min-width:761px){.report-nav{padding-bottom:0}}
+@media (min-width:761px){.report-nav{padding-top:4px!important;padding-bottom:4px!important}}
+.report-mode .save-png{background:var(--report-accent);border-color:var(--report-accent);color:#fff}
+.report-mode .save-png:hover{background:var(--report-deep);border-color:var(--report-deep)}

@@ -1239,6 +1239,31 @@ for(const p of CATALOG.filter(p=>p.kind==="person"))if(CABINET_ROLE[p.role])p.ca
  for(const [name,base,patch,role,year,note] of rows){add(name,base,patch,role,year);if(typeof PERSON_NOTES_EXTRA==="undefined")globalThis.PERSON_NOTES_EXTRA={};PERSON_NOTES_EXTRA[name]=note}
 }
 
+// V34: well-known historical and contemporary figures for ideologies that lacked a recognisable match.
+{const KEYS=[...ORIGINAL_KEYS,"x","u","a"];
+ const add=(name,base,patch,role,year)=>{const b=CATALOG.find(x=>x.kind==="ideology"&&x.name===base);if(!b){console.warn("missing base",base);return}if(CATALOG.some(x=>x.kind==="person"&&x.name===name))return;const v={...b.vector,...patch};CATALOG.push({kind:"person",name,vector:Object.fromEntries(KEYS.filter(k=>Number.isFinite(v[k])).map(k=>[k,v[k]])),role,year})};
+ const L="Political leadership";
+ const rows=[
+ ["Kim Jong Un","Stalinism",{},L,1984,"Hereditary Supreme Leader of North Korea",1],
+ ["Nicolás Maduro","Centralised state socialism",{},L,1962,"Chávez's successor at the head of Venezuela's socialist government",1],
+ ["Alexander Dugin","Global fascist imperialism",{},"Political philosophy",1962,"Russian neo-Eurasianist ideologue of imperial nationalism",1],
+ ["Hibatullah Akhundzada","Clerical authoritarianism",{},L,1961,"Supreme leader of the Taliban's Islamic Emirate of Afghanistan",1],
+ ["Charles III","Conservative environmentalism",{},"Head of state",1948,"British King and long-time environmental campaigner",1],
+ ["Theresa May","One-nation conservatism",{},L,1956,"British Conservative Prime Minister (2016–2019)",1],
+ ["Jordan Peterson","Traditional conservatism",{},"Philosophy",1962,"Canadian psychologist and conservative cultural commentator",1],
+ ["JD Vance","National conservatism",{},L,1984,"US Vice President and national-conservative Republican",1],
+ ["Dalai Lama","Pacifism",{},"Philosophy",1935,"Tibetan Buddhist leader and advocate of non-violence",1],
+ ["Al Gore","Green liberalism",{u:.6,a:.7},L,1948,"US Vice President and climate campaigner",1],
+ ["Yanis Varoufakis","Market socialism",{},L,1961,"Greek finance minister and left-wing economist",1],
+ ["Mette Frederiksen","Communitarian social democracy",{},L,1977,"Danish Social Democratic Prime Minister with a strict migration policy",1],
+ ["Guy Verhofstadt","Global federal liberalism",{},L,1953,"Belgian Prime Minister and campaigner for a federal Europe",1],
+ ["Albert Einstein","Global federalism",{b:-.6},"Science",1879,"Physicist and advocate of world government and nuclear disarmament",0],
+ ["Bertrand Russell","Pacifism",{},"Philosophy",1872,"British philosopher, pacifist and anti-nuclear campaigner",0]
+ ];
+ for(const [name,base,patch,role,year,note,alive] of rows){add(name,base,patch,role,year);if(typeof PERSON_NOTES_EXTRA==="undefined")globalThis.PERSON_NOTES_EXTRA={};PERSON_NOTES_EXTRA[name]=note;if(alive){const p=CATALOG.find(x=>x.kind==="person"&&x.name===name);if(p)p.living=true}}
+ const strip=new Set(["Charles III","Dalai Lama"]);for(const p of CATALOG.filter(p=>strip.has(p.name)))p.excludeCabinet=true;
+}
+
 // Cabinet candidates are limited to people who held executive office: heads of state or government, ministers, rulers and the heads of executive international bodies.
 {const NO_OFFICE=new Set(["Bernie Sanders","Sakamoto Ryōma","Barry Goldwater","Ron Paul","Eugene V. Debs","John McCain","Elizabeth Warren","Alexandria Ocasio-Cortez","Nigel Farage","Jeremy Corbyn","Jean Jaurès","Marine Le Pen","Kurt Schumacher","Sahra Wagenknecht"]);
  const OFFICE=new Set(["Shinzo Abe","Kaja Kallas","Václav Havel","Benjamin Franklin","Ludwig Erhard","Paul Volcker","Winston Churchill","Nelson Mandela","Margaret Thatcher","Charles de Gaulle","Dwight D. Eisenhower","Dag Hammarskjöld","Domingo F. Sarmiento","Cicero","Lorenzo de' Medici","Louis XIV","Joseph II","Frederick the Great","Henry Kissinger","Zbigniew Brzezinski","Altiero Spinelli","Jean Monnet","Robert Schuman","Simón Bolívar","Che Guevara","Napoleon Bonaparte","Catherine the Great","Peter the Great","Milan Rastislav Štefánik","Józef Piłsudski","Jacques Delors","Simone Veil","Ursula von der Leyen","Mario Draghi","Jan Masaryk","Madeleine Albright","Karel Schwarzenberg","Lech Wałęsa","Augustus","Marcus Aurelius","Cyrus the Great","Ashoka","Qin Shi Huang","Charlemagne","Charles IV, Holy Roman Emperor","George of Poděbrady","Akbar","Elizabeth I","Suleiman the Magnificent","Maria Theresa","Emperor Meiji","Queen Victoria","Genghis Khan","Oliver Cromwell","Maximilien Robespierre","Lajos Kossuth","Toussaint Louverture","Giuseppe Mazzini","Zhou Enlai","Liang Qichao","Aneurin Bevan","Gordon Brown","Gustav Stresemann","Wolfgang Schäuble","Joschka Fischer","Robert Habeck","Christian Lindner","Kofi Annan"]);
