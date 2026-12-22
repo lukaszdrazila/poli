@@ -302,14 +302,15 @@ async function saveAtlasImage(){
  const text=(s,x,y,sz,col=ink,wt=500,max,align="left")=>{ctx.fillStyle=col;ctx.textAlign=align;ctx.font=wt+" "+sz+"px "+font;ctx.fillText(String(s),x,y,max);ctx.textAlign="left"};
  const lines=(s,width,sz,wt=500)=>{ctx.font=wt+" "+sz+"px "+font;const out=[];let l="";for(const w of String(s).split(/\s+/)){const n=l?l+" "+w:w;if(ctx.measureText(n).width>width&&l){out.push(l);l=w}else l=n}if(l)out.push(l);return out};
  const wrap=(s,x,y,width,sz,col=sub,max=3,wt=500,lh=1.3)=>{let ls=lines(s,width,sz,wt);if(ls.length>max){ls=ls.slice(0,max);ls[max-1]=ls[max-1].replace(/\s*\S*$/,"")+"…"}ls.forEach((l,i)=>text(l,x,y+i*sz*lh,sz,col,wt));return ls.length*sz*lh};
- const card=(x,y,w,h,title,dark)=>{rect(x,y,w,h,dark?ink:paper,16);if(title)text(title.toUpperCase(),x+22,y+34,13,dark?pal.light:pal.accent,700)};
+ const card=(x,y,w,h,title,dark)=>{rect(x,y,w,h,dark?(pal.hero||ink):paper,16);if(!dark){ctx.fillStyle=pal.accent;ctx.beginPath();ctx.roundRect(x,y,w,5,[16,16,0,0]);ctx.fill()}if(title)text(title.toUpperCase(),x+22,y+34,13,dark?pal.light:pal.accent,700)};
  const initials=n=>n.split(/\s+/).filter(w=>/^[A-ZÀ-Ž]/.test(w)).map(w=>w[0]).slice(0,2).join("");
  const fitImage=(im,x,y,w,h,bg="#e6ebe8")=>{rect(x,y,w,h,bg,10);if(!im)return false;const sc=Math.min(w/im.naturalWidth,h/im.naturalHeight),dw=im.naturalWidth*sc,dh=im.naturalHeight*sc;ctx.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh);return true};
  const photo=(im,name,x,y,w,h)=>{ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,10);ctx.clip();if(im)drawCover(ctx,im,x,y,w,h);else{ctx.fillStyle="#dfe6e3";ctx.fillRect(x,y,w,h);text(initials(name),x+w/2,y+h/2+Math.min(w,h)*.14,Math.min(w,h)*.36,pal.accent,800,undefined,"center")}ctx.restore()};
- ctx.fillStyle=pal.bg||"#e8ebe9";ctx.fillRect(0,0,W,H);
+ // The whole image takes the colours of the resulting ideology family, as the report does.
+ const bgGrad=ctx.createLinearGradient(0,0,0,H);bgGrad.addColorStop(0,pal.soft||"#eef2f0");bgGrad.addColorStop(1,mixHex(pal.soft||"#eef2f0",pal.light||"#c9d3d0",.35));ctx.fillStyle=bgGrad;ctx.fillRect(0,0,W,H);
  // Header
- rect(M,M,W-2*M,214,ink,20);
- text("poli",M+34,M+44,22,"#fff",800);ctx.font="800 22px "+font;const pw=ctx.measureText("poli").width;text("/",M+34+pw+5,M+44,22,"#3fb58e",800);text("scale",M+34+pw+22,M+44,22,"#cfd9de",500);
+ {const hg=ctx.createLinearGradient(M,M,W-M,M+214);hg.addColorStop(0,pal.heroTop||ink);hg.addColorStop(1,pal.hero||ink);rect(M,M,W-2*M,214,hg,20)}
+ text("poli",M+34,M+44,22,"#fff",800);ctx.font="800 22px "+font;const pw=ctx.measureText("poli").width;text("/",M+34+pw+5,M+44,22,pal.light||"#3fb58e",800);text("scale",M+34+pw+22,M+44,22,"#cfd9de",500);
  text(ideos[0].name,M+34,M+112,50,"#fff",800,W-2*M-420);
  text((fam?fam+" · ":"")+pct(ideos[0].score)+" affinity · "+measuredMain(R).length+" values measured",M+34,M+148,20,"#c9d6de",500,W-2*M-420);
  let chipX=M+34;for(const t of [gov.title,...(gov.parts||[]).slice(0,2),arch.first.a[0]]){ctx.font="600 15px "+font;const w=ctx.measureText(t).width+26;rect(chipX,M+166,w,32,"rgba(255,255,255,.12)",16);text(t,chipX+13,M+187,15,"#fff",600);chipX+=w+8;if(chipX>W-2*M-430)break}
@@ -318,7 +319,7 @@ async function saveAtlasImage(){
  text(made.slogan,W-M-34-160,M+206,17,"#fff",700,320,"center");
  // Column A: values
  card(xA,top,colA,valuesH,"Your values");text("Where you stand between the two poles of each value",xA+22,top+58,14,sub);
- let y=top+82;for(const [label,axs] of groups){text(label,xA+22,y+22,14,ink,700);ctx.fillStyle=line;ctx.fillRect(xA+22,y+30,colA-44,1);y+=headH;
+ let y=top+82;for(const [label,axs] of groups){text(label,xA+22,y+22,14,pal.accent,700);ctx.fillStyle=line;ctx.fillRect(xA+22,y+30,colA-44,1);y+=headH;
   for(const a of axs){const [l,r]=mainPair(R,a[0]),m=AX_META[a[0]]||[a[0],"","","#777","•"],net=(r-l)/100,bal=Math.abs(r-l)<8,pole=bal?"Balanced":(net>0?a[2]:a[1]);
    rect(xA+22,y+4,30,30,m[3],8);text(m[4],xA+37,y+25,15,"#fff",700,undefined,"center");
    text(pole,xA+64,y+18,16,ink,700,236);text(m[0],xA+64,y+36,12,sub,500,236);
