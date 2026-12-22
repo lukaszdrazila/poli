@@ -936,3 +936,179 @@ const PARTY_WIKI={"Moderate Party (Sweden)":"Moderate Party","VVD (Netherlands)"
 }
 // Saudi Arabia gets the integration and redistribution values of its base model, like the references added later.
 {const s=CATALOG.find(p=>p.kind==="country"&&p.name==="Saudi Arabia"),b=CATALOG.find(p=>p.kind==="ideology"&&p.name==="Theocratic absolute monarchism");if(s&&b)for(const k of ["x","u","a"])if(Number.isFinite(b.vector[k])&&!Number.isFinite(s.vector[k]))s.vector[k]=b.vector[k];}
+
+// V32: fourth expansion: philosophers, rulers, politicians and historical figures, parties, countries, regions and historical states.
+{const KEYS=[...ORIGINAL_KEYS,"x","u","a"];
+ const add=(kind,name,base,patch,extra)=>{const b=CATALOG.find(x=>x.kind==="ideology"&&x.name===base);if(!b){console.warn("missing base",base);return}if(CATALOG.some(x=>x.kind===kind&&x.name===name))return;const v={...b.vector,...patch};CATALOG.push({kind,name,vector:Object.fromEntries(KEYS.filter(k=>Number.isFinite(v[k])).map(k=>[k,v[k]])),...extra})};
+ const P=(name,base,patch,role,year)=>add("person",name,base,patch,{role,year});
+ // Philosophers
+ P("Plato","Technocracy",{d:-.7,p:-.4,s:.4},"Philosophy",-428);
+ P("Aristotle","Civic republicanism",{s:.5,d:.2},"Philosophy",-384);
+ P("Confucius","Paternalistic conservatism",{d:-.4,r:.2},"Philosophy",-551);
+ P("Laozi","Mutualism",{t:.4,v:-1,f:-.6},"Philosophy",-571);
+ P("Ibn Khaldun","Political realism",{r:-.5},"Historiography and political thought",1332);
+ P("Thomas Aquinas","Traditional conservatism",{r:-1,d:-.2},"Theology and philosophy",1225);
+ P("Hugo Grotius","Liberal internationalism",{r:-.3,w:1},"International law",1583);
+ P("Baruch Spinoza","Secular republican liberalism",{l:1},"Philosophy",1632);
+ P("David Hume","Liberal conservatism",{r:.8},"Philosophy",1711);
+ P("Voltaire","Secular republican liberalism",{d:.2,l:1},"Philosophy and literature",1694);
+ P("Jeremy Bentham","Progressive liberalism",{j:-.5,r:1},"Philosophy",1748);
+ P("G. W. F. Hegel","Paternalistic conservatism",{g:.7,d:.2,r:.2},"Philosophy",1770);
+ P("Auguste Comte","Technocracy",{r:1},"Sociology",1798);
+ P("Herbert Spencer","Minarchism",{r:.8},"Philosophy and sociology",1820);
+ P("John Dewey","Progressive liberalism",{x:-.4},"Philosophy and education",1859);
+ P("Jürgen Habermas","Cosmopolitan liberalism",{x:-.5,u:1,a:.8},"Philosophy",1929);
+ P("Jan Amos Komenský","Liberal internationalism",{r:-.6,v:-.8,f:-.4},"Education and philosophy",1592);
+ // Rulers
+ P("Augustus","Absolute monarchism",{f:1,v:.6,u:1},"Roman emperor",-63);
+ P("Marcus Aurelius","Enlightened absolutism",{f:.8},"Roman emperor and Stoic philosopher",121);
+ P("Cyrus the Great","Enlightened absolutism",{r:.4,i:.6,u:1},"Persian king",-600);
+ P("Ashoka","Enlightened absolutism",{v:-1,f:-.4,r:-.3},"Mauryan emperor",-304);
+ P("Qin Shi Huang","Absolute monarchism",{g:1,j:1,l:-1},"First emperor of China",-259);
+ P("Charlemagne","Imperial theocratic monarchism",{},"Frankish emperor",742);
+ P("Charles IV, Holy Roman Emperor","Absolute monarchism",{r:-.8,k:.7,w:.4},"Holy Roman Emperor and King of Bohemia",1316);
+ P("George of Poděbrady","Intergovernmental internationalism",{d:-.5,r:-.4,v:-.6},"King of Bohemia",1420);
+ P("Akbar","Enlightened absolutism",{r:.5,i:.8},"Mughal emperor",1542);
+ P("Elizabeth I","Absolute monarchism",{r:.1,w:.5,f:.8},"Queen of England",1533);
+ P("Suleiman the Magnificent","Imperial theocratic monarchism",{j:.5},"Ottoman sultan",1494);
+ P("Maria Theresa","Enlightened absolutism",{r:-.6,s:.6},"Habsburg ruler",1717);
+ P("Emperor Meiji","Developmentalism",{d:-.3,b:.6},"Emperor of Japan",1852);
+ P("Queen Victoria","Liberal conservatism",{s:.9,mona:1},"Queen of the United Kingdom",1819);
+ P("Genghis Khan","Military authoritarianism",{u:1,v:1,r:.6},"Mongol conqueror",1162);
+ // Historical political figures
+ P("Jan Hus","Civic republicanism",{r:-.8,t:-.4,b:.4},"Religious reformer",1372);
+ P("Martin Luther","Traditional conservatism",{r:-.9,t:-.3},"Religious reformer",1483);
+ P("Oliver Cromwell","Military authoritarianism",{r:-.7,t:-.6},"Lord Protector",1599);
+ P("Maximilien Robespierre","Civic republicanism",{t:-1,j:1,l:-.8,r:.8},"Revolutionary leader",1758);
+ P("Giuseppe Mazzini","Civic nationalism",{t:-.6,d:1,r:.4},"Republican and nationalist",1805);
+ P("Giuseppe Garibaldi","Civic nationalism",{t:-.8,d:.7,f:.8},"Revolutionary general",1807);
+ P("Lajos Kossuth","Civic nationalism",{t:-.4,d:.8},"Revolutionary leader",1802);
+ P("Toussaint Louverture","Civic republicanism",{t:-.9,c:-.6,f:.9},"Revolutionary leader",1743);
+ P("Frederick Douglass","Classical liberalism",{c:-.8,s:-.4,l:1},"Abolitionist",1818);
+ P("Emmeline Pankhurst","Progressive liberalism",{t:-.4,s:-.8},"Suffragette",1858);
+ P("Martin Luther King Jr.","Progressive liberalism",{x:-.6,v:-.8,f:-.5,r:-.4},"Civil rights leader",1929);
+ P("Benjamin Disraeli","One-nation conservatism",{},"Political leadership",1804);
+ P("William Ewart Gladstone","Classical liberalism",{r:-.3,v:-.4},"Political leadership",1809);
+ P("Theodore Roosevelt","Welfare liberalism",{f:1,v:.7,e:-.4,b:.4},"Political leadership",1858);
+ P("Woodrow Wilson","Liberal internationalism",{s:.4},"Political leadership",1856);
+ P("John F. Kennedy","Welfare liberalism",{f:.9,v:.6},"Political leadership",1917);
+ P("Lyndon B. Johnson","Welfare liberalism",{x:-.6,v:.6},"Political leadership",1908);
+ P("Richard Nixon","Political realism",{m:-.2,e:-.2},"Political leadership",1913);
+ P("Helmut Schmidt","Social democracy",{f:.8,e:.5},"Political leadership",1918);
+ P("Helmut Kohl","Christian democracy",{u:1},"Political leadership",1930);
+ P("François Mitterrand","Social democracy",{p:-.4,u:.8},"Political leadership",1916);
+ P("Pierre Trudeau","Welfare liberalism",{s:-.6,i:.8},"Political leadership",1919);
+ P("Indira Gandhi","Left nationalism",{d:.2,l:-.4,f:.9},"Political leadership",1917);
+ P("Benazir Bhutto","Social democracy",{r:-.2},"Political leadership",1953);
+ P("Kim Dae-jung","Liberal social democracy",{v:-.6},"Political leadership",1924);
+ P("Ellen Johnson Sirleaf","Civic liberalism",{},"Political leadership",1938);
+ P("Barack Obama","Welfare liberalism",{v:.2,a:.6},"Political leadership",1961);
+ P("Joe Biden","Welfare liberalism",{f:.8,v:.5,w:.2},"Political leadership",1942);
+ P("Donald Trump","National conservatism",{w:-.9,u:-1,a:-1,e:1,m:.6,x:.5},"Political leadership",1946);
+ P("Recep Tayyip Erdoğan","National conservatism",{r:-.7,d:.1,l:-.5},"Political leadership",1954);
+ P("Andrej Babiš","Pragmatic centrism",{d:.7,u:-.3,e:.5},"Political leadership",1954);
+ P("Petr Pavel","Atlanticist liberalism",{f:1,u:.7},"Head of state",1961);
+ P("Zuzana Čaputová","Progressive liberalism",{u:.8},"Head of state",1973);
+ P("Robert Fico","Left nationalism",{d:.5,l:-.1,v:-.6,u:-.4},"Political leadership",1964);
+ // Countries
+ const C=(name,base,patch,icon,mona=0)=>add("country",name,base,patch,{icon,mona});
+ C("Lebanon","Federalism",{r:-.6,d:.4},"🇱🇧");
+ C("Iraq","Federalism",{r:-.6,d:.2,l:-.3},"🇮🇶");
+ C("Afghanistan","Clerical authoritarianism",{r:-1,s:1},"🇦🇫");
+ C("Côte d'Ivoire","Democratic developmentalism",{d:.4},"🇨🇮");
+ C("Cameroon","Authoritarian developmentalism",{},"🇨🇲");
+ C("Zimbabwe","Left nationalism",{d:-.4,l:-.5},"🇿🇼");
+ C("Namibia","Social democracy",{},"🇳🇦");
+ C("Angola","Authoritarian developmentalism",{},"🇦🇴");
+ C("Uganda","Authoritarian developmentalism",{s:.9},"🇺🇬");
+ C("Laos","Marxism–Leninism",{p:-.2,m:-.4},"🇱🇦");
+ C("Brunei","Theocratic absolute monarchism",{v:-.8,f:.2,x:-.4,m:-.4,b:.3,w:.6},"🇧🇳",1);
+ C("Bhutan","Executive constitutional monarchism",{d:.5,e:-1,r:-.6},"🇧🇹",1);
+ C("Fiji","Liberal conservatism",{r:-.4},"🇫🇯");
+ C("Panama","Classical liberalism",{w:1},"🇵🇦");
+ C("Guatemala","Social conservatism with markets",{r:-.6},"🇬🇹");
+ C("El Salvador","National conservatism",{j:1,l:-.7,d:.2},"🇸🇻");
+ C("Nicaragua","Left nationalism",{d:-.8,l:-.8},"🇳🇮");
+ C("Dominican Republic","Social conservatism with markets",{},"🇩🇴");
+ C("Jamaica","Civic liberalism",{s:.6},"🇯🇲",1);
+ // Regions
+ const G=(name,parent,icon,base,patch)=>add("region",name,base,patch,{parent,icon});
+ G("Brittany","France","🇫🇷","Social democracy",{g:-.8,e:-.4});
+ G("Sardinia","Italy","🇮🇹","Social democracy",{g:-.8});
+ G("Sicily","Italy","🇮🇹","Social conservatism with markets",{g:-.6});
+ G("Veneto","Italy","🇮🇹","Liberal conservatism",{g:-1,b:.4});
+ G("Galicia","Spain","🇪🇸","Christian democracy",{g:-.6});
+ G("Tyrol","Austria","🇦🇹","Christian democracy",{g:-.6,e:-.3});
+ G("Vienna","Austria","🇦🇹","Social democracy",{s:-.5});
+ G("Berlin","Germany","🇩🇪","Democratic socialism",{s:-.7});
+ G("Hamburg","Germany","🇩🇪","Social democracy",{w:1});
+ G("Upper Silesia","Poland","🇵🇱","Christian democracy",{e:.6});
+ G("Transylvania","Romania","🇷🇴","Christian democracy",{u:.6});
+ G("Greenland","Denmark","🇩🇰","Social democracy",{g:-1,e:.4});
+ G("Faroe Islands","Denmark","🇩🇰","Liberal conservatism",{g:-1,u:-.6});
+ G("Åland","Finland","🇫🇮","Civic liberalism",{g:-1,f:-1});
+ G("Puerto Rico","United States","🇺🇸","Social conservatism with markets",{g:-.4});
+ G("Massachusetts","United States","🇺🇸","Progressive liberalism",{});
+ G("Osaka","Japan","🇯🇵","Market developmentalism",{g:-.6});
+ // Historical states
+ const H=(name,base,patch,year,mona=0)=>add("regime",name,base,patch,{year,mona});
+ H("Sparta","Military authoritarianism",{p:-.4,s:1,w:-1},-650,1);
+ H("Achaemenid Persia","Enlightened absolutism",{r:.3,i:.8,g:-.6},-550,1);
+ H("Roman Empire under Augustus","Absolute monarchism",{f:1,v:.6,w:.6},-27,1);
+ H("Han China","Paternalistic conservatism",{d:-.8,g:.8},-206,1);
+ H("Carolingian Empire","Imperial theocratic monarchism",{},800,1);
+ H("Kingdom of Bohemia under Charles IV","Absolute monarchism",{r:-.8,k:.7,w:.4},1346,1);
+ H("Hussite Tábor","Christian democracy",{p:-1,t:-1,r:-1,d:.3},1420);
+ H("Republic of Ragusa","Civic republicanism",{d:-.2,w:1,v:-.8},1358);
+ H("Hanseatic League","Federalism",{w:1,p:1,d:-.2},1356);
+ H("Habsburg Spain","Imperial theocratic monarchism",{v:1},1516,1);
+ H("Mughal Empire under Akbar","Enlightened absolutism",{r:.5,i:.8},1556,1);
+ H("Paris Commune","Social anarchism",{t:-1,d:.9},1871);
+ H("Russian Provisional Government","Civic liberalism",{t:-.3},1917);
+ H("Revolutionary Catalonia","Social anarchism",{},1936);
+ H("Free Territory (Makhnovia)","Anarcho-communism",{f:.8},1918);
+ H("Imperial Japan (1930s)","Military authoritarianism",{b:1,v:1,f:1,r:-.5},1931,1);
+ H("United States under the New Deal","Welfare liberalism",{},1933);
+ H("Fifth Republic under de Gaulle","Civic nationalism",{d:.6,f:1,u:-.3},1958);
+ H("Czechoslovakia during the Prague Spring","Market socialism",{d:.4,l:.8},1968);
+ H("Czech and Slovak Federative Republic","Civic liberalism",{t:-.3,u:.6},1990);
+ H("Apartheid South Africa","National conservatism",{c:1,b:1,d:.1,l:-.7,j:1},1948);
+ H("Democratic Kampuchea","Maoism",{e:-1,w:-1,b:1},1975);
+ // Current parties
+ const CP=(name,icon,base,patch,wiki)=>{add("party",name,base,patch,{icon});if(wiki)PARTY_WIKI[name]=wiki};
+ CP("Stačilo! (Czechia)","🇨🇿","Left nationalism",{u:-.8,v:-.9},"Stačilo!");
+ CP("Oath (Czechia)","🇨🇿","National conservatism",{j:1},"Oath (political party)");
+ CP("Republika (Slovakia)","🇸🇰","National conservatism",{u:-.9},"Republic (Slovak political party)");
+ CP("NEOS (Austria)","🇦🇹","Classical liberalism",{u:.9,s:-.4},"NEOS – The New Austria and Liberal Forum");
+ CP("SPÖ (Austria)","🇦🇹","Social democracy",{v:-.6},"Social Democratic Party of Austria");
+ CP("Free Voters (Germany)","🇩🇪","Liberal conservatism",{g:-.6},"Free Voters");
+ CP("Swiss People's Party","🇨🇭","National conservatism",{m:.6,x:.6,u:-1,d:1},"Swiss People's Party");
+ CP("Social Democratic Party of Switzerland","🇨🇭","Social democracy",{d:1},"Social Democratic Party of Switzerland");
+ CP("Fianna Fáil (Ireland)","🇮🇪","Christian democracy",{v:-.8},"Fianna Fáil");
+ CP("Fine Gael (Ireland)","🇮🇪","Liberal conservatism",{u:.7,v:-.6},"Fine Gael");
+ CP("Sinn Féin","🇮🇪","Left nationalism",{s:-.4,v:-.8},"Sinn Féin");
+ CP("Chega (Portugal)","🇵🇹","National conservatism",{j:1},"Chega");
+ CP("Socialist Party (Portugal)","🇵🇹","Social democracy",{u:.7},"Socialist Party (Portugal)");
+ CP("New Democracy (Greece)","🇬🇷","Liberal conservatism",{f:.9},"New Democracy (Greece)");
+ CP("Syriza (Greece)","🇬🇷","Democratic socialism",{t:.4},"Syriza");
+ CP("PSD (Romania)","🇷🇴","Left nationalism",{d:.6,u:.4},"Social Democratic Party (Romania)");
+ CP("AUR (Romania)","🇷🇴","National conservatism",{r:-.7,u:-.7},"Alliance for the Union of Romanians");
+ CP("Høyre (Norway)","🇳🇴","Liberal conservatism",{},"Conservative Party (Norway)");
+ CP("Yesh Atid (Israel)","🇮🇱","Civic liberalism",{r:.8,f:.9},"Yesh Atid");
+ CP("Reiwa Shinsengumi (Japan)","🇯🇵","Left nationalism",{d:.8,v:-1},"Reiwa Shinsengumi");
+ CP("Taiwan People's Party","🇹🇼","Pragmatic centrism",{},"Taiwan People's Party");
+ CP("Bloc Québécois","🇨🇦","Social democracy",{g:-1,b:.4},"Bloc Québécois");
+ CP("National Party (Australia)","🇦🇺","Protectionist conservatism",{e:.8},"National Party of Australia");
+ CP("New Zealand Labour Party","🇳🇿","Social democracy",{},"New Zealand Labour Party");
+ CP("New Zealand National Party","🇳🇿","Liberal conservatism",{},"New Zealand National Party");
+ CP("African National Congress","🇿🇦","Democratic socialism",{t:.6},"African National Congress");
+ CP("Democratic Alliance (South Africa)","🇿🇦","Classical liberalism",{},"Democratic Alliance (South Africa)");
+ CP("AKP (Turkey)","🇹🇷","National conservatism",{r:-.7,d:.1},"Justice and Development Party (Turkey)");
+ CP("CHP (Turkey)","🇹🇷","Social democracy",{r:1,b:.4},"Republican People's Party");
+ // Books by the new authors
+ BOOKS.push(...[["Plato","The Republic",-375],["Aristotle","Politics",-350],["Confucius","The Analects",-475],["Laozi","Tao Te Ching",-400],["Ibn Khaldun","The Muqaddimah",1377],["Thomas Aquinas","Summa Theologica",1274],
+  ["Hugo Grotius","On the Law of War and Peace",1625],["Baruch Spinoza","Theological-Political Treatise",1670],["David Hume","Essays, Moral, Political, and Literary",1758],["Voltaire","Treatise on Tolerance",1763],
+  ["Jeremy Bentham","An Introduction to the Principles of Morals and Legislation",1789],["G. W. F. Hegel","Elements of the Philosophy of Right",1820],["Herbert Spencer","The Man Versus the State",1884],["John Dewey","Democracy and Education",1916],
+  ["Jürgen Habermas","The Structural Transformation of the Public Sphere",1962],["Jan Amos Komenský","Panorthosia",1670],["Marcus Aurelius","Meditations",180],["Martin Luther King Jr.","Why We Can't Wait",1964],
+  ["Frederick Douglass","Narrative of the Life of Frederick Douglass",1845],["Giuseppe Mazzini","The Duties of Man",1860],["Woodrow Wilson","The State",1889],["Emmeline Pankhurst","My Own Story",1914],["Barack Obama","The Audacity of Hope",2006]]);
+}

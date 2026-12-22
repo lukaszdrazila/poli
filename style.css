@@ -38,3 +38,32 @@
   header .head #theme{min-width:30px}
   main .quizbox{padding:13px}
 }
+
+.explore .explore-head{max-width:720px;margin-bottom:16px}
+.explore .explore-head h2{margin-bottom:6px}
+.explore-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.explore-area{border:1px solid var(--line);border-radius:14px;background:var(--paper,#fff);overflow:hidden;display:flex;flex-direction:column}
+.explore-area header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:13px 15px 11px;border-top:4px solid var(--area);background:color-mix(in srgb,var(--area) 9%,transparent)}
+.explore-area h3{margin:0;font-size:1rem;line-height:1.25}
+.explore-count{font-size:.75rem;color:var(--muted);white-space:nowrap}
+.explore-value{border-top:1px solid var(--line)}
+.explore-value summary{display:flex;align-items:center;gap:11px;padding:10px 15px;cursor:pointer;list-style:none}
+.explore-value summary::-webkit-details-marker{display:none}
+.explore-value summary::after{content:"+";margin-left:auto;color:var(--muted);font-weight:600;font-size:1.05rem;flex:none}
+.explore-value[open] summary::after{content:"−"}
+.ev-icon{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:15px;flex:none}
+.ev-body{display:grid;gap:4px;min-width:0;flex:1}
+.ev-body b{font-size:.9rem;line-height:1.25}
+.ev-poles{display:flex;align-items:center;gap:7px;font-size:.74rem;color:var(--muted)}
+.ev-poles span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42%}
+.ev-poles i{flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,color-mix(in srgb,var(--area) 35%,#ccc),var(--area));min-width:18px}
+.explore-value p{margin:0;padding:0 15px 12px 56px;font-size:.85rem;line-height:1.45;color:var(--muted)}
+.explore-area footer{margin-top:auto;border-top:1px solid var(--line);padding:10px 15px 12px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.explore-area footer small{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-right:3px}
+.explore-area footer span{font-size:.72rem;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--area) 12%,transparent);color:var(--ink)}
+.brand .brand-scale{font-style:normal;font-weight:500;color:var(--ink);opacity:.75;letter-spacing:-.04em}
+.ev-body{overflow:hidden}
+.ev-poles span{flex:0 1 auto;min-width:0;max-width:44%}
+.ev-poles span:last-child{text-align:right}
+.explore-area footer{justify-content:flex-start}
+.ev-poles span{display:block;max-width:calc(50% - 18px)}

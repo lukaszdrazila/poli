@@ -175,3 +175,9 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - Removed the PolitiScales motto disclaimer, the original-flag note and the PolitiScales/12axes import section. New motto words have explanations.
 - Profile comparison: one compact row per value with your position and the profile's on the same scale, the gap shaded by size, sorted into "Where you differ" and "Where you agree".
 - Personalities 171 → 204 (Czech and Slovak figures, writers, economists, thinkers and statesmen), countries 77 → 103, current parties 73 → 103 (with logo titles), books 102 → 133.
+
+## V32 (22/12/2026)
+- Brand reads poli/scale.
+- The start page section "What you will explore" is a grid of area cards: each value is a two-pole scale with its icon that opens to its explanation, and each area lists its tags.
+- Every personality has a short description.
+- Personalities 204 → 270 (philosophers from Plato and Confucius to Habermas, rulers from Cyrus and Ashoka to Charles IV and Maria Theresa, historical reformers and revolutionaries, and more historical and current politicians), countries 103 → 122, current parties 103 → 132, regions 30 → 47, historical states 43 → 65, books 133 → 156.
