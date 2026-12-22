@@ -642,3 +642,9 @@ body:has(.report-mode) header .shell{max-width:1450px}.report-mode .top-result h
 .extend-test p{margin:2px 0 0;font-size:.85rem}
 .extend-test .actions{display:flex;gap:8px;flex-wrap:wrap}
 .gov-breakdown{display:block;margin-top:6px;font-size:.75rem}
+@media (min-width:761px){.report-tab-list{padding:8px 12px;border-radius:12px;box-sizing:border-box}}
+@media (min-width:761px){.report-tab-list::after{content:"";flex:100 1 auto}}
+@media (min-width:761px){.report-tab-list::after{content:none}.report-tab-list{justify-content:center;padding:10px 16px}.report-tab-list>button{flex:0 0 auto;padding-left:16px;padding-right:16px}}
+/* Final tab layout: one evenly filled row on wide screens, equal-width rows below, always with inner padding so no button touches the edge. */
+@media (min-width:1181px){.report-tab-list{display:flex!important;flex-wrap:nowrap;justify-content:stretch;gap:8px;padding:10px 14px}.report-tab-list>button{flex:1 1 auto!important;padding-left:12px!important;padding-right:12px!important}}
+@media (min-width:761px) and (max-width:1180px){.report-tab-list{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;padding:10px 14px}.report-tab-list>button{width:100%;padding-left:10px!important;padding-right:10px!important}}
