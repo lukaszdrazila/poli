@@ -1362,3 +1362,36 @@ strategyRank=function(r,group){const list=_strategyRankV36(r,group);if(group[0]!
  const v=rawVectorFor(r),needs=["defindustry","criticaltech","energy","food"].map(k=>v[k]).filter(Number.isFinite),need=needs.length?needs.reduce((a,b)=>a+b,0)/needs.length:0;
  const own=list.find(m=>m.name===name);if(cm<.3||!own||need<=0||(v.source??0)>.2)return list;
  return [{...own,score:Math.max(own.score,list[0].score)},...list.filter(m=>m!==own)]};
+
+// V42: traditions of moral reasoning and of international relations. They are separate from left and right: a utilitarian or a
+// realist can be a liberal or a conservative. Each is read from its own statement and shown as a tag, with its main authors.
+const TRADITIONS=[
+ ["ethutil","moral","Utilitarian","Judge policies by the total well-being they produce.",["Jeremy Bentham","John Stuart Mill","Henry Sidgwick","Peter Singer"],
+  "The right policy is the one that produces the most well-being overall, even if some people lose from it.","Think of adding up everyone’s gains and losses and choosing the option with the best total."],
+ ["ethrawls","moral","Justice as fairness","Inequalities are acceptable when they help the worst-off.",["John Rawls","Ronald Dworkin","Amartya Sen"],
+  "Economic inequalities are justified only if they also improve the position of the worst-off.","Imagine choosing the rules without knowing whether you will be born rich or poor."],
+ ["ethrights","moral","Rights-based","Some rights may not be traded for a greater total benefit.",["Immanuel Kant","John Locke","Robert Nozick","Ronald Dworkin"],
+  "Some individual rights must not be violated even if doing so would benefit many more people.","For example, punishing one innocent person to calm a crowd."],
+ ["ethharm","moral","Harm principle","Adults may be restricted only to prevent harm to others.",["John Stuart Mill"],
+  "The state may restrict an adult’s freedom only to prevent harm to others, never just for that person’s own good.","Think of rules on risky habits that mainly affect the person who chooses them."],
+ ["ethtrad","moral","Tradition and community","Inherited institutions and shared ways of life carry wisdom.",["Edmund Burke","Michael Oakeshott","Roger Scruton","Alasdair MacIntyre","Charles Taylor"],
+  "Long-standing institutions and customs hold practical wisdom that should usually outweigh abstract theories of the ideal society.","Think of reform that builds on what has worked, instead of designing society anew."],
+ ["irreal","ir","Realism","States mainly pursue power and security.",["Thucydides","Niccolò Machiavelli","Hans Morgenthau","Kenneth Waltz","John Mearsheimer","Henry Kissinger"],
+  "International politics is mainly a struggle for power and security, in which moral principles play only a small part.","Answer about how foreign policy works and has to be conducted."],
+ ["irinst","ir","Liberal institutionalism","Institutions, law and trade can make cooperation last.",["Immanuel Kant","Robert Keohane","Joseph Nye"],
+  "International institutions, law and trade can durably change how states behave and make conflict less likely.","Think of organisations and agreements that bind states over many years."],
+ ["irconstr","ir","Constructivism in IR","Interests follow from ideas and identities, which can change.",["Alexander Wendt"],
+  "What states want is shaped by their ideas and identities, so rivals can become partners as these change.","Think of former enemies that now see each other as friends."]];
+for(const [k,,name,desc] of TRADITIONS)ALL_TRAITS[k]=[name,desc];
+V26_QUESTIONS.push(...TRADITIONS.map(([k,,,,,question,help])=>({v17:true,trait:k,positive:true,question,help,answer:0,valuesYes:[{axis:k,value:3}],valuesNo:[]})));
+{const KEYS=[...ORIGINAL_KEYS,"x","u","a"];
+ const P=(name,base,patch,role,year,living)=>{const b=CATALOG.find(x=>x.kind==="ideology"&&x.name===base);if(!b){console.warn("missing base",base);return}if(CATALOG.some(x=>x.kind==="person"&&x.name===name))return;const v={...b.vector,...patch};CATALOG.push({kind:"person",name,role,year,living,vector:Object.fromEntries(KEYS.filter(k=>Number.isFinite(v[k])).map(k=>[k,v[k]]))})};
+ P("Henry Sidgwick","Social liberalism",{t:1},"Utilitarian moral philosophy",1838);
+ P("Ronald Dworkin","Egalitarian liberalism",{l:1},"Legal and political philosophy",1931);
+ P("Alasdair MacIntyre","Communitarian social democracy",{s:.6,r:-.2},"Moral philosophy",1929);
+ P("Charles Taylor","Communitarian social democracy",{i:.6},"Political philosophy",1931,true);
+ P("Thucydides","Intergovernmental internationalism",{d:0,f:.5},"History of war and power",-460);
+ P("Kenneth Waltz","Intergovernmental internationalism",{f:.4,v:-.5},"Structural realism",1924);
+ P("John Mearsheimer","Intergovernmental internationalism",{f:.6,v:-.7,a:-.8},"Offensive realism",1947,true);
+ P("Robert Keohane","Liberal internationalism",{},"Liberal institutionalism",1941,true);
+ P("Alexander Wendt","Liberal internationalism",{c:-.6,a:.8},"Constructivist theory of international relations",1958,true);}

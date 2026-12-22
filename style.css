@@ -73,3 +73,4 @@
 .extend-hint b{margin-right:4px}
 
 .review-search{margin:14px 0}.review-row{margin-bottom:10px;overflow:visible}.review-row[hidden]{display:none}.review-row.changed{border-color:var(--green);background:var(--soft)}.review-text{font-weight:650;margin-bottom:8px}.review-row details{margin-bottom:10px}.review-bar{position:sticky;bottom:0;background:var(--bg);padding:12px 0;border-top:1px solid var(--line)}
+.tradition{margin:10px 0 14px}.tradition p{margin:2px 0 6px}.tradition-people{display:flex;flex-wrap:wrap;gap:6px}.tradition-person{border:1px solid var(--line);border-radius:99px;padding:4px 11px;background:var(--soft);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}

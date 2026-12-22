@@ -230,3 +230,4 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - New tag "Sector taxes" with two statements in Standard and Complete at first (67, 135, 202).
 - Ideologies named after federation or globalism lead only when integration is among the strongest values of the person.
 - The headline ideology is composed: federation qualifier, economic left or right where the name does not say it, then the closest model of the political tradition. Clearly held positions appear as tags under it.
+- Traditions of thought: utilitarian, justice as fairness, rights-based, harm principle, tradition and community, and realism, liberal institutionalism and constructivism in international relations. One statement each in Standard and Complete (67, 148, 215), with their authors on the Ideology tab and beside personalities.
