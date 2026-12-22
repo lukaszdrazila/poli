@@ -229,3 +229,4 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - New tag "Investment tax breaks" (start-ups, research, long-term saving), two statements in Standard and Complete (67, 139, 206 questions).
 - New tag "Sector taxes" with two statements in Standard and Complete at first (67, 135, 202).
 - Ideologies named after federation or globalism lead only when integration is among the strongest values of the person.
+- The headline ideology is composed: federation qualifier, economic left or right where the name does not say it, then the closest model of the political tradition. Clearly held positions appear as tags under it.

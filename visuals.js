@@ -258,7 +258,7 @@ function overviewCompare(){
 function visualOverview(){
  const model=ideologyTreeModel(),ideology=model.best,person=rank(result,"person")[0];
  const books=BOOKS.map(([author,title,year])=>{const p=byName("person",author);return {p,author,title,year,score:p?similarity(result,p):null}}).filter(x=>Number.isFinite(x.score)).sort((a,b)=>b.score-a.score).slice(0,3);
- return '<section class="atlas-intro"><div class="atlas-main"><span class="report-kicker">'+esc(ideology.family+" / "+ideology.branch)+' · '+scoreLabel(ideology)+' affinity</span><h2>'+esc(ideology.name)+'</h2><p class="shade-description">'+esc(shadeIntro(ideology))+'</p>'+lowMatchNote(ideology)+supportedTraitTags(result)+'<button class="inverse-button" onclick="switchTab(\'ideology\')">Explore ideology →</button></div><div class="atlas-person">'+profileFeature(person,"Closest real-world personality")+tabAction("personalities","Personalities")+'</div><div class="atlas-flag">'+flagCard()+'</div></section>'+
+ return '<section class="atlas-intro"><div class="atlas-main"><span class="report-kicker">'+esc(ideology.family+" / "+ideology.branch)+' · '+scoreLabel(ideology)+' affinity</span><h2>'+esc(identityName(result,ideology))+'</h2><p class="shade-description">'+esc(shadeIntro(ideology))+'</p>'+lowMatchNote(ideology)+supportedTraitTags(result)+'<button class="inverse-button" onclick="switchTab(\'ideology\')">Explore ideology →</button></div><div class="atlas-person">'+profileFeature(person,"Closest real-world personality")+tabAction("personalities","Personalities")+'</div><div class="atlas-flag">'+flagCard()+'</div></section>'+
  '<section class="card section overview-values">'+sectionHead("Your values",measuredMain(result).length+" of "+MAIN_AXES.length+" core political axes measured.",tabAction("axes","All values"))+'<div class="overview-axis-groups">'+groupedAxesHTML(overviewAxis,"overview-axis-list")+'</div></section>'+overviewStrategy()+
  '<section class="card section compass-full">'+sectionHead("Political compasses","Classic axes and a three-corner view without the green quadrant.",tabAction("axes","Explore values"))+compassPair()+'</section>'+
  ideologyNetwork(true)+
@@ -291,7 +291,7 @@ async function saveAtlasImage(){
  // A shareable one-page summary drawn on a canvas: header with ideology, government form and flag; values as two-pole scales;
  // closest matches, compass and strategies in the middle; countries, personalities and party on the right.
  const R=result,status=$("share-status");if(status)status.textContent="Preparing the result image…";
- const ideos=rank(R,"ideology").slice(0,4),person=rank(R,"person")[0],people=rank(R,"person").slice(1,4),party=rank(R,"party")[0],places=[rank(R,"country")[0],rank(R,"regime")[0],rank(R,"region")[0]].filter(Boolean);
+ const ranked=rank(R,"ideology"),lead=baseIdeology(R,ranked),ideos=[lead,...ranked.filter(p=>p!==lead)].slice(0,4),person=rank(R,"person")[0],people=rank(R,"person").slice(1,4),party=rank(R,"party")[0],places=[rank(R,"country")[0],rank(R,"regime")[0],rank(R,"region")[0]].filter(Boolean);
  const fam=CATALOG.find(p=>p.kind==="ideology"&&p.name===ideos[0].name)?.family||"",gov=governmentForm(R),arch=archetypes(),pal=reportPalette(R);
  const groups=MAIN_GROUPS.map(([label,keys])=>[label,keys.map(mainAxisSpec).filter(a=>mainPair(R,a[0]))]).filter(([,a])=>a.length);
  const strategies=STRATEGY_MODELS.map(g=>[g[0],strategyRank(R,g)[0]]).filter(([,b])=>b);
@@ -316,7 +316,7 @@ async function saveAtlasImage(){
  // Header
  {const hg=ctx.createLinearGradient(M,M,W-M,M+214);hg.addColorStop(0,pal.heroTop||ink);hg.addColorStop(1,pal.hero||ink);rect(M,M,W-2*M,214,hg,20)}
  text("poli",M+34,M+44,22,"#fff",800);ctx.font="800 22px "+font;const pw=ctx.measureText("poli").width;text("/",M+34+pw+5,M+44,22,pal.light||"#3fb58e",800);text("scale",M+34+pw+22,M+44,22,"#cfd9de",500);
- text(ideos[0].name,M+34,M+112,50,"#fff",800,W-2*M-420);
+ text(identityName(R,ideos[0]),M+34,M+112,50,"#fff",800,W-2*M-420);
  text((fam?fam+" · ":"")+pct(ideos[0].score)+" affinity · "+measuredMain(R).length+" values measured",M+34,M+148,20,"#c9d6de",500,W-2*M-420);
  let chipX=M+34;for(const t of [gov.title,...(gov.parts||[]).slice(0,2),arch.first.a[0]]){ctx.font="600 15px "+font;const w=ctx.measureText(t).width+26;rect(chipX,M+166,w,32,"rgba(255,255,255,.12)",16);text(t,chipX+13,M+187,15,"#fff",600);chipX+=w+8;if(chipX>W-2*M-430)break}
  const flag=document.createElement("canvas");flag.width=512;flag.height=256;const norms=Object.fromEntries(Object.entries(R.axis).map(([k,a])=>[k,a.map(n=>n/100)]));const made=makeFlag(flag,norms,R.bonus);
@@ -354,8 +354,18 @@ async function saveAtlasImage(){
 }
 
 /* One overall ideology model, shared by Overview and Ideology. */
+// The headline name is composed: the closest model of the person's political tradition, preceded by federation and, where the tradition's name
+// does not already say it, an economic left or right. So "Global federal left liberalism" rather than a model named after federation alone.
+function integrationQualifier(r){const v=vectorFor(r);if(Number.isFinite(v.d)&&v.d<=-.2)return "";return (v.a??0)>=.5?"Global federal":(v.u??0)>=.5?"Regional federal":""}
+function economicQualifier(r,base){if(!["Liberalism","Conservatism"].includes(base.family)||/left|right|social|classical|libertarian|market|christian|welfare|green|ordo|centr/i.test(base.name))return "";
+ const e=economicScore(vectorFor(r));return e===null?"":e<=-.25?"left":e>=.25?"right":""}
+function identityName(r,base){const words=[integrationQualifier(r),economicQualifier(r,base)].filter(Boolean);if(!words.length)return base.name;
+ const name=/^(Marx|Christian|Nordic|Soviet|Islamic|Confucian|Gaull|Maoi|Lenin|Trotsk|European|Atlantic|Bolivar|Nasser|Kemal|Peron|Georg|Buddhist|Hindu|Arab|African|Latin|Asian)/.test(base.name)?base.name:base.name[0].toLowerCase()+base.name.slice(1);
+ const text=words.join(" ")+" "+name;return text[0].toUpperCase()+text.slice(1)}
+function baseIdeology(r,shades){const v=vectorFor(r);if(Number.isFinite(v.d)&&v.d<=-.2)return shades[0];const composed=!!integrationQualifier(r);
+ return shades.find(p=>!(INTEGRATION_NAME.test(p.name)&&(composed||Math.max(p.vector.u??0,p.vector.a??0)>=.6)))||shades[0]}
 function ideologyTreeModel(r=result){
- const shades=rank(r,"ideology").filter(p=>Number.isFinite(p.score)),best=shades[0];
+ const shades=rank(r,"ideology").filter(p=>Number.isFinite(p.score)),best=shades.length?baseIdeology(r,shades):null;
  if(!best)return null;
  const branches=[];
  for(const p of shades){
@@ -441,10 +451,14 @@ function governmentForm(r=result){
 }
 function governmentFormLine(r=result){const g=governmentForm(r);if(g.kind==="unknown")return "";return '<div class="government-form-line"><small>Government form</small><b>'+esc(g.title)+'</b>'+(g.parts.length?'<span>'+esc(g.parts.join(" · "))+'</span>':"")+'</div>'}
 const POLICY_TAGS={nuclearweapons:V17_NEW_TRAITS.nuclearweapons,nuclearenergy:V17_NEW_TRAITS.nuclearenergy};
+function positionTags(r=result){const v=vectorFor(r),econ=economicScore(v),out=[];
+ if(econ!==null)out.push(econ<=-.25?"Economically left":econ>=.25?"Economically right":"Economically centre");
+ for(const [k,low,high] of [["s","Socially progressive","Socially conservative"],["l","Security first","Civil liberties"],["e","Ecology first","Production first"],["b","Internationalist","National priority"],["f","Pacifist","Defence-minded"]]){const x=v[k];if(Number.isFinite(x)&&Math.abs(x)>=.5)out.push(x<0?low:high)}
+ return out}
 function supportedTraitTags(r=result){
  if(!(r.questionnaire>=8))return "";
  const g=governmentForm(r),tags=Object.entries(POLICY_TAGS).filter(([k])=>Number.isFinite(r.bonus?.[k])&&r.bonus[k]>.5);
- const chips=[...(g.kind!=="unknown"?['<span class="government-chip" title="Government form">'+esc(g.title)+'</span>']:[]),...g.parts.map(x=>'<span title="Government form">'+esc(x)+'</span>'),];
+ const chips=[...(g.kind!=="unknown"?['<span class="government-chip" title="Government form">'+esc(g.title)+'</span>']:[]),...g.parts.map(x=>'<span title="Government form">'+esc(x)+'</span>'),...positionTags(r).map(x=>'<span title="A clearly held position">'+esc(x)+'</span>')];
  return chips.length?'<div class="intro-trait-tags" aria-label="Government form and additional preferences">'+chips.join("")+'</div>':"";
 }
 function traitTagPanel(r=result,compact=false){
@@ -583,7 +597,7 @@ function listWords(a){return a.length>1?a.slice(0,-1).join(", ")+" and "+a.at(-1
 function identityLayerHTML(r,layer){const signals=layer.keys.map(k=>identitySignal(r,k)).filter(Boolean);const missing=layer.keys.filter(k=>!identitySignal(r,k));const clear=signals.filter(x=>x.lean>=8);const prominent=clear.slice(0,4);let description=signals.length?(prominent.length?"Your answers lean towards "+listWords(prominent.map(x=>x.name))+".":"Your measured answers do not clearly favour either pole in this area."):"These positions were not measured in your available results.";if(layer.title==="National, regional & global outlook"){const n=signals.find(x=>x.k==="b"),regional=signals.find(x=>x.k==="u"),global=signals.find(x=>x.k==="a");description=[n?(n.lean>=8?"On cross-border priorities, you lean towards "+n.name+".":"Your national versus international priorities are mixed."):"National versus international priorities are unmeasured.",regional?(regional.lean>=8?"For regional governance you favour "+regional.name+".":"Regional governance is balanced."):"Regional integration is not measured.",global?(global.lean>=8?"For worldwide governance you favour "+global.name+".":"Global governance is balanced."):"Global institutional authority is not measured."].join(" ")}
  const evidence=signals.map(x=>'<div class="identity-evidence"><div><b>'+esc(x.label)+'</b><small>'+esc(x.name)+'</small></div><div><span class="identity-evidence-track"><i style="width:'+x.pair[0]+'%;background:#a76f65"></i><i style="width:'+x.neutral+'%;background:var(--neutral)"></i><i style="width:'+x.pair[1]+'%;background:var(--accent)"></i></span><small>'+x.pair[0]+'% / '+x.neutral+'% / '+x.pair[1]+'%</small></div></div>').join("");
  return '<article class="card identity-layer"><div class="identity-layer-head"><h3>'+esc(layer.title)+'</h3><span class="muted small">'+signals.length+' / '+layer.keys.length+' measured</span></div><div class="identity-tags">'+prominent.map(x=>'<span>'+esc(x.name)+'</span>').join("")+'</div><p>'+esc(description)+'</p>'+(layerInteraction(r,layer)?'<p class="layer-interaction">'+esc(layerInteraction(r,layer))+'</p>':'')+'<p class="muted">'+esc(layer.context)+'</p>'+(signals.length?'<details><summary>Evidence from your answers</summary>'+evidence+'<p class="muted small">Left / neutral / right response percentages. These are not percentages of identity.</p></details>':"")+(missing.length?'<p class="identity-missing">Unmeasured: '+esc(missing.map(k=>AX_META[k]?.[0]||k).join(", "))+'</p>':"")+'</article>'}
-function ideologyPage(){const model=ideologyTreeModel(),best=model.best;return '<section class="card ideology-intro-card"><div class="identity-anchor ideology-page-title"><div><small>'+esc(best.family+" / "+best.branch)+'</small><h2>'+esc(best.name)+'</h2><p>'+esc(shadeIntro(best))+'</p>'+lowMatchNote(best)+supportedTraitTags(result)+'</div><strong>'+scoreLabel(best)+'</strong></div>'+'</section>'+ideologyNetwork(false)}
+function ideologyPage(){const model=ideologyTreeModel(),best=model.best;return '<section class="card ideology-intro-card"><div class="identity-anchor ideology-page-title"><div><small>'+esc(best.family+" / "+best.branch)+'</small><h2>'+esc(identityName(result,best))+'</h2><p>'+esc(shadeIntro(best))+'</p>'+lowMatchNote(best)+supportedTraitTags(result)+'</div><strong>'+scoreLabel(best)+'</strong></div>'+'</section>'+ideologyNetwork(false)}
 
 
 function strategyLayerDetails(){return '<section class="card section"><details><summary>How your political positions interact</summary><p class="muted">Detailed responses and combinations by policy area. Your overall identity and alliances are in Ideology.</p><div class="identity-layer-grid section">'+IDENTITY_LAYERS.map(l=>identityLayerHTML(result,l)).join("")+'</div></details></section>'}
