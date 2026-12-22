@@ -190,3 +190,4 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - Personalities 270 → 372, focused on Japan, Korea, China and Taiwan, the Baltic states, the United States, Britain, France, Germany and other world leaders, each with a short description.
 - Logo: equal spacing on both sides of the slash.
 - Result PNG redesigned to match the current report: header with ideology, family, government form, archetype and flag with motto; all values as two-pole scales grouped by area; closest personality, ideologies, compass with archetype and government form, and the leading model in each policy area; countries and history, close personalities with descriptions, and the closest party with logo or flag.
+- Cabinet candidates are limited to people who held executive office (227 of 372 personalities: heads of state or government, ministers, rulers and heads of executive international bodies); a matching portfolio adds a small bonus.
