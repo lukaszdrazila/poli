@@ -283,31 +283,68 @@ function importTwelve(){try{const u=new URL($("import-twelve").value.trim()),par
 function exportLoad(url){return new Promise(resolve=>{if(!url)return resolve(null);const im=new Image();let done=false;const finish=v=>{if(!done){done=true;resolve(v)}};if(/^https?:/.test(url))im.crossOrigin="anonymous";im.onload=()=>finish(im);im.onerror=()=>finish(null);im.src=url;setTimeout(()=>finish(null),3000)})}
 function drawCover(ctx,im,x,y,w,h){if(!im)return;const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;const scale=Math.max(w/iw,h/ih),sw=w/scale,sh=h/scale;ctx.drawImage(im,(iw-sw)/2,Math.max(0,(ih-sh)*.32),sw,sh,x,y,w,h)}
 async function saveAtlasImage(){
- const resultSnapshot=result;const ideology=rank(resultSnapshot,"ideology")[0],person=rank(resultSnapshot,"person")[0],country=rank(resultSnapshot,"country")[0],party=rank(resultSnapshot,"party")[0],arch=archetypes();
- const other=[rank(resultSnapshot,"regime")[0],rank(resultSnapshot,"region")[0]],countries=[country,...other];const leadingPeople=[...rank(resultSnapshot,"person").slice(1,4)];const dims=measuredMain(resultSnapshot),measuredGroups=MAIN_GROUPS.map(([label,keys])=>[label,keys.map(mainAxisSpec).filter(a=>mainPair(resultSnapshot,a[0]))]).filter(([,axs])=>axs.length);
- const status=$("share-status");if(status)status.textContent="Preparing illustrated result…";
- const psrc=p=>PORTRAITS.get(BIO_NAMES[p.name]||p.name)?.src,flagurl=p=>flagCode(p)?"https://flagcdn.com/w320/"+flagCode(p)+".png":null;
- const [hero,...rest]=await Promise.all([exportLoad(psrc(person)),...countries.map(p=>exportLoad(flagurl(p))),...leadingPeople.map(p=>exportLoad(psrc(p))),exportLoad(flagurl(party))]);
- const c=document.createElement("canvas");c.width=1580;c.height=1270;const ctx=c.getContext("2d");const palette=reportPalette(resultSnapshot);const ink=palette.deep,paper="#faf8ef",teal=palette.accent,sub="#52696a",gold=palette.light;ctx.fillStyle=palette.bg;ctx.fillRect(0,0,c.width,c.height);
- const rect=(x,y,w,h,col,r=13)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=col;ctx.fill()};
- const text=(s,x,y,sz=22,col=ink,bold=false,max)=>{ctx.fillStyle=col;ctx.font=(bold?"700 ":"500 ")+sz+"px system-ui";ctx.fillText(String(s),x,y,max||10000)};
- const wrap=(s,x,y,width,sz=17,col=sub,max=3)=>{ctx.font="500 "+sz+"px system-ui";let line="",i=0;for(let w of String(s).split(/\s+/)){const n=line?line+" "+w:w;if(ctx.measureText(n).width>width&&line){text(line,x,y+i*(sz+5),sz,col);i++;line=w;if(i>=max)return}else line=n}if(i<max&&line)text(line,x,y+i*(sz+5),sz,col)};
- rect(26,26,1528,178,ink,18);text("POLI / POLITICAL VALUES ATLAS",54,63,18,gold,true);text(ideology.name,54,125,49,paper,true,920);text(pct(ideology.score)+" modeled ideological affinity · "+dims.length+" measured axes",54,161,22,"#c0d0cc",false,920);
- const flag=document.createElement("canvas");flag.width=512;flag.height=256;const norms=Object.fromEntries(Object.entries(resultSnapshot.axis).map(([k,a])=>[k,a.map(n=>n/100)]));const made=makeFlag(flag,norms,resultSnapshot.bonus);ctx.drawImage(flag,1180,45,300,150);text(made.slogan,1175,193,18,paper,true,312);
- const lx=26,lw=482,mx=524,mw=530,rx=1070,rw=484;
- rect(lx,221,lw,1023,paper);text(dims.length+" measured dimensions",lx+21,256,26,ink,true);text("Dominant pole · share of responses",lx+21,279,15,sub);
- const drawAxis=(a,x,y)=>{const [l,r]=mainPair(resultSnapshot,a[0]),v=Math.max(l,r),m=AX_META[a[0]],pos=Math.abs(l-r)<8?"Balanced":a[l>r?1:2];rect(x+18,y-13,30,30,m[3],6);text(m[4],x+24,y+9,17,"#fff",true);text(pos,x+57,y+1,19,ink,true,230);text(m[0],x+57,y+19,12,sub,false,230);rect(x+297,y-6,104,8,"#dbe1da",4);rect(x+297,y-6,104*v/100,8,m[3],4);text(pct(v),x+409,y+5,18,ink,true,54)};
- let groupY=304;measuredGroups.forEach(([label,axs])=>{text(label,lx+21,groupY,16,teal,true,lw-42);axs.forEach((a,i)=>drawAxis(a,lx,groupY+25+i*35));groupY+=34+axs.length*35});
-
- rect(mx,221,mw,345,ink);if(hero)drawCover(ctx,hero,mx+12,233,205,320);else{rect(mx+12,233,205,320,"#e3e5e8");text(person.name.split(" ").map(w=>w[0]).slice(0,2).join(""),mx+64,402,48,ink,true)}
- text("CLOSEST PERSONALITY",mx+233,259,14,gold,true,285);text(scoreLabel(person),mx+233,322,52,paper,true);wrap(person.name,mx+233,363,276,26,paper,3);wrap(profileNote(person),mx+233,452,270,18,"#d7e1dd",4);
- const cards=[["Your archetype",arch.first.a[0],arch.first.a[5]],["Government form",governmentForm().title,arch.first.a[5]],["Related archetype",arch.ally.a[0],arch.ally.a[5]],["Most different",arch.opposite.a[0],arch.opposite.a[5]]];
- cards.forEach(([label,title,pos],i)=>{const w=257,h=310,x=mx+(i%2)*(w+16),y=582+Math.floor(i/2)*(h+16);rect(x,y,w,h,paper);rect(x+1,y+1,w-2,223,palette.light);text(i===1?COUNTRY_EMOJI[pos]:ARCHETYPE_EMOJI[pos],x+79,y+141,92,ink,false,120);text(label.toUpperCase(),x+13,y+246,12,teal,true);wrap(title,x+13,y+274,w-26,21,ink,2)});
- rect(rx,221,rw,415,paper);text("Countries & regions",rx+20,255,26,ink,true);countries.forEach((p,i)=>{const y=279+i*111;let im=rest[i];rect(rx+18,y,108,73,"#dce4df",6);if(im){const scale=Math.min(108/im.naturalWidth,73/im.naturalHeight);ctx.drawImage(im,rx+18+(108-im.naturalWidth*scale)/2,y+(73-im.naturalHeight*scale)/2,im.naturalWidth*scale,im.naturalHeight*scale)}else text(p.icon||"◈",rx+46,y+47,27,ink);text(["PRESENT DAY","HISTORICAL","REGION"][i],rx+140,y+16,12,sub,true);wrap(p.name,rx+140,y+42,270,20,ink,2);text(scoreLabel(p),rx+383,y+64,26,teal,true,70)});
- rect(rx,652,rw,330,paper);text("Political personalities",rx+20,686,25,ink,true);leadingPeople.forEach((p,i)=>{const y=709+i*84;rect(rx+20,y,62,64,"#d5e0dc",5);const im=rest[3+i];if(im)drawCover(ctx,im,rx+20,y,62,64);else text(p.name.split(" ").map(w=>w[0]).slice(0,2).join(""),rx+29,y+39,19,ink,true);text(p.name,rx+94,y+24,20,ink,true,290);text(profileNote(p),rx+94,y+45,13,sub,false,270);text(scoreLabel(p),rx+381,y+43,22,teal,true,78)});
- rect(rx,998,rw,246,ink);text("CLOSEST POLITICAL PARTY",rx+20,1035,14,gold,true);text(scoreLabel(party),rx+20,1093,46,paper,true);wrap(party.name,rx+20,1133,rw-42,27,paper,3);text("Illustrative index, not a voting recommendation.",rx+20,1223,14,"#d0ddd7",false,rw-40);
- text("Poli · Independent estimates, not scientific measurements · PolitiScales DBHQ flag & motto · lukaszdrazila.github.io/poli",32,c.height-7,13,sub,false,1510);
- try{saveCanvas(c,"poli-visual-atlas.png");if(status)status.textContent="Illustrated portrait report downloaded."}catch{if(status)status.textContent="Some image sources blocked export. Use Print / PDF instead."}
+ // A shareable one-page summary drawn on a canvas: header with ideology, government form and flag; values as two-pole scales;
+ // closest matches, compass and strategies in the middle; countries, personalities and party on the right.
+ const R=result,status=$("share-status");if(status)status.textContent="Preparing the result image…";
+ const ideos=rank(R,"ideology").slice(0,4),person=rank(R,"person")[0],people=rank(R,"person").slice(1,4),party=rank(R,"party")[0],places=[rank(R,"country")[0],rank(R,"regime")[0],rank(R,"region")[0]].filter(Boolean);
+ const fam=CATALOG.find(p=>p.kind==="ideology"&&p.name===ideos[0].name)?.family||"",gov=governmentForm(R),arch=archetypes(),pal=reportPalette(R);
+ const groups=MAIN_GROUPS.map(([label,keys])=>[label,keys.map(mainAxisSpec).filter(a=>mainPair(R,a[0]))]).filter(([,a])=>a.length);
+ const strategies=STRATEGY_MODELS.map(g=>[g[0],strategyRank(R,g)[0]]).filter(([,b])=>b);
+ const psrc=p=>p&&PORTRAITS.get(BIO_NAMES[p.name]||p.name)?.src,flagurl=p=>p&&flagCode(p)?"https://flagcdn.com/w320/"+flagCode(p)+".png":null,logo=p=>p&&typeof PARTY_WIKI!=="undefined"&&PORTRAITS.get(PARTY_WIKI[p.name])?.src;
+ const [heroImg,partyLogo,partyFlag,...more]=await Promise.all([exportLoad(psrc(person)),exportLoad(logo(party)),exportLoad(flagurl(party)),...places.map(p=>exportLoad(flagurl(p))),...people.map(p=>exportLoad(psrc(p)))]);
+ const placeImgs=more.slice(0,places.length),peopleImgs=more.slice(places.length);
+ const W=1600,M=28,G=16,colA=520,colB=500,colC=W-2*M-colA-colB-2*G,xA=M,xB=xA+colA+G,xC=xB+colB+G,top=M+214+G;
+ const rowH=46,headH=44,valuesH=92+groups.reduce((n,[,a])=>n+headH+a.length*rowH,0)+8;
+ const H=Math.max(top+valuesH,top+1180)+58;
+ const c=document.createElement("canvas");c.width=W;c.height=H;const ctx=c.getContext("2d");
+ const ink=pal.deep,paper="#fbfaf5",sub="#5c6b70",line="#e2e5e1",font="Inter,system-ui,-apple-system,Segoe UI,sans-serif";
+ const rect=(x,y,w,h,col,r=14)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=col;ctx.fill()};
+ const text=(s,x,y,sz,col=ink,wt=500,max,align="left")=>{ctx.fillStyle=col;ctx.textAlign=align;ctx.font=wt+" "+sz+"px "+font;ctx.fillText(String(s),x,y,max);ctx.textAlign="left"};
+ const lines=(s,width,sz,wt=500)=>{ctx.font=wt+" "+sz+"px "+font;const out=[];let l="";for(const w of String(s).split(/\s+/)){const n=l?l+" "+w:w;if(ctx.measureText(n).width>width&&l){out.push(l);l=w}else l=n}if(l)out.push(l);return out};
+ const wrap=(s,x,y,width,sz,col=sub,max=3,wt=500,lh=1.3)=>{let ls=lines(s,width,sz,wt);if(ls.length>max){ls=ls.slice(0,max);ls[max-1]=ls[max-1].replace(/\s*\S*$/,"")+"…"}ls.forEach((l,i)=>text(l,x,y+i*sz*lh,sz,col,wt));return ls.length*sz*lh};
+ const card=(x,y,w,h,title,dark)=>{rect(x,y,w,h,dark?ink:paper,16);if(title)text(title.toUpperCase(),x+22,y+34,13,dark?pal.light:pal.accent,700)};
+ const initials=n=>n.split(/\s+/).filter(w=>/^[A-ZÀ-Ž]/.test(w)).map(w=>w[0]).slice(0,2).join("");
+ const fitImage=(im,x,y,w,h,bg="#e6ebe8")=>{rect(x,y,w,h,bg,10);if(!im)return false;const sc=Math.min(w/im.naturalWidth,h/im.naturalHeight),dw=im.naturalWidth*sc,dh=im.naturalHeight*sc;ctx.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh);return true};
+ const photo=(im,name,x,y,w,h)=>{ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,10);ctx.clip();if(im)drawCover(ctx,im,x,y,w,h);else{ctx.fillStyle="#dfe6e3";ctx.fillRect(x,y,w,h);text(initials(name),x+w/2,y+h/2+Math.min(w,h)*.14,Math.min(w,h)*.36,pal.accent,800,undefined,"center")}ctx.restore()};
+ ctx.fillStyle=pal.bg||"#e8ebe9";ctx.fillRect(0,0,W,H);
+ // Header
+ rect(M,M,W-2*M,214,ink,20);
+ text("poli",M+34,M+44,22,"#fff",800);ctx.font="800 22px "+font;const pw=ctx.measureText("poli").width;text("/",M+34+pw+5,M+44,22,"#3fb58e",800);text("scale",M+34+pw+22,M+44,22,"#cfd9de",500);
+ text(ideos[0].name,M+34,M+112,50,"#fff",800,W-2*M-420);
+ text((fam?fam+" · ":"")+pct(ideos[0].score)+" affinity · "+measuredMain(R).length+" values measured",M+34,M+148,20,"#c9d6de",500,W-2*M-420);
+ let chipX=M+34;for(const t of [gov.title,...(gov.parts||[]).slice(0,2),arch.first.a[0]]){ctx.font="600 15px "+font;const w=ctx.measureText(t).width+26;rect(chipX,M+166,w,32,"rgba(255,255,255,.12)",16);text(t,chipX+13,M+187,15,"#fff",600);chipX+=w+8;if(chipX>W-2*M-430)break}
+ const flag=document.createElement("canvas");flag.width=512;flag.height=256;const norms=Object.fromEntries(Object.entries(R.axis).map(([k,a])=>[k,a.map(n=>n/100)]));const made=makeFlag(flag,norms,R.bonus);
+ ctx.save();ctx.beginPath();ctx.roundRect(W-M-34-320,M+24,320,160,8);ctx.clip();ctx.drawImage(flag,W-M-34-320,M+24,320,160);ctx.restore();
+ text(made.slogan,W-M-34-160,M+206,17,"#fff",700,320,"center");
+ // Column A: values
+ card(xA,top,colA,valuesH,"Your values");text("Where you stand between the two poles of each value",xA+22,top+58,14,sub);
+ let y=top+82;for(const [label,axs] of groups){text(label,xA+22,y+22,14,ink,700);ctx.fillStyle=line;ctx.fillRect(xA+22,y+30,colA-44,1);y+=headH;
+  for(const a of axs){const [l,r]=mainPair(R,a[0]),m=AX_META[a[0]]||[a[0],"","","#777","•"],net=(r-l)/100,bal=Math.abs(r-l)<8,pole=bal?"Balanced":(net>0?a[2]:a[1]);
+   rect(xA+22,y+4,30,30,m[3],8);text(m[4],xA+37,y+25,15,"#fff",700,undefined,"center");
+   text(pole,xA+64,y+18,16,ink,700,236);text(m[0],xA+64,y+36,12,sub,500,236);
+   const tx=xA+300,tw=136,ty=y+19;rect(tx,ty-3,tw,6,"#e4e8e5",3);ctx.fillStyle="#b8c2bd";ctx.fillRect(tx+tw/2-.5,ty-8,1,16);
+   const px=tx+tw/2+net*tw/2;ctx.fillStyle=m[3];ctx.fillRect(Math.min(px,tx+tw/2),ty-3,Math.abs(px-tx-tw/2),6);ctx.beginPath();ctx.arc(px,ty,7,0,7);ctx.fillStyle=m[3];ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle="#fff";ctx.stroke();
+   text(bal?"–":pct(Math.abs(r-l)),xA+colA-22,y+24,15,ink,700,undefined,"right");y+=rowH}}
+ // Column B: closest personality, ideologies, compass, strategies
+ let yB=top;card(xB,yB,colB,236,"Closest personality",true);photo(heroImg,person.name,xB+22,yB+52,138,162);
+ text(pct(person.score),xB+178,yB+96,40,"#fff",800);const nh=wrap(person.name,xB+178,yB+130,colB-200,22,"#fff",2,700);wrap(profileNote(person),xB+178,yB+134+nh,colB-200,14,"#c9d6de",3);yB+=236+G;
+ card(xB,yB,colB,210,"Closest ideologies");ideos.forEach((p,i)=>{const yy=yB+66+i*36;text(p.name,xB+22,yy,16,ink,i?500:700,330);text(pct(p.score),xB+colB-22,yy,16,ink,700,undefined,"right");rect(xB+22,yy+8,colB-44,5,"#e4e8e5",3);rect(xB+22,yy+8,(colB-44)*p.score/100,5,pal.accent,3)});yB+=210+G;
+ card(xB,yB,colB,292,"Political compass");const cs=196,cx=xB+30,cy=yB+70;
+ [["#e19a9a",0,0],["#7fb2cc",1,0],["#94c79a",0,1],["#e6cf7e",1,1]].forEach(([col,i,j])=>{ctx.fillStyle=col;ctx.fillRect(cx+i*cs/2,cy+j*cs/2,cs/2,cs/2)});ctx.strokeStyle=ink;ctx.lineWidth=1.5;ctx.strokeRect(cx,cy,cs,cs);ctx.beginPath();ctx.moveTo(cx+cs/2,cy);ctx.lineTo(cx+cs/2,cy+cs);ctx.moveTo(cx,cy+cs/2);ctx.lineTo(cx+cs,cy+cs/2);ctx.stroke();
+ const cc=compassCoordinates(R);if(cc){const dx=cx+Math.max(.03,Math.min(.97,cc.x))*cs,dy=cy+Math.max(.03,Math.min(.97,cc.y))*cs;rect(dx-8,dy-8,16,16,ink,4);ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.strokeRect(dx-8,dy-8,16,16)}
+ text("Authority",cx+cs/2,cy-8,11,sub,700,undefined,"center");text("Liberty",cx+cs/2,cy+cs+16,11,sub,700,undefined,"center");text("Left",cx-4,cy+cs/2+4,11,sub,700,undefined,"right");text("Right",cx+cs+4,cy+cs/2+4,11,sub,700);
+ const ix=cx+cs+48;text("ARCHETYPE",ix,yB+96,12,sub,700);wrap(arch.first.a[0],ix,yB+118,colB-(ix-xB)-22,18,ink,2,700);text("GOVERNMENT FORM",ix,yB+176,12,sub,700);wrap(gov.title,ix,yB+198,colB-(ix-xB)-22,18,ink,2,700);yB+=292+G;
+ const sh=64+strategies.length*50;card(xB,yB,colB,sh,"Policy strategies");strategies.forEach(([g,b],i)=>{const yy=yB+62+i*50;text(g,xB+22,yy,12,sub,600,colB-110);text(b.name,xB+22,yy+21,16,ink,700,colB-110);text(pct(b.score),xB+colB-22,yy+21,16,pal.accent,700,undefined,"right")});yB+=sh+G;
+ // Column C: places, personalities, party
+ let yC=top;const placeH=64+places.length*88;card(xC,yC,colC,placeH,"Countries & history");
+ places.forEach((p,i)=>{const yy=yC+54+i*88;fitImage(placeImgs[i],xC+22,yy,96,64);if(!placeImgs[i])text(p.icon||"◈",xC+70,yy+42,26,ink,500,undefined,"center");text(["Present-day country","Historical state","Region"][["country","regime","region"].indexOf(p.kind)]||"",xC+134,yy+16,12,sub,600);wrap(p.name,xC+134,yy+38,colC-230,17,ink,2,700);text(pct(p.score),xC+colC-22,yy+38,18,pal.accent,700,undefined,"right")});yC+=placeH+G;
+ const peopleH=64+people.length*92;card(xC,yC,colC,peopleH,"Also close to you");
+ people.forEach((p,i)=>{const yy=yC+54+i*92;photo(peopleImgs[i],p.name,xC+22,yy,64,74);text(p.name,xC+100,yy+20,17,ink,700,colC-190);wrap(profileNote(p),xC+100,yy+42,colC-190,13,sub,2);text(pct(p.score),xC+colC-22,yy+20,17,pal.accent,700,undefined,"right")});yC+=peopleH+G;
+ card(xC,yC,colC,196,"Closest party",true);if(partyLogo)fitImage(partyLogo,xC+22,yC+52,120,90,"#fff");else fitImage(partyFlag,xC+22,yC+52,120,80,"#2b4157");
+ text(pct(party.score),xC+160,yC+90,36,"#fff",800);wrap(party.name,xC+160,yC+120,colC-182,18,"#fff",2,700);text("Illustrative comparison, not a voting recommendation.",xC+22,yC+176,12,"#c9d6de",500,colC-44);
+ // Footer
+ text("poli / scale · lukaszdrazila.github.io/poli · Illustrative estimates from your answers, not a scientific measurement",M,H-22,13,sub,500,W-2*M);
+ try{saveCanvas(c,"poli-scale-result.png");if(status)status.textContent="Result image downloaded."}catch{if(status)status.textContent="Some images blocked the export. Use Print / PDF instead."}
 }
 
 /* One overall ideology model, shared by Overview and Ideology. */

@@ -188,3 +188,5 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - Cabinet: fit is 40% agreement on the portfolio and 60% overall agreement, with a penalty for weak overall agreement; each card shows both parts. Personalities with specific roles are mapped to portfolios.
 - After a Quick or Standard test, the report offers to continue to a longer test; earlier answers are kept and only the remaining questions are asked.
 - Personalities 270 → 372, focused on Japan, Korea, China and Taiwan, the Baltic states, the United States, Britain, France, Germany and other world leaders, each with a short description.
+- Logo: equal spacing on both sides of the slash.
+- Result PNG redesigned to match the current report: header with ideology, family, government form, archetype and flag with motto; all values as two-pole scales grouped by area; closest personality, ideologies, compass with archetype and government form, and the leading model in each policy area; countries and history, close personalities with descriptions, and the closest party with logo or flag.
