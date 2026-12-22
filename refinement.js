@@ -1296,3 +1296,23 @@ V26_QUESTIONS.push(...SOURCE_SECTORS.map(([k,,,question,help])=>({v17:true,trait
 {const g=STRATEGY_MODELS.find(g=>g[0]==="Trade and strategic autonomy"),X={"Trusted-partner diversification":{cmarket:-1,allytariff:-.8},"Open trade with selective strategic resilience":{allytariff:-.7},"Market-first global openness":{allytariff:-1},"Protectionist industrial policy":{allytariff:1}};
  for(const m of g[2])if(X[m[0]])m[3]=X[m[0]];
  g[2].push(["Common-market strategic autonomy","Builds secure supplies of essential goods within a group of countries sharing a common market, reducing dependence even on allies outside it.",[.3,.7,.95,.95,.85,.7,.1,-.6],{cmarket:1},"cmarket"]);}
+
+// V36: statements on gender and same-sex relationships also count towards the broad scales. Essentialism reads whether sex at birth or identity
+// decides and whether gender roles are natural; the conservative scale distinguishes criminal law from personal moral disapproval.
+ALL_TRAITS.ssmoral=["Moral view of same-sex relationships","Personal moral disapproval of same-sex relationships, separately from what the law should allow."];
+V26_QUESTIONS.push({v17:true,trait:"ssmoral",positive:true,question:"Same-sex relationships are morally wrong, whatever the law says.",help:"Answer about your personal moral view. It does not mean that they should be illegal.",answer:0,valuesYes:[{axis:"ssmoral",value:3},{axis:"s1",value:2}],valuesNo:[{axis:"s0",value:2}]});
+// Agree / disagree contributions. A widely rejected radical statement says a lot when agreed with and little when rejected.
+const GENDER_SCALE_VALUES={
+ "Same-sex relationships between consenting adults should be a criminal offence.":[[["s1",3]],[["s0",1]]],
+ "Consenting adults should never face prosecution because of a same-sex relationship.":[[["s0",1]],[["s1",3]]],
+ "Transgender women should be able to compete in women's sports categories.":[[["c0",2]],[["c1",2]]],
+ "Women's sports categories should be reserved for people who were born female.":[[["c1",2]],[["c0",2]]],
+ "Adults should be able to change their legally recognised gender without surgery.":[[["c0",2]],[["c1",2]]],
+ "Some roles in family and public life are better reserved for men or for women because of natural differences.":[[["c1",3],["s1",3]],[["c0",1],["s0",1]]],
+ "Women and men should have exactly the same legal rights and duties in every area of law, including family, property and inheritance.":[[["s0",1]],[["s1",3]]]
+};
+{const found=new Set();for(const q of [...TRAIT_QUESTIONS,...V17_QUESTIONS,...RESTORED_QUESTIONS]){const g=GENDER_SCALE_VALUES[q.question];if(!g||found.has(q))continue;found.add(q);
+ q.valuesYes=[...q.valuesYes,...g[0].map(([axis,value])=>({axis,value}))];q.valuesNo=[...q.valuesNo,...g[1].map(([axis,value])=>({axis,value}))]}}
+// Criminalisation separates authoritarian and theocratic models from democratic conservatism.
+for(const f of Object.keys(FAMILY_TAG_ANCHORS))FAMILY_TAG_ANCHORS[f].sscrim=.05;
+for(const [n,v] of Object.entries({"Theocratic absolute monarchism":.95,"Imperial theocratic monarchism":.95,"Clerical authoritarianism":.95,"National Socialism (Nazism)":.95,"Global fascist imperialism":.9,"Fascism":.85,"Stalinism":.9,"Military authoritarianism":.5,"Absolute monarchism":.6,"Traditional conservatism":.35,"Maoism":.6,"Social nationalism":.3}))MODEL_TAG_ANCHORS[n]={...(MODEL_TAG_ANCHORS[n]||{}),sscrim:v};

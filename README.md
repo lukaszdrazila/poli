@@ -206,3 +206,8 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - Question counts: Quick 72, Standard 126, Complete 199.
 - The start page says that a shorter test can be continued to a longer one with answers kept.
 - Neutral tag wording: "Trans rights: Restrict / Support" is now "Sex and gender rules: Birth sex first / Gender identity first"; abortion reads "Only in exceptional cases / Generally legal".
+
+## V36 (22/12/2026)
+- Statements on women's sport, legal gender recognition and gender roles count towards Constructivism / Essentialism. Statements on criminalisation, equal legal rights and gender roles count towards Progressive / Conservative, weighted by how radical they are.
+- New statement on personal moral disapproval of same-sex relationships, separate from the law. The tag distinguishes Criminalise, "Legal, without marriage · personal disapproval" and acceptance.
+- Criminalisation also separates authoritarian and theocratic models from democratic conservatism. Question counts: Quick 73, Standard 127, Complete 200.
