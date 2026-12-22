@@ -181,3 +181,10 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - The start page section "What you will explore" is a grid of area cards: each value is a two-pole scale with its icon that opens to its explanation, and each area lists its tags.
 - Every personality has a short description.
 - Personalities 204 → 270 (philosophers from Plato and Confucius to Habermas, rulers from Cyrus and Ashoka to Charles IV and Maria Theresa, historical reformers and revolutionaries, and more historical and current politicians), countries 103 → 122, current parties 103 → 132, regions 30 → 47, historical states 43 → 65, books 133 → 156.
+
+## V33 (22/12/2026)
+- Logo spacing: poli / scale.
+- Report tabs use natural widths with even spacing. Value cards and the two compasses in a row share the same height, with footers aligned.
+- Cabinet: fit is 40% agreement on the portfolio and 60% overall agreement, with a penalty for weak overall agreement; each card shows both parts. Personalities with specific roles are mapped to portfolios.
+- After a Quick or Standard test, the report offers to continue to a longer test; earlier answers are kept and only the remaining questions are asked.
+- Personalities 270 → 372, focused on Japan, Korea, China and Taiwan, the Baltic states, the United States, Britain, France, Germany and other world leaders, each with a short description.

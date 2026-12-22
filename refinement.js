@@ -1112,3 +1112,128 @@ const PARTY_WIKI={"Moderate Party (Sweden)":"Moderate Party","VVD (Netherlands)"
   ["Jürgen Habermas","The Structural Transformation of the Public Sphere",1962],["Jan Amos Komenský","Panorthosia",1670],["Marcus Aurelius","Meditations",180],["Martin Luther King Jr.","Why We Can't Wait",1964],
   ["Frederick Douglass","Narrative of the Life of Frederick Douglass",1845],["Giuseppe Mazzini","The Duties of Man",1860],["Woodrow Wilson","The State",1889],["Emmeline Pankhurst","My Own Story",1914],["Barack Obama","The Audacity of Hope",2006]]);
 }
+
+// Cabinet portfolios for personalities whose role is described more specifically, so all of them can be considered for a seat.
+const CABINET_ROLE={"Political economy":"Economy","Economics":"Economy","Economic policy and government":"Economy","Socialist theory":"Political philosophy","Anarchist theory":"Political philosophy","Philosophy and fiction":"Culture","Legal and political theory":"Political philosophy","Philosophy":"Political philosophy","Ethics":"Political philosophy","Theology and philosophy":"Political philosophy","Philosophy and sociology":"Political philosophy","Historiography and political thought":"Political philosophy","Anti-colonial theory":"Political philosophy","Social ecology":"Environment","Environmental philosophy":"Environment","Energy and environmental science":"Environment","Environmental economics":"Environment","Climate activism":"Environment","Journalism and activism":"Culture","Journalism":"Culture","Literature":"Culture","Literature and journalism":"Culture","Literature and philosophy":"Culture","Philosophy and literature":"Culture","Linguistics and political commentary":"Culture","Religious reformer":"Culture","International relations":"Foreign affairs","Diplomacy":"Foreign affairs","International law":"Foreign affairs","European federalism":"Foreign affairs","European integration":"Foreign affairs","European leadership":"Foreign affairs","Political science":"Social affairs","Sociology":"Social affairs","Psychology":"Social affairs","Civil rights leader":"Social affairs","Suffragette":"Social affairs","Abolitionist":"Social affairs","Trade union and political leadership":"Social affairs","Philosophy and education":"Education","Education and philosophy":"Education","Science & education":"Education","Political and military leadership":"Defence","Revolutionary general":"Defence","Independence movement":"Political leadership","Opposition politics":"Political leadership","Head of state":"Political leadership","Revolutionary leader":"Political leadership","Republican and nationalist":"Political leadership","Lord Protector":"Political leadership","Monarch":"Political leadership","Roman emperor":"Political leadership","Roman emperor and Stoic philosopher":"Political leadership","Persian king":"Political leadership","Mauryan emperor":"Political leadership","Frankish emperor":"Political leadership","Holy Roman Emperor and King of Bohemia":"Political leadership","King of Bohemia":"Political leadership","Mughal emperor":"Political leadership","Queen of England":"Political leadership","Ottoman sultan":"Political leadership","Habsburg ruler":"Political leadership","Emperor of Japan":"Political leadership","Queen of the United Kingdom":"Political leadership"};
+for(const p of CATALOG.filter(p=>p.kind==="person"))if(CABINET_ROLE[p.role])p.cabinetRole=CABINET_ROLE[p.role];
+
+// V33: fifth expansion of personalities, focused on East Asia, the Baltic states, the United States, Britain, France, Germany and other world leaders.
+{const KEYS=[...ORIGINAL_KEYS,"x","u","a"];
+ const add=(name,base,patch,role,year)=>{const b=CATALOG.find(x=>x.kind==="ideology"&&x.name===base);if(!b){console.warn("missing base",base);return}if(CATALOG.some(x=>x.kind==="person"&&x.name===name))return;const v={...b.vector,...patch};CATALOG.push({kind:"person",name,vector:Object.fromEntries(KEYS.filter(k=>Number.isFinite(v[k])).map(k=>[k,v[k]])),role,year})};
+ const L="Political leadership";
+ const rows=[
+ // Japan
+ ["Hayato Ikeda","Developmentalism",{d:.9,f:-.2},L,1899,"Japanese Prime Minister of the income-doubling plan"],
+ ["Nobusuke Kishi","National conservatism",{p:.4,m:-.3,f:.8},L,1896,"Japanese Prime Minister who revised the US security treaty"],
+ ["Kakuei Tanaka","Developmentalism",{d:.8,g:.4},L,1918,"Japanese Prime Minister of public works and patronage politics"],
+ ["Yasuhiro Nakasone","Neoconservatism",{b:.4},L,1918,"Japanese Prime Minister of privatisation and closer US alliance"],
+ ["Fumio Kishida","Liberal conservatism",{f:.8,x:-.2},L,1957,"Japanese Prime Minister who raised defence spending"],
+ ["Shigeru Ishiba","Liberal conservatism",{f:.9,g:-.4},L,1957,"Japanese Prime Minister and defence specialist"],
+ ["Sanae Takaichi","National conservatism",{f:1,s:.8},L,1961,"Japanese conservative leader and Prime Minister"],
+ ["Sakamoto Ryōma","Civic republicanism",{t:-.6,w:.8},L,1836,"Samurai reformer of the Meiji Restoration"],
+ ["Ōkubo Toshimichi","Developmentalism",{d:-.4,g:.9},L,1830,"Meiji statesman who built the modern Japanese state"],
+ // Korea
+ ["Syngman Rhee","National conservatism",{d:-.2,l:-.6,f:1},L,1875,"First President of South Korea"],
+ ["Kim Young-sam","Liberal conservatism",{d:1,l:.6},L,1927,"First civilian South Korean President after military rule"],
+ ["Roh Moo-hyun","Liberal social democracy",{d:1,g:-.6},L,1946,"South Korean liberal President"],
+ ["Moon Jae-in","Liberal social democracy",{v:-.6},L,1953,"South Korean President who pursued engagement with the North"],
+ ["Yoon Suk Yeol","Liberal conservatism",{f:1,l:-.3},L,1960,"South Korean President removed after declaring martial law"],
+ ["Lee Jae-myung","Liberal social democracy",{x:-.6},L,1963,"President of South Korea, Democratic Party leader"],
+ // China and Taiwan
+ ["Liang Qichao","Civic nationalism",{t:.4,d:.4},"Political philosophy",1873,"Chinese reformer and constitutionalist thinker"],
+ ["Hu Shih","Civic liberalism",{l:1},"Education",1891,"Chinese liberal philosopher and educator"],
+ ["Chiang Kai-shek","National conservatism",{d:-.7,l:-.8,f:1},L,1887,"Nationalist leader of the Republic of China"],
+ ["Chiang Ching-kuo","Authoritarian developmentalism",{d:-.2,l:-.4},L,1910,"Taiwanese leader who began democratisation"],
+ ["Zhou Enlai","Marxism–Leninism",{t:.2},"Foreign affairs",1898,"First Premier of the People's Republic of China"],
+ ["Liu Xiaobo","Civic liberalism",{l:1,d:1},"Political philosophy",1955,"Chinese dissident and Nobel Peace laureate"],
+ ["Lai Ching-te","Liberal social democracy",{f:.9,v:.3},L,1959,"President of Taiwan"],
+ // Southeast Asia and beyond
+ ["Mahathir Mohamad","Authoritarian developmentalism",{d:.2,r:-.4},L,1925,"Malaysian Prime Minister of state-led modernisation"],
+ ["Sukarno","Left nationalism",{d:-.5},L,1901,"Founding President of Indonesia"],
+ ["José Rizal","Civic nationalism",{t:.6,l:1},"Culture",1861,"Filipino national hero and reformist writer"],
+ // Baltic states
+ ["Konstantin Päts","National conservatism",{d:-.5},L,1874,"Estonian interwar head of state"],
+ ["Lennart Meri","Civic liberalism",{u:.8,f:.8},L,1929,"President of Estonia after independence"],
+ ["Toomas Hendrik Ilves","Atlanticist liberalism",{k:1},L,1953,"Estonian President and digital-state advocate"],
+ ["Kristen Michal","Classical liberalism",{u:.8,f:1},L,1975,"Prime Minister of Estonia, Reform Party leader"],
+ ["Kārlis Ulmanis","National conservatism",{d:-.6,p:.2,m:-.4},L,1877,"Latvian leader who ruled by decree in the 1930s"],
+ ["Vaira Vīķe-Freiberga","Civic liberalism",{u:.8,f:.8},L,1937,"President of Latvia who led it into the EU and NATO"],
+ ["Edgars Rinkēvičs","Atlanticist liberalism",{},L,1973,"President of Latvia"],
+ ["Antanas Smetona","National conservatism",{d:-.6},L,1874,"Lithuanian interwar President"],
+ ["Vytautas Landsbergis","Liberal conservatism",{u:.7,f:.9},L,1932,"Leader of Lithuania's independence movement"],
+ ["Dalia Grybauskaitė","Atlanticist liberalism",{m:.2},L,1956,"President of Lithuania"],
+ ["Gitanas Nausėda","Christian democracy",{f:.9},L,1964,"President of Lithuania"],
+ // United States
+ ["John Adams","Classical liberalism",{d:.6,s:.5},L,1735,"Second President of the United States"],
+ ["James Madison","Classical liberalism",{d:.8,g:.3},L,1751,"Father of the US Constitution"],
+ ["Andrew Jackson","Civic nationalism",{d:.9,p:.6,m:.4},L,1767,"US President of popular democracy and Indian removal"],
+ ["Eleanor Roosevelt","Welfare liberalism",{a:.8},"Social affairs",1884,"Human-rights advocate and First Lady"],
+ ["Harry S. Truman","Welfare liberalism",{f:1,v:.7},L,1884,"US President who began containment and NATO"],
+ ["Jimmy Carter","Welfare liberalism",{v:-.5,r:-.4},L,1924,"US President of human rights diplomacy"],
+ ["George H. W. Bush","Liberal conservatism",{f:.9,v:.5},L,1924,"US President at the end of the Cold War"],
+ ["Bill Clinton","Third Way",{w:1},L,1946,"US President of the New Democrats"],
+ ["George W. Bush","Neoconservatism",{s:.7,r:-.4},L,1946,"US President of the war on terror"],
+ ["Barry Goldwater","Classical liberalism",{f:1,s:.3},L,1909,"Founder of modern American conservatism"],
+ ["William F. Buckley Jr.","Liberal conservatism",{m:.8,r:-.5},"Culture",1925,"Founder of National Review"],
+ ["Ron Paul","Libertarianism",{v:-1,u:-1},L,1935,"Libertarian US congressman"],
+ ["Henry George","Classical liberalism",{p:0,x:-.5},"Economy",1839,"American economist of the land value tax"],
+ ["Eugene V. Debs","Democratic socialism",{v:-1},L,1855,"American socialist leader"],
+ ["John McCain","Neoconservatism",{d:1,l:.4},L,1936,"US senator and defence hawk"],
+ ["Elizabeth Warren","Welfare liberalism",{x:-.8,m:-.7},L,1949,"US senator of financial regulation"],
+ ["Alexandria Ocasio-Cortez","Democratic socialism",{e:-.8},L,1989,"Democratic socialist US congresswoman"],
+ // Britain
+ ["Robert Peel","Liberal conservatism",{w:1},L,1788,"British Prime Minister who repealed the Corn Laws"],
+ ["David Lloyd George","Welfare liberalism",{f:.8},L,1863,"British Liberal Prime Minister of social reform"],
+ ["William Beveridge","Welfare liberalism",{},"Social affairs",1879,"Architect of the British welfare state"],
+ ["Aneurin Bevan","Democratic socialism",{},"Social affairs",1897,"Founder of the National Health Service"],
+ ["Harold Macmillan","One-nation conservatism",{},L,1894,"British Conservative Prime Minister of the postwar consensus"],
+ ["Harold Wilson","Social democracy",{v:-.4},L,1916,"British Labour Prime Minister"],
+ ["Gordon Brown","Social democracy",{m:-.2},"Economy",1951,"British Chancellor and Labour Prime Minister"],
+ ["David Cameron","Liberal conservatism",{s:-.2},L,1966,"British Conservative Prime Minister"],
+ ["Boris Johnson","Liberal conservatism",{u:-.9,b:.4,f:.9},L,1964,"British Prime Minister who completed Brexit"],
+ ["Nigel Farage","National conservatism",{u:-1,m:.6},L,1964,"British Eurosceptic leader of Reform UK"],
+ ["Jeremy Corbyn","Democratic socialism",{v:-1,f:-.6},L,1949,"Former left-wing Labour leader"],
+ // France
+ ["Cardinal Richelieu","Absolute monarchism",{r:-.2,g:1},L,1585,"Chief minister who centralised the French state"],
+ ["Frédéric Bastiat","Classical liberalism",{m:1,x:1,v:-.7},"Economy",1801,"French liberal economist and free-trader"],
+ ["Jean Jaurès","Democratic socialism",{v:-1},L,1859,"French socialist leader and pacifist"],
+ ["Georges Clemenceau","Secular republican liberalism",{f:1,b:.5},L,1841,"French Prime Minister in the First World War"],
+ ["Léon Blum","Social democracy",{},L,1872,"Socialist Prime Minister of the Popular Front"],
+ ["Pierre Mendès France","Social liberalism",{},L,1907,"French Prime Minister and reformer"],
+ ["Valéry Giscard d'Estaing","Civic liberalism",{u:.9},L,1926,"French President and European integrationist"],
+ ["Jacques Chirac","Liberal conservatism",{v:-.3},L,1932,"French Gaullist President"],
+ ["Nicolas Sarkozy","Liberal conservatism",{j:.8},L,1955,"French centre-right President"],
+ ["François Hollande","Social democracy",{},L,1954,"French Socialist President"],
+ ["Marine Le Pen","National conservatism",{m:-.3,x:-.3,u:-.8},L,1968,"French nationalist leader"],
+ ["Jean-Luc Mélenchon","Democratic socialism",{v:-.6,u:-.4},L,1951,"French left-wing leader of La France Insoumise"],
+ // Germany
+ ["Friedrich Ebert","Social democracy",{},L,1871,"First President of the Weimar Republic"],
+ ["Gustav Stresemann","Liberal conservatism",{u:.5},"Foreign affairs",1878,"Weimar statesman of Franco-German reconciliation"],
+ ["Kurt Schumacher","Social democracy",{b:.3},L,1895,"Postwar SPD leader"],
+ ["Richard von Weizsäcker","Christian democracy",{u:.7},L,1920,"President of West and reunified Germany"],
+ ["Wolfgang Schäuble","Christian democracy",{m:.3,u:.8},"Economy",1942,"German Finance Minister of fiscal discipline"],
+ ["Gerhard Schröder","Third Way",{v:-.3,depend:-.8},L,1944,"German Chancellor of labour-market reform"],
+ ["Joschka Fischer","Green politics",{v:.4,f:.3,u:1},"Foreign affairs",1948,"Green Foreign Minister of Germany"],
+ ["Olaf Scholz","Social democracy",{f:.6,v:-.2},L,1958,"German Social Democratic Chancellor"],
+ ["Robert Habeck","Green social democracy",{f:.6,u:.9},"Environment",1969,"German Green Vice-Chancellor"],
+ ["Christian Lindner","Classical liberalism",{x:.6},"Economy",1979,"German Free Democrat Finance Minister"],
+ ["Sahra Wagenknecht","Left nationalism",{v:-1,u:-.5},L,1969,"German left-wing populist leader"],
+ // Other world leaders
+ ["David Ben-Gurion","Social democracy",{f:1,b:.6},L,1886,"Founding Prime Minister of Israel"],
+ ["Yitzhak Rabin","Social democracy",{f:1,v:.2},L,1922,"Israeli Prime Minister of the Oslo Accords"],
+ ["Benjamin Netanyahu","National conservatism",{p:.7,m:.5,f:1,v:.8},L,1949,"Prime Minister of Israel"],
+ ["Anwar Sadat","Authoritarian developmentalism",{v:-.4,w:.6},L,1918,"Egyptian President who made peace with Israel"],
+ ["Kofi Annan","Liberal internationalism",{a:.9},"Foreign affairs",1938,"UN Secretary-General and Nobel laureate"],
+ ["Hugo Chávez","Left nationalism",{d:-.3,l:-.5,p:-.6},L,1954,"Venezuelan President of the Bolivarian Revolution"],
+ ["Jair Bolsonaro","National conservatism",{m:.6,e:1,j:1},L,1955,"Former right-wing President of Brazil"],
+ ["Claudia Sheinbaum","Left nationalism",{e:-.4,d:.6},L,1962,"President of Mexico"],
+ ["Justin Trudeau","Progressive liberalism",{},L,1971,"Former Liberal Prime Minister of Canada"],
+ ["Mark Carney","Civic liberalism",{e:-.3,k:.6},L,1965,"Prime Minister of Canada and former central banker"],
+ ["Anthony Albanese","Social democracy",{},L,1963,"Labor Prime Minister of Australia"],
+ ["Cyril Ramaphosa","Social democracy",{},L,1952,"President of South Africa"],
+ ["Paul Kagame","Authoritarian developmentalism",{k:.8},L,1957,"President of Rwanda"],
+ ["Mohammed bin Salman","Theocratic absolute monarchism",{r:-.4,k:.8,w:.6},L,1985,"Crown Prince and ruler of Saudi Arabia"],
+ ["Alexander Lukashenko","Authoritarian developmentalism",{p:-.3,m:-.6,b:.4},L,1954,"Authoritarian President of Belarus"]
+ ];
+ for(const [name,base,patch,role,year,note] of rows){add(name,base,patch,role,year);if(typeof PERSON_NOTES_EXTRA==="undefined")globalThis.PERSON_NOTES_EXTRA={};PERSON_NOTES_EXTRA[name]=note}
+}

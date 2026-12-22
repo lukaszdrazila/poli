@@ -746,3 +746,6 @@ Object.assign(PERSON_NOTES,{
  "Zuzana Čaputová":"Former President of Slovakia",
  "Robert Fico":"Prime Minister of Slovakia, leader of Smer"
 });
+
+// Descriptions supplied with later catalogue additions.
+if(typeof PERSON_NOTES_EXTRA!=="undefined")for(const [k,v] of Object.entries(PERSON_NOTES_EXTRA))if(!PERSON_NOTES[k])PERSON_NOTES[k]=v;

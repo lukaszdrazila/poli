@@ -625,3 +625,20 @@ body:has(.report-mode) header .shell{max-width:1450px}.report-mode .top-result h
 .cmp-you{width:12px;height:12px;border-radius:50%;background:var(--report-hero,#2b5f7a);border:2px solid #fff;box-shadow:0 0 0 1px #0002;z-index:2}
 .cmp-them{width:10px;height:10px;background:#a5893a;transform:translate(-50%,-50%) rotate(45deg);border:2px solid #fff;box-shadow:0 0 0 1px #0002;z-index:1}
 .cmp-legend .cmp-them{transform:rotate(45deg)}
+/* Symmetric blocks: cards in a row share the same height, with their footers aligned at the bottom. */
+.overview-axis-list{align-items:stretch!important}
+.overview-axis-card{display:flex;flex-direction:column}
+.overview-axis-card>details:last-child{margin-top:auto;padding-top:8px}
+.compass-pair{align-items:stretch!important}
+.compass-pair>article{display:flex;flex-direction:column}
+.compass-pair>article>.muted:last-child{margin-top:auto;padding-top:12px}
+.compass-pair>article>h3+*{margin-top:auto;margin-bottom:auto}
+/* Report tabs: natural widths with even spacing instead of equal columns that squeeze long labels. */
+@media (min-width:761px){.report-tab-list{display:flex!important;flex-wrap:wrap;gap:8px}.report-tab-list>button{flex:1 1 auto;width:auto;padding-left:14px;padding-right:14px;white-space:nowrap}}
+.compass-pair>article>.compass-shell{width:100%;max-width:335px;margin-left:auto;margin-right:auto}
+
+.extend-test{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;padding:13px 16px;border:1px solid var(--line);border-left:4px solid var(--green,#1f7a64);border-radius:12px;background:var(--paper,#fff)}
+.extend-test b{font-size:.95rem}
+.extend-test p{margin:2px 0 0;font-size:.85rem}
+.extend-test .actions{display:flex;gap:8px;flex-wrap:wrap}
+.gov-breakdown{display:block;margin-top:6px;font-size:.75rem}
