@@ -155,3 +155,4 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - Flags always carry one economic colour, as in PolitiScales, blended from ownership, regulation and redistribution: red for collective ownership, magenta for a regulated economy, orange for a market with redistribution, amber and yellow towards laissez-faire.
 - Open civic assimilation no longer says "practical" common working language.
 - Economic strategy models also use redistribution, so a market-oriented respondent who favours redistribution gets Competitive social market rather than Market-first liberalisation.
+- Most different doctrine has the same layout as the leading doctrine (label, name with score, description) and appears on every policy card in the overview.
