@@ -824,3 +824,113 @@ V26_QUESTIONS.push(...[[true,"The state should make sure that children from poor
 const PARTY_WIKI={"Moderate Party (Sweden)":"Moderate Party","VVD (Netherlands)":"People's Party for Freedom and Democracy","JA21 (Netherlands)":"JA21","Japan Innovation Party":"Japan Innovation Party","Liberal Democratic Party (Japan)":"Liberal Democratic Party (Japan)","ODS (Czechia)":"Civic Democratic Party (Czech Republic)","TOP 09 (Czechia)":"TOP 09","STAN (Czechia)":"Mayors and Independents","Pirates (Czechia)":"Czech Pirate Party","ANO (Czechia)":"ANO 2011","CDU (Germany)":"Christian Democratic Union of Germany","FDP (Germany)":"Free Democratic Party (Germany)","SPD (Germany)":"Social Democratic Party of Germany","Greens (Germany)":"Alliance 90/The Greens","Renaissance (France)":"Renaissance (French political party)","Horizons (France)":"Horizons (political party)","Les Républicains (France)":"The Republicans (France)","Conservatives (UK)":"Conservative Party (UK)","Labour (UK)":"Labour Party (UK)","Liberal Democrats (UK)":"Liberal Democrats (UK)","Civic Coalition (Poland)":"Civic Coalition (Poland)","Law and Justice (Poland)":"Law and Justice","Norwegian Progress Party":"Progress Party (Norway)","Finnish National Coalition":"National Coalition Party","Estonian Reform Party":"Estonian Reform Party","US Democrats":"Democratic Party (United States)","US Republicans":"Republican Party (United States)","Canadian Liberals":"Liberal Party of Canada","Australian Liberals":"Liberal Party of Australia","Australian Labor":"Australian Labor Party","Democratic Progressive Party (Taiwan)":"Democratic Progressive Party","Kuomintang (Taiwan)":"Kuomintang","Swedish Social Democrats":"Swedish Social Democratic Party","Sweden Democrats":"Sweden Democrats","Swiss Free Democrats":"FDP.The Liberals","Social Democratic Party (Portugal)":"Social Democratic Party (Portugal)",
  "KDU-ČSL (Czechia)":"KDU-ČSL","SPD (Czechia)":"Freedom and Direct Democracy","SOCDEM (Czechia)":"Social Democracy (Czech Republic)","Motorists for Themselves (Czechia)":"Motorists for Themselves","Smer (Slovakia)":"Direction – Social Democracy","Progressive Slovakia":"Progressive Slovakia","Fidesz (Hungary)":"Fidesz","Tisza (Hungary)":"Respect and Freedom Party","AfD (Germany)":"Alternative for Germany","Die Linke (Germany)":"The Left (Germany)","BSW (Germany)":"Sahra Wagenknecht Alliance","Rassemblement National (France)":"National Rally","La France Insoumise":"La France Insoumise","Socialist Party (France)":"Socialist Party (France)","Brothers of Italy":"Brothers of Italy","Democratic Party (Italy)":"Democratic Party (Italy)","PSOE (Spain)":"Spanish Socialist Workers' Party","People's Party (Spain)":"People's Party (Spain)","Vox (Spain)":"Vox (political party)","PVV (Netherlands)":"Party for Freedom","D66 (Netherlands)":"Democrats 66","GroenLinks–PvdA (Netherlands)":"GroenLinks–PvdA","FPÖ (Austria)":"Freedom Party of Austria","ÖVP (Austria)":"Austrian People's Party","Reform UK":"Reform UK","Scottish National Party":"Scottish National Party","Green Party of England and Wales":"Green Party of England and Wales","Bharatiya Janata Party (India)":"Bharatiya Janata Party","Indian National Congress":"Indian National Congress","Constitutional Democratic Party of Japan":"Constitutional Democratic Party of Japan","Democratic Party of Korea":"Democratic Party of Korea","People Power Party (South Korea)":"People Power Party (South Korea)","Conservative Party of Canada":"Conservative Party of Canada","Servant of the People (Ukraine)":"Servant of the People (political party)","Workers' Party (Brazil)":"Workers' Party (Brazil)","La Libertad Avanza (Argentina)":"La Libertad Avanza","Morena (Mexico)":"Morena (political party)",
  "Union of Right Forces (Russia)":"Union of Right Forces","Whig Party (United Kingdom)":"Whigs (British political party)","Federalist Party (United States)":"Federalist Party","Radical Party (French Third Republic)":"Radical Party (France)","Italian Liberal Party (historic)":"Italian Liberal Party","Social Democratic Workers’ Party (historic Austria)":"Social Democratic Party of Austria","Constitutional Democratic Party (Imperial Russia)":"Constitutional Democratic Party","Republican Party of Farmers and Peasants (Czechoslovakia)":"Republican Party of Farmers and Peasants","Czechoslovak Social Democratic Workers' Party":"Czechoslovak Social Democratic Workers' Party","Czechoslovak National Social Party":"Czechoslovak National Social Party","Communist Party of Czechoslovakia":"Communist Party of Czechoslovakia","Civic Forum (Czechoslovakia)":"Civic Forum","Bolsheviks":"Bolsheviks","Mensheviks":"Mensheviks","Christian Democracy (Italy)":"Christian Democracy (Italy)","Italian Communist Party":"Italian Communist Party","Centre Party (Weimar Germany)":"Centre Party (Germany)","Liberal Party (United Kingdom, Gladstone era)":"Liberal Party (UK)","Progressive Party (United States, 1912)":"Progressive Party (United States, 1912)","People's Party (United States, 1890s)":"People's Party (United States)","Indian National Congress (independence era)":"Indian National Congress","Solidarity (Poland, 1980s)":"Solidarity (Polish trade union)"};
+
+// V31: third expansion of personalities, books, countries and parties.
+{const KEYS=[...ORIGINAL_KEYS,"x","u","a"];
+ const add=(kind,name,base,patch,extra)=>{const b=CATALOG.find(x=>x.kind==="ideology"&&x.name===base);if(!b){console.warn("missing base",base);return}if(CATALOG.some(x=>x.kind===kind&&x.name===name))return;const v={...b.vector,...patch};CATALOG.push({kind,name,vector:Object.fromEntries(KEYS.filter(k=>Number.isFinite(v[k])).map(k=>[k,v[k]])),...extra})};
+ const P=(name,base,patch,role,year)=>add("person",name,base,patch,{role,year});
+ // Czech and Slovak public figures
+ P("Karel Kramář","National liberal conservatism",{b:.7},"Political leadership",1860);
+ P("Antonín Švehla","Christian democracy",{r:.3,t:1},"Political leadership",1873);
+ P("Jan Masaryk","Civic liberalism",{u:.6},"Diplomacy",1886);
+ P("Ferdinand Peroutka","Civic liberalism",{l:1},"Journalism",1895);
+ P("Jan Patočka","Civic liberalism",{l:1,t:.6},"Philosophy",1907);
+ P("Madeleine Albright","Liberal internationalism",{v:.8,f:.8},"Diplomacy",1937);
+ P("Karel Schwarzenberg","Liberal conservatism",{u:.7,v:.4},"Diplomacy",1937);
+ P("Miloš Zeman","Left nationalism",{d:.6,l:.2,r:.6},"Political leadership",1944);
+ P("Milan Kundera","Civic liberalism",{l:1,r:.8},"Literature",1929);
+ // Writers and thinkers
+ P("George Orwell","Democratic socialism",{l:1,d:1,f:.5},"Literature and journalism",1903);
+ P("Aldous Huxley","Pacifism",{l:.9},"Literature",1894);
+ P("Albert Camus","Libertarian socialism",{t:.3,l:1},"Literature and philosophy",1913);
+ P("Max Weber","Liberal conservatism",{b:.4},"Sociology",1864);
+ P("Joseph Schumpeter","Classical liberalism",{k:1},"Economics",1883);
+ P("John Kenneth Galbraith","Welfare liberalism",{},"Economics",1908);
+ P("Joseph Stiglitz","Social democracy",{x:-.6},"Economics",1943);
+ P("Mariana Mazzucato","Democratic developmentalism",{k:1},"Economics",1968);
+ P("Noam Chomsky","Libertarian socialism",{v:-1,f:-.6},"Linguistics and political commentary",1928);
+ P("Robert Putnam","Community liberalism",{},"Political science",1941);
+ P("Michael Sandel","Community liberalism",{x:-.5},"Political philosophy",1953);
+ P("Martha Nussbaum","Egalitarian liberalism",{},"Philosophy",1947);
+ P("Thomas Sowell","Classical liberalism",{s:.5,m:.9},"Economics",1930);
+ P("Steven Pinker","Technoliberalism",{r:1},"Psychology",1954);
+ P("Václav Smil","Ecomodernism",{k:.3},"Energy and environmental science",1943);
+ P("Bjørn Lomborg","Ecomodernism",{e:.6},"Environmental economics",1965);
+ P("Greta Thunberg","Deep green politics",{t:-.2},"Climate activism",2003);
+ P("Fareed Zakaria","Liberal internationalism",{},"Journalism",1964);
+ // Statesmen and dissidents
+ P("Alexei Navalny","Civic nationalism",{d:1,l:.9,b:.3},"Opposition politics",1976);
+ P("Aung San Suu Kyi","Civic liberalism",{f:.2,r:-.2},"Political leadership",1945);
+ P("Tsai Ing-wen","Liberal social democracy",{f:.9,v:.3},"Political leadership",1956);
+ P("Shigeru Yoshida","Liberal conservatism",{f:-.2,v:-.6},"Political leadership",1878);
+ P("Konstantinos Karamanlis","Liberal conservatism",{u:.7},"Political leadership",1907);
+ P("Lech Wałęsa","Christian democracy",{r:-.5,t:-.2},"Trade union and political leadership",1943);
+ // Countries
+ const C=(name,base,patch,icon,mona=0)=>add("country",name,base,patch,{icon,mona});
+ C("Albania","Liberal conservatism",{d:.5,u:.6},"🇦🇱");
+ C("North Macedonia","Liberal social democracy",{u:.6},"🇲🇰");
+ C("Bosnia and Herzegovina","Federalism",{d:.4,g:-1},"🇧🇦");
+ C("Montenegro","Liberal conservatism",{u:.6},"🇲🇪");
+ C("Moldova","Liberal conservatism",{u:.8},"🇲🇩");
+ C("Armenia","Civic nationalism",{d:.6,f:.9},"🇦🇲");
+ C("Azerbaijan","Authoritarian developmentalism",{r:.6},"🇦🇿");
+ C("Cyprus","Liberal conservatism",{u:.6},"🇨🇾");
+ C("Malta","Social democracy",{r:-.4,v:-1},"🇲🇹");
+ C("Peru","Social conservatism with markets",{d:.5},"🇵🇪");
+ C("Ecuador","Social conservatism with markets",{d:.5,j:.8},"🇪🇨");
+ C("Bolivia","Left nationalism",{d:.5},"🇧🇴");
+ C("Paraguay","Social conservatism with markets",{r:-.6},"🇵🇾");
+ C("Ghana","Democratic developmentalism",{d:.8},"🇬🇭");
+ C("Senegal","Democratic developmentalism",{r:-.5},"🇸🇳");
+ C("Tanzania","Democratic developmentalism",{d:.3},"🇹🇿");
+ C("Tunisia","Secular national conservatism",{d:.1},"🇹🇳");
+ C("Algeria","Military authoritarianism",{p:-.2,m:-.5},"🇩🇿");
+ C("Qatar","Theocratic absolute monarchism",{p:.6,w:.8},"🇶🇦",1);
+ C("Kuwait","Executive constitutional monarchism",{r:-.6,p:.4},"🇰🇼",1);
+ C("Oman","Absolute monarchism",{v:-.8},"🇴🇲",1);
+ C("Sri Lanka","Democratic developmentalism",{r:-.4},"🇱🇰");
+ C("Nepal","Democratic socialism",{d:.6},"🇳🇵");
+ C("Cambodia","Authoritarian developmentalism",{},"🇰🇭",1);
+ C("Myanmar","Military authoritarianism",{},"🇲🇲");
+ C("Uzbekistan","Authoritarian developmentalism",{},"🇺🇿");
+ // Current parties
+ const CP=(name,icon,base,patch,wiki)=>{add("party",name,base,patch,{icon});if(wiki)PARTY_WIKI[name]=wiki};
+ CP("KSČM (Czechia)","🇨🇿","Marxism–Leninism",{d:.4,l:.1,t:.2},"Communist Party of Bohemia and Moravia");
+ CP("Greens (Czechia)","🇨🇿","Green politics",{},"Green Party (Czech Republic)");
+ CP("SaS (Slovakia)","🇸🇰","Classical liberalism",{u:-.2},"Freedom and Solidarity");
+ CP("KDH (Slovakia)","🇸🇰","Christian democracy",{},"Christian Democratic Movement");
+ CP("Hlas (Slovakia)","🇸🇰","Social democracy",{b:.3},"Voice – Social Democracy");
+ CP("Konfederacja (Poland)","🇵🇱","National conservatism",{m:.8,x:.8,u:-.8},"Confederation Liberty and Independence");
+ CP("Lewica (Poland)","🇵🇱","Social democracy",{r:1},"New Left (Poland)");
+ CP("Polish People's Party","🇵🇱","Christian democracy",{e:-.2},"Polish People's Party");
+ CP("Poland 2050","🇵🇱","Civic liberalism",{e:-.4},"Poland 2050");
+ CP("CSU (Germany)","🇩🇪","Christian democracy",{s:.6,r:-.4},"Christian Social Union in Bavaria");
+ CP("Reconquête (France)","🇫🇷","National conservatism",{m:.4},"Reconquête");
+ CP("Les Écologistes (France)","🇫🇷","Green politics",{},"Les Écologistes");
+ CP("Lega (Italy)","🇮🇹","National conservatism",{g:-.6},"Lega (political party)");
+ CP("Forza Italia","🇮🇹","Liberal conservatism",{},"Forza Italia (2013)");
+ CP("Five Star Movement (Italy)","🇮🇹","Left nationalism",{d:.8,e:-.4},"Five Star Movement");
+ CP("Sumar (Spain)","🇪🇸","Eco-socialism",{t:.6},"Sumar (electoral platform)");
+ CP("N-VA (Belgium)","🇧🇪","Liberal conservatism",{g:-1,b:.5},"New Flemish Alliance");
+ CP("Vlaams Belang (Belgium)","🇧🇪","National conservatism",{g:-1},"Vlaams Belang");
+ CP("Venstre (Denmark)","🇩🇰","Liberal conservatism",{},"Venstre (Denmark)");
+ CP("Social Democrats (Denmark)","🇩🇰","Social democracy",{b:.3},"Social Democrats (Denmark)");
+ CP("Labour Party (Norway)","🇳🇴","Nordic-style social democracy",{},"Labour Party (Norway)");
+ CP("Finns Party","🇫🇮","National conservatism",{},"Finns Party");
+ CP("Komeito (Japan)","🇯🇵","Christian democracy",{r:-.3,v:-.8,f:.2},"Komeito");
+ CP("Japanese Communist Party","🇯🇵","Democratic socialism",{v:-1,f:-.6},"Japanese Communist Party");
+ CP("Democratic Party for the People (Japan)","🇯🇵","Liberal social democracy",{},"Democratic Party For the People");
+ CP("Libertarian Party (United States)","🇺🇸","Libertarianism",{},"Libertarian Party (United States)");
+ CP("Green Party of the United States","🇺🇸","Eco-socialism",{},"Green Party of the United States");
+ CP("New Democratic Party (Canada)","🇨🇦","Social democracy",{},"New Democratic Party");
+ CP("Australian Greens","🇦🇺","Green politics",{},"Australian Greens");
+ CP("Likud (Israel)","🇮🇱","National conservatism",{p:.6,m:.4,f:1},"Likud");
+ // Books
+ BOOKS.push(...[["George Orwell","Nineteen Eighty-Four",1949],["George Orwell","Animal Farm",1945],["George Orwell","Homage to Catalonia",1938],["Aldous Huxley","Brave New World",1932],["Albert Camus","The Rebel",1951],
+  ["Max Weber","Politics as a Vocation",1919],["Joseph Schumpeter","Capitalism, Socialism and Democracy",1942],["John Kenneth Galbraith","The Affluent Society",1958],["Joseph Stiglitz","Globalization and Its Discontents",2002],
+  ["Mariana Mazzucato","The Entrepreneurial State",2013],["Noam Chomsky","Manufacturing Consent",1988],["Robert Putnam","Bowling Alone",2000],["Michael Sandel","Justice: What's the Right Thing to Do?",2009],
+  ["Martha Nussbaum","Creating Capabilities",2011],["Thomas Sowell","Basic Economics",2000],["Steven Pinker","Enlightenment Now",2018],["Václav Smil","How the World Really Works",2022],["Bjørn Lomborg","The Skeptical Environmentalist",2001],
+  ["Fareed Zakaria","The Post-American World",2008],["Madeleine Albright","Fascism: A Warning",2018],["Jan Patočka","Heretical Essays in the Philosophy of History",1975],["Ferdinand Peroutka","Building the State",1933],
+  ["Milan Kundera","The Joke",1967],["Alexei Navalny","Patriot",2024],["Ayn Rand","The Fountainhead",1943],["Karl Popper","The Poverty of Historicism",1957],["Hannah Arendt","Eichmann in Jerusalem",1963],
+  ["Friedrich Hayek","The Constitution of Liberty",1960],["John Rawls","Political Liberalism",1993],["Elinor Ostrom","Understanding Institutional Diversity",2005],["Václav Havel","Disturbing the Peace",1986]]);
+}

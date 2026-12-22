@@ -59,12 +59,13 @@ function ideologicalHistory(model,compact=false){
  return '<div class="ideology-story"><h3>Ideas and historical lineage</h3><div class="ideology-lineage">'+step("Family",best.family,family)+step("Branch",best.branch,branch)+shade+'</div>'+(!compact&&familyBranches.length>1?'<details class="section"><summary>How the other branches developed</summary><div class="ideology-branch-histories">'+familyBranches.filter(b=>b.branch!==best.branch).map(b=>step("Related branch",b.branch,BRANCH_HISTORY[b.branch])).join("")+'</div></details>':"")+'</div>';
 }
 const MOTTO_CONTEXT={
+ d1:"Government chosen and checked by citizens",d0:"Concentrated and unchecked authority",l1:"Civil liberties and freedom of expression",l0:"Security and public order before liberties",u1:"Pooling sovereignty in wider unions",
  b0:"Solidarity across national borders",b1:"Priority for national interests",c0:"The influence of social conditions",e0:"Ecological limits and environmental care",j0:"Rehabilitation and reintegration",j1:"Punishment and public order",m1:"Economic autonomy and market freedom",p0:"Collective economic ownership",p1:"Private ownership and enterprise",s1:"Social continuity and tradition",t0:"Fundamental political change"
 };
 function ideologyMotto(r=result){
  const scores=Object.fromEntries(Object.entries(r.axis).map(([k,a])=>[k,a.map(n=>n/100)]));
  const motto=flagMotto(scores,r.bonus);
- return '<div class="ideology-motto"><div class="motto-head"><div><small>Your three-word motto</small><h3>'+esc(motto.slogan)+'</h3></div>'+tabAction("flag","Your flag")+'</div><div class="motto-explanation">'+motto.entries.map(x=>'<div><b>'+esc(x.word)+'</b><p>'+esc(x.name?MOTTO_CONTEXT[x.name]:"Neutral fallback; no measured motto signal")+'</p>'+(x.name?'<small>'+pct(x.value*100)+' on the corresponding original pole</small>':'')+'</div>').join("")+'</div><p class="muted">The PolitiScales motto is a symbolic summary of your original eight value axes, not a new ideological score.</p></div>';
+ return '<div class="ideology-motto"><div class="motto-head"><div><small>Your three-word motto</small><h3>'+esc(motto.slogan)+'</h3></div>'+tabAction("flag","Your flag")+'</div><div class="motto-explanation">'+motto.entries.map(x=>'<div><b>'+esc(x.word)+'</b><p>'+esc(x.name?MOTTO_CONTEXT[x.name]:"Neutral fallback; no measured motto signal")+'</p>'+(x.name?'<small>'+pct(x.value*100)+' on this pole</small>':'')+'</div>').join("")+'</div></div>';
 }
 function affinityTriangleModel(model){
  const primary=model.best,ally=model.allies[0]?.top,distant=model.distant.find(p=>p.name!==primary.name&&p.name!==ally?.name);

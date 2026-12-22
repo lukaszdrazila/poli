@@ -169,3 +169,9 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - Portraits: the browser cache records which names were already looked up, so people added later get their Wikipedia photo too (previously a cache with more than 30 photos stopped all new lookups).
 - Party logos: current and historical parties show their logo from Wikipedia where a freely licensed version exists, with the country flag in the corner; otherwise the abbreviation and flag remain.
 - Angela Merkel's profile reflects her reluctance on defence and military force and her preference for economic interdependence (Russian energy, trade with China) over economic security.
+
+## V31 (22/12/2026)
+- World map: countries crossing the 180° meridian (Russia's Chukotka, Fiji) are drawn on both edges instead of leaving lines across the map.
+- Removed the PolitiScales motto disclaimer, the original-flag note and the PolitiScales/12axes import section. New motto words have explanations.
+- Profile comparison: one compact row per value with your position and the profile's on the same scale, the gap shaded by size, sorted into "Where you differ" and "Where you agree".
+- Personalities 171 → 204 (Czech and Slovak figures, writers, economists, thinkers and statesmen), countries 77 → 103, current parties 73 → 103 (with logo titles), books 102 → 133.

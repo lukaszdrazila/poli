@@ -227,9 +227,13 @@ let worldTopology=null,worldFetch=null;
 const MAP_NAMES={"United States of America":"United States","Czech Republic":"Czechia","South Korea":"South Korea","Korea":"South Korea","Taiwan":"Taiwan","United Kingdom":"United Kingdom","Russian Federation":"Russia"};
 function paintWorld(){const c=$("world-canvas");if(!c)return;let ctx=c.getContext("2d");ctx.clearRect(0,0,960,480);if(!worldTopology){if(!worldFetch)worldFetch=fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json",{referrerPolicy:"no-referrer"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(t=>{worldTopology=t;paintWorld()}).catch(()=>{if($("map-status"))$("map-status").textContent="Map data unavailable. The country ranking remains available."});return}
  const palette=reportPalette(result),t=worldTopology, scores=new Map(rank(result,"country").map(p=>[p.name,p.score]));const arcs=t.arcs.map(a=>{let x=0,y=0;return a.map(([dx,dy])=>{x+=dx;y+=dy;return [x*t.transform.scale[0]+t.transform.translate[0],y*t.transform.scale[1]+t.transform.translate[1]]})});
- const ring=(r)=>{r.forEach((n,j)=>{let pts=n<0?[...arcs[~n]].reverse():arcs[n];pts.forEach(([lon,lat],i)=>{const xx=18+(lon+180)/360*924,yy=12+(85-lat)/150*445;if(j===0&&i===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy)})});ctx.closePath()};
+ // Rings that cross the 180° meridian (Russia's Chukotka, Fiji) are unwrapped into continuous longitudes and drawn on both edges, so they no longer leave lines across the map.
+ const ringPoints=r=>{const out=[];r.forEach(n=>{const pts=n<0?[...arcs[~n]].reverse():arcs[n];for(const [lon,lat] of pts){let L=lon;if(out.length){const prev=out[out.length-1][0];while(L-prev>180)L-=360;while(prev-L>180)L+=360}out.push([L,lat])}});return out};
+ const ring=(r)=>{const pts=ringPoints(r),lons=pts.map(p=>p[0]),shifts=[0];if(Math.max(...lons)>180)shifts.push(-360);if(Math.min(...lons)<-180)shifts.push(360);for(const sh of shifts){pts.forEach(([lon,lat],i)=>{const xx=18+(lon+sh+180)/360*924,yy=12+(85-lat)/150*445;if(i===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy)});ctx.closePath()}};
+ ctx.save();ctx.beginPath();ctx.rect(18,0,924,480);ctx.clip();
  const geoms=t.objects.countries.geometries;ctx.lineWidth=.55;
  for(const g of geoms){const name=g.properties?.name;if(name==="Antarctica")continue;const score=scores.get(MAP_NAMES[name]||name);let z=score==null?null:Math.max(0,Math.min(1,(score-35)/65));ctx.fillStyle=z==null?"#dce2e0":mixHex(palette.base,"#f1f1ec",1-z);ctx.strokeStyle="#f8faf6";ctx.beginPath();const polys=g.type==="Polygon"?[g.arcs]:g.arcs;for(const poly of polys)for(const r of poly)ring(r);ctx.fill("evenodd");ctx.stroke()}
+ ctx.restore();
  if($("map-status"))$("map-status").textContent="";
 }
 function tabAction(tab,label="Explore"){return '<button class="plain text-link" onclick="switchTab(\''+tab+'\')">'+esc(label)+' →</button>'}
