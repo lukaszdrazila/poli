@@ -2510,6 +2510,10 @@ function flagCharacteristics(scores,bonus){
 }
 function flagMotto(scores,bonus){
   const wordMap={d1:"Democracy",d0:"Authority",l1:"Freedom",l0:"Security",u1:"Union",b0:"Humanity",b1:"Fatherland",c0:"Equality",e0:"Ecology",j0:"Justice",j1:"Order",m1:"Liberty",p0:"Socialism",p1:"Work",s1:"Family",t0:"Revolution"};
+  // "Work" stands for private ownership in the original motto set. Accepting private firms does not make a person right of centre,
+  // so the word is used only when taxes, regulation and ownership together lean clearly to the market.
+  const net=k=>scores[k]?scores[k][1]-scores[k][0]:undefined,econ=typeof economicScore==="function"?economicScore({x:net("x"),m:net("m"),p:net("p")}):null;
+  if(!(econ>=.25))delete wordMap.p1;
   const entries=flagCharacteristics(scores,bonus).filter(a=>a.value>0&&wordMap[a.name]).slice(0,3).map(a=>({...a,word:wordMap[a.name]}));
   for(const word of ["Balance","Reflection","Pluralism"])if(entries.length<3&&!entries.some(a=>a.word===word))entries.push({name:null,value:null,word});
   return {entries,slogan:entries.map(a=>a.word).join(" · ")};
