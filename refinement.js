@@ -1337,6 +1337,21 @@ V26_QUESTIONS.push(...[
  [true,"Sectors with unusually high profits, such as banking or energy, should pay an extra tax on top of the normal tax on company profits.","This is often called a sector tax or windfall tax."],
  [false,"All companies should be taxed on their profits by the same rules, whatever sector they are in.","The alternative is a special extra tax for chosen sectors, such as banks or energy producers."]
 ].map(([positive,question,help])=>({v17:true,trait:"sectortax",positive,question,help,answer:0,valuesYes:positive?[{axis:"sectortax",value:3}]:[],valuesNo:positive?[]:[{axis:"sectortax",value:3}]})));
+// V39: lowering tariffs outside security sectors, and whether weapons may be bought from allies at all.
+ALL_TRAITS.tariffcut=["Tariffs outside security","Whether tariffs should be lowered on goods that do not affect security, accepting more competition for domestic producers."];
+ALL_TRAITS.defallies=["Defence supplies","Whether weapons and ammunition may also come from allies, or only from the country's own production."];
+V26_QUESTIONS.push(...[
+ ["tariffcut","Tariffs should be lowered on goods that do not affect national security, even if some domestic producers lose business.","Think of clothing, furniture or household goods, as opposed to defence, energy, food or critical technology. If tariffs are set jointly by a customs union, answer for the union."],
+ ["defallies","A country should make its weapons and ammunition itself and not rely on suppliers abroad, not even close allies.","Disagree if buying from allies is acceptable, for example alongside domestic production."]
+].map(([k,question,help])=>({v17:true,trait:k,positive:true,question,help,answer:0,valuesYes:[{axis:k,value:3}],valuesNo:[]})));
+{const g=STRATEGY_MODELS.find(g=>g[0]==="Trade and strategic autonomy"),X={"Open trade with selective strategic resilience":{tariffcut:1},"Protectionist industrial policy":{tariffcut:-1}};
+ for(const m of g[2])if(X[m[0]])m[3]={...m[3],...X[m[0]]};}
+// V40: tax breaks for investment and start-ups.
+ALL_TRAITS.invrelief=["Investment tax breaks","Whether the tax system should favour investing, for example in start-ups, research or long-term saving."];
+V26_QUESTIONS.push(...[
+ [true,"The state should offer tax breaks that reward investing, for example in start-ups, research or long-term savings.","Think of tax relief for people who fund new firms, or for companies that spend on research."],
+ [false,"The state should not use tax breaks to steer money into particular investments or start-ups; the same tax rules should apply to all.","Think of whether investors and new firms should get treatment that other taxpayers do not."]
+].map(([positive,question,help])=>({v17:true,trait:"invrelief",positive,question,help,answer:0,valuesYes:positive?[{axis:"invrelief",value:3}]:[],valuesNo:positive?[]:[{axis:"invrelief",value:3}]})));
 // A clear wish to secure essential goods within a common market decides the trade doctrine; a clear preference for outside allies removes it.
 const _strategyRankV36=strategyRank;
 strategyRank=function(r,group){const list=_strategyRankV36(r,group);if(group[0]!=="Trade and strategic autonomy"||!list.length)return list;
