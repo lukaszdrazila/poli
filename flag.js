@@ -1531,30 +1531,6 @@ flagColors = [
       }
     ]
   },
-  //Défense
-  {
-    bgColor: "#59642d",
-    fgColor: "#ffffff",
-    cond: [
-      {
-        name: "f1",
-        vmin: 0.5,
-        vmax: 1.0
-      }
-    ]
-  },
-  //Paix
-  {
-    bgColor: "#bfe3c0",
-    fgColor: "#1a1a1a",
-    cond: [
-      {
-        name: "f0",
-        vmin: 0.5,
-        vmax: 1.0
-      }
-    ]
-  },
   //Ecologie
   {
     bgColor: "#069839",
@@ -2525,15 +2501,15 @@ function flagCharacteristics(scores,bonus){
   // weighted so that widely held positions (reform, humanitarian outlook) rank below those that set a profile apart: the main colour shows what defines the result.
   const FLAG_POLE_WEIGHT={p0:1.2,p1:1.2,m0:1.1,m1:1.1,e0:1.15,e1:.85,s0:.85,s1:1,c0:.85,c1:.85,b0:.7,b1:1,j0:.7,j1:.85,t0:1,t1:.45};
   for(const k of ["c","b","p","m","s","j","e","t"]){const a=scores[k]||[0,0],name=k+(a[0]>a[1]?"0":"1");characteristics.push({name,value:Math.max(...a),rank:Math.min(1,Math.abs(a[1]-a[0])*(FLAG_POLE_WEIGHT[name]??1))});}
-  // Values the original PolitiScales flag never saw: democracy, civil liberties, integration (regional and worldwide together) and defence.
+  // Values the original PolitiScales flag never saw: democracy, civil liberties and integration (regional and worldwide together).
   // Widely shared poles (democracy, liberties) rank low so they add colour without taking over the main colour.
-  const EXTRA_WEIGHT={d1:.55,d0:1,l1:.6,l0:.9,u1:.75,u0:.6,f1:.8,f0:.8},avgPair=ps=>{ps=ps.filter(Boolean);return ps.length?[ps.reduce((x,p)=>x+p[0],0)/ps.length,ps.reduce((x,p)=>x+p[1],0)/ps.length]:null};
-  for(const [k,a] of [["d",scores.d],["l",scores.l],["u",avgPair([scores.u,scores.a])],["f",scores.f]]){if(!a)continue;const name=k+(a[0]>a[1]?"0":"1");characteristics.push({name,value:Math.max(...a),rank:Math.min(1,Math.abs(a[1]-a[0])*(EXTRA_WEIGHT[name]??1))});}
+  const EXTRA_WEIGHT={d1:.55,d0:1,l1:.6,l0:.9,u1:.75,u0:.6},avgPair=ps=>{ps=ps.filter(Boolean);return ps.length?[ps.reduce((x,p)=>x+p[0],0)/ps.length,ps.reduce((x,p)=>x+p[1],0)/ps.length]:null};
+  for(const [k,a] of [["d",scores.d],["l",scores.l],["u",avgPair([scores.u,scores.a])]]){if(!a)continue;const name=k+(a[0]>a[1]?"0":"1");characteristics.push({name,value:Math.max(...a),rank:Math.min(1,Math.abs(a[1]-a[0])*(EXTRA_WEIGHT[name]??1))});}
   for(const [name,value] of Object.entries(bonus||{})){const threshold={anar:.9,prag:.5,femi:.95,vega:.85,reli:.5,mona:.5}[name];if(value>threshold)characteristics.push({name,value,rank:value});}
   return characteristics.sort((a,b)=>b.rank-a.rank);
 }
 function flagMotto(scores,bonus){
-  const wordMap={d1:"Democracy",d0:"Authority",l1:"Freedom",l0:"Security",u1:"Union",f1:"Defence",f0:"Peace",b0:"Humanity",b1:"Fatherland",c0:"Equality",e0:"Ecology",j0:"Justice",j1:"Order",m1:"Liberty",p0:"Socialism",p1:"Work",s1:"Family",t0:"Revolution"};
+  const wordMap={d1:"Democracy",d0:"Authority",l1:"Freedom",l0:"Security",u1:"Union",b0:"Humanity",b1:"Fatherland",c0:"Equality",e0:"Ecology",j0:"Justice",j1:"Order",m1:"Liberty",p0:"Socialism",p1:"Work",s1:"Family",t0:"Revolution"};
   const entries=flagCharacteristics(scores,bonus).filter(a=>a.value>0&&wordMap[a.name]).slice(0,3).map(a=>({...a,word:wordMap[a.name]}));
   for(const word of ["Balance","Reflection","Pluralism"])if(entries.length<3&&!entries.some(a=>a.word===word))entries.push({name:null,value:null,word});
   return {entries,slogan:entries.map(a=>a.word).join(" · ")};
