@@ -602,3 +602,7 @@ body:has(.report-mode) header .shell{max-width:1450px}.report-mode .top-result h
 .strategy-preview-opposite small{text-transform:uppercase;letter-spacing:.06em;font-size:.66rem;font-weight:650;flex:none}
 .strategy-preview-opposite span{flex:1;min-width:0}
 .strategy-preview-opposite em{font-style:normal;white-space:nowrap}
+
+.party-thumb img.party-logo{inset:0;width:100%;height:100%;max-height:none;object-fit:contain;padding:10%;background:#fff;box-shadow:none;border-radius:inherit;z-index:2}
+.party-thumb.has-photo .party-monogram{visibility:hidden}
+.party-thumb.has-photo img.party-flag{z-index:3}

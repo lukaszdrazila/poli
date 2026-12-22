@@ -97,7 +97,7 @@ const H_PARTIES=[
 ];
 for(const [name,icon,anchor] of H_PARTIES){const p=CATALOG.find(p=>p.kind==="ideology"&&p.name===anchor);if(p)CATALOG.push({kind:"historicparty",name,icon,vector:{...p.vector}})}
 const HISTORY_FLAGS={"French Third Republic":"fr","Weimar Republic":"de","West Germany":"de","United Kingdom under Churchill":"gb","United States under Clinton":"us","Postwar economic growth Japan":"jp","Vichy France":"fr","First Czechoslovak Republic":"cz","Meiji Japan":"jp"};
-const WIKI_TITLES=CATALOG.filter(p=>p.kind==="person").map(p=>BIO_NAMES[p.name]||p.name);
+const WIKI_TITLES=[...CATALOG.filter(p=>p.kind==="person").map(p=>BIO_NAMES[p.name]||p.name),...new Set(CATALOG.filter(p=>(p.kind==="party"||p.kind==="historicparty")&&typeof PARTY_WIKI!=="undefined"&&PARTY_WIKI[p.name]).map(p=>PARTY_WIKI[p.name]))];
 const PORTRAITS=new Map();let portraitPromise=null;
 function portraitHTML(p,klass=""){
  if(!p)return "";
@@ -106,7 +106,7 @@ function portraitHTML(p,klass=""){
  const wiki= p.kind==="person"? (BIO_NAMES[p.name]||p.name):null;
  if(wiki)return '<span class="media-thumb person-photo '+klass+'" data-portrait="'+esc(wiki)+'"><span class="initials">'+initials+'</span><img hidden alt="'+esc(p.name)+' portrait" decoding="async" loading="lazy"></span>';
  const code=flagCode(p);
- if((p.kind==="party"||p.kind==="historicparty")&&code){const name=p.name.split(" (")[0],short=name==="Moderate Party"?"M":name.length<=8?name:name.split(/\s+/).filter(w=>w.length>2).map(w=>w[0]).slice(0,4).join("");return '<span class="media-thumb party-thumb '+klass+'"><span class="party-monogram">'+esc(short)+'</span><img alt="Country flag" loading="lazy" decoding="async" src="https://flagcdn.com/w80/'+code+'.png" onerror="this.hidden=true"></span>'}
+ if((p.kind==="party"||p.kind==="historicparty")&&code){const name=p.name.split(" (")[0],short=name==="Moderate Party"?"M":name.length<=8?name:name.split(/\s+/).filter(w=>w.length>2).map(w=>w[0]).slice(0,4).join("");const logo=typeof PARTY_WIKI!=="undefined"?PARTY_WIKI[p.name]:null;return '<span class="media-thumb party-thumb '+klass+'"'+(logo?' data-portrait="'+esc(logo)+'"':'')+'><span class="party-monogram">'+esc(short)+'</span>'+(logo?'<img class="party-logo" hidden alt="'+esc(name)+' logo" decoding="async" loading="lazy">':'')+'<img class="party-flag" alt="Country flag" loading="lazy" decoding="async" src="https://flagcdn.com/w80/'+code+'.png" onerror="this.hidden=true"></span>'}
  if(code)return '<span class="media-thumb flag-thumb '+klass+'"><span class="initials">'+esc(p.icon||initials)+'</span><img alt="'+esc((p.kind==="region"?p.parent:p.name)+" flag")+'" loading="lazy" decoding="async" src="https://flagcdn.com/w320/'+code+'.png" onerror="this.hidden=true"></span>';
  return '<span class="media-thumb symbol-thumb '+klass+'"><span class="initials">'+initials+'</span></span>';
 }
