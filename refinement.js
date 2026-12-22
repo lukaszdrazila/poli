@@ -1352,6 +1352,9 @@ V26_QUESTIONS.push(...[
  [true,"The state should offer tax breaks that reward investing, for example in start-ups, research or long-term savings.","Think of tax relief for people who fund new firms, or for companies that spend on research."],
  [false,"The state should not use tax breaks to steer money into particular investments or start-ups; the same tax rules should apply to all.","Think of whether investors and new firms should get treatment that other taxpayers do not."]
 ].map(([positive,question,help])=>({v17:true,trait:"invrelief",positive,question,help,answer:0,valuesYes:positive?[{axis:"invrelief",value:3}]:[],valuesNo:positive?[]:[{axis:"invrelief",value:3}]})));
+// V41: whether weapons bought abroad should come from the own union first or from any close ally.
+ALL_TRAITS.defunion=["Defence within a union","Whether weapons bought abroad should come first from members of the same union rather than from any close ally."];
+V26_QUESTIONS.push({v17:true,trait:"defunion",positive:true,question:"When weapons have to be bought abroad, members of the same union should come first, ahead of even close allies outside it.",help:"A union here means a group of countries with shared institutions and rules, such as the European Union. If your country is in no such group, imagine that it were.",answer:0,valuesYes:[{axis:"defunion",value:3}],valuesNo:[]});
 // A clear wish to secure essential goods within a common market decides the trade doctrine; a clear preference for outside allies removes it.
 const _strategyRankV36=strategyRank;
 strategyRank=function(r,group){const list=_strategyRankV36(r,group);if(group[0]!=="Trade and strategic autonomy"||!list.length)return list;

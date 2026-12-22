@@ -224,6 +224,7 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - Ideology matching gives the economic axes more weight for social democratic and socialist models, so that left-of-centre economic answers lead to social democratic ideologies.
 
 ## V38 (22/12/2026)
+- "Defence supplies" now distinguishes own production only, union partners first and any close ally (67, 140, 207 questions).
 - Tags "Tariffs outside security" and "Defence supplies" (are allies acceptable as suppliers), one statement each in Standard and Complete (67, 137, 204 questions).
 - New tag "Investment tax breaks" (start-ups, research, long-term saving), two statements in Standard and Complete (67, 139, 206 questions).
 - New tag "Sector taxes" with two statements in Standard and Complete at first (67, 135, 202).
