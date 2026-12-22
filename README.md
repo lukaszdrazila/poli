@@ -195,3 +195,13 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - Cabinet: a portfolio counts only where it was the person's theme. Heads of state and government count for the leadership seats, ministers and others for the fields in which they served (a list of known fields complements the main role). Otherwise the portfolio match is discounted and a penalty applies; each card says whether the person served in the field, or whether it is a core, partial or no core theme.
 - Report tabs: rounded bar with inner padding, one evenly filled row on wide screens and equal-width rows on medium screens.
 - History timeline: living people are excluded, the last era is 'Since 1900', and personalities added from V29 on are placed at their period of activity rather than their birth year.
+
+## V34 (22/12/2026)
+- Historical states show their flags, contemporary personalities are defined by who is alive (plus a few recent leaders), 15 well-known personalities added, Save PNG replaces Print / PDF.
+
+## V35 (22/12/2026)
+- New tag "Economic security" under trade: National self-reliance, Common-market resilience, Allied resilience or Open trade, with sectors that differ (for example "Allied resilience · national: food") and the position on tariffs against allies.
+- Four sector statements (food, energy, defence, technology) replace the general statement on domestic production in Standard and Complete; Quick keeps the general one. New statements on common-market supply and tariffs on allies. Tariff statements explain that they concern countries outside a tariff-free area.
+- New trade doctrine "Common-market strategic autonomy"; trade doctrines also compare the position on tariffs against allies.
+- Question counts: Quick 72, Standard 126, Complete 199.
+- The start page says that a shorter test can be continued to a longer one with answers kept.

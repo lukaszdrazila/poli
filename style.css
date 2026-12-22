@@ -69,3 +69,5 @@
 .ev-poles span{display:block;max-width:calc(50% - 18px)}
 .brand .brand-scale{margin-left:.3em}
 .brand .brand-slash{margin:0 .2em}.brand .brand-scale{margin-left:0}
+.extend-hint{margin:16px 0 0;padding:12px 16px;border:1px solid var(--line,#dcdcd4);border-radius:12px;background:var(--soft,#eef3f3);line-height:1.5}
+.extend-hint b{margin-right:4px}

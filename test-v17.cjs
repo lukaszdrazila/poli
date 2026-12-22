@@ -8,7 +8,7 @@ afterVisualRender=()=>{};drawFlag=()=>{};
 const modes=["quick","standard","full"].map(mode=>{
  const qs=pickQuestions(mode),ids=qs.map(q=>q.id),a=Object.fromEntries(qs.map(q=>[q.id,q.trait?(q.positive?1:-1):1]));
  const r=scoreQuestions(ids,a,11);r.mode=mode;
- const balance=AXIS_KEYS.every(k=>{const selected=qs.filter(q=>primary(q)===k);return selected.length===questionCount(k,mode)&&(selected.length<2||selected.filter(q=>q.valuesYes[0].axis===k+"0").length===selected.length/2)});
+ const balance=AXIS_KEYS.every(k=>{const selected=qs.filter(q=>primary(q)===k&&!q.trait);return selected.length===questionCount(k,mode)&&(selected.length<2||selected.filter(q=>q.valuesYes[0].axis===k+"0").length===selected.length/2)});
  return {mode,total:MODES[mode].total,count:qs.length,unique:new Set(ids).size,help:qs.every(q=>q.question&&q.help),balance,axes:Object.keys(r.axis).length,main:measuredMain(r).length,bonus:r.bonus,first:qs.slice(0,8).map(q=>primary(q)),statements:qs.map(q=>q.question),r};
 });
 openResult(modes[1].r);
@@ -18,12 +18,12 @@ return {modes,overview,ideology,cabinet,axes,tri,tabList,old:app.innerHTML};
 })()`,ctx);
 for(const [i,m] of v.modes.entries()){
  assert.equal(m.count,m.total);assert.equal(m.unique,m.count);assert(m.help&&m.balance);assert.equal(m.main,21);
- assert.equal(m.axes,i===0?25:38);assert.equal(m.bonus.nuclearweapons,1);assert.equal(m.bonus.nuclearenergy,1);
+ assert.equal(m.axes,i===0?26:38);assert.equal(m.bonus.nuclearweapons,1);assert.equal(m.bonus.nuclearenergy,1);
  assert(m.statements.some(x=>x.includes("Same-sex couples")));assert(m.statements.some(x=>x.includes("environmental")));
  assert(m.first.includes("s")&&m.first.includes("e")&&m.first.includes("p"));
  assert(!m.statements.some(x=>x.includes("Gender identity is mainly rooted")||x.includes("ordinary electronics even if imports are cheaper")));
 }
-assert.equal(v.modes[1].count,121);
+assert.equal(v.modes[1].count,126);
 const overview=v.overview;
 assert.equal((overview.match(/class="axis-detail overview-axis-card"/g)||[]).length,21);
 assert(overview.includes("preferred-pole")||overview.includes("Balanced"));

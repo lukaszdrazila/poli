@@ -28,8 +28,8 @@ const QUICK_DIRECT=new Set([...MAIN_AXES.map(a=>a[0]).filter(k=>k!=="v"&&k!=="re
 const QUICK_COMPONENTS={v:1,defend:1,defindustry:1,food:1};
 const CORE_DEPTH={c:[4,6],j:[4,6],s:[4,6],b:[4,6],p:[6,8],m:[6,8],x:[4,6],e:[4,6],t:[4,6],d:[4,6],l:[4,4],r:[4,6],u:[4,6],a:[4,6]};
 const V17_SINGLE_POLES={...QUICK_COMPONENTS,q:1,n:1,h:1,aid:1,dem:1,regime:0,interest:0,sanction:1,depend:1,source:1,criticaltech:1,energy:1,consumer:0};
-function questionCount(k,mode){if(mode==="quick")return ["p","m","x","e","u","a"].includes(k)?4:QUICK_DIRECT.has(k)?2:Object.hasOwn(QUICK_COMPONENTS,k)?1:0;if(QUICK_DIRECT.has(k))return (CORE_DEPTH[k]||[2,4])[mode==="standard"?0:1];return mode==="standard"?1:2}
-function traitQuestionCount(k,mode){if(typeof RETIRED_TRAITS!=="undefined"&&RETIRED_TRAITS.has(k))return 0;if(k==="presexec")return mode==="quick"?1:mode==="standard"?2:4;if(k==="unionforce")return mode==="quick"?0:mode==="standard"?2:4;if(["sscrim","transsport","cannabis","drugdecrim","eqopp"].includes(k))return mode==="quick"?1:2;const core=Object.hasOwn(INSTITUTIONAL_TRAITS,k)||k==="nuclearweapons"||k==="nuclearenergy";return mode==="quick"?(core?1:0):mode==="standard"||!core?2:4}
+function questionCount(k,mode){if(k==="source")return mode==="standard"?0:1;if(mode==="quick")return ["p","m","x","e","u","a"].includes(k)?4:QUICK_DIRECT.has(k)?2:Object.hasOwn(QUICK_COMPONENTS,k)?1:0;if(QUICK_DIRECT.has(k))return (CORE_DEPTH[k]||[2,4])[mode==="standard"?0:1];return mode==="standard"?1:2}
+function traitQuestionCount(k,mode){if(k==="cmarket")return 1;if(k==="allytariff"||SOURCE_SECTORS.some(s=>s[0]===k))return mode==="quick"?0:1;if(typeof RETIRED_TRAITS!=="undefined"&&RETIRED_TRAITS.has(k))return 0;if(k==="presexec")return mode==="quick"?1:mode==="standard"?2:4;if(k==="unionforce")return mode==="quick"?0:mode==="standard"?2:4;if(["sscrim","transsport","cannabis","drugdecrim","eqopp"].includes(k))return mode==="quick"?1:2;const core=Object.hasOwn(INSTITUTIONAL_TRAITS,k)||k==="nuclearweapons"||k==="nuclearenergy";return mode==="quick"?(core?1:0):mode==="standard"||!core?2:4}
 const MODES=Object.fromEntries(["quick","standard","full"].map((mode,i)=>[mode,{title:["Quick","Standard","Complete"][i],total:AXIS_KEYS.reduce((s,k)=>s+questionCount(k,mode),0)+Object.keys(ALL_TRAITS).reduce((s,k)=>s+traitQuestionCount(k,mode),0)}]));MODES.classic={title:"Previous classic session",total:116};
 function shuffleCopy(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function primary(q){return [...q.valuesYes,...q.valuesNo].find(x=>AXIS_KEYS.includes(x.axis.slice(0,-1)))?.axis.slice(0,-1)}
@@ -38,7 +38,7 @@ function pickQuestions(mode){
  if(!["quick","standard","full"].includes(mode))throw Error("Unknown current mode");
  const pool=BANK.slice(MODERN_OFFSET),out=[];
  for(const k of AXIS_KEYS){const count=questionCount(k,mode);if(!count)continue;
- for(const pole of [0,1]){const n=count===1?((V17_SINGLE_POLES[k]??1)===pole?1:0):count/2;if(!n)continue;
+ for(const pole of [0,1]){const n=count===1?((k==="source"&&mode==="full"?0:V17_SINGLE_POLES[k]??1)===pole?1:0):count/2;if(!n)continue;
  const fresh=pool.filter(q=>q.v17&&!q.trait&&q.valuesYes[0]?.axis===k+pole);
  const candidates=pool.filter(q=>!q.v17&&!q.trait&&q.valuesYes[0]?.axis===k+pole&&(RESTORED_KEYS.has(k)?q.v14:!q.v14&&(REVISED_KEYS.has(k)?q.v9:!q.v9)));
  const ordered=RESTORED_KEYS.has(k)||REVISED_KEYS.has(k)?candidates:QUESTION_ORDER[k]?.[pole]?.map(i=>candidates[i]).filter(Boolean)||candidates;
@@ -57,7 +57,7 @@ function pickQuestions(mode){
 function scoreQuestions(ids,answers,questionnaire=8){
  const sums={}, coverage={},traitTotals={};for(const id of ids){const q=BANK[id],ans=answers[id];if(!q||ans===undefined||ans===null)continue;const a=Number(ans);if(!Number.isFinite(a)||Math.abs(a)>1)continue;
  for(const [which,arr] of [[1,q.valuesYes],[-1,q.valuesNo]])for(const {axis,value} of arr){const item=sums[axis]??={val:0,sum:0};item.sum+=Math.max(value,0);if(a*which>0)item.val+=a*which*value;}
- const k=primary(q);if(k)coverage[k]=(coverage[k]||0)+1;else if(q.trait){coverage[q.trait]=(coverage[q.trait]||0)+1;traitTotals[q.trait]=(traitTotals[q.trait]||0)+a*(q.positive?1:-1);}
+ const k=primary(q);if(k)coverage[k]=(coverage[k]||0)+1;if(q.trait){coverage[q.trait]=(coverage[q.trait]||0)+1;traitTotals[q.trait]=(traitTotals[q.trait]||0)+a*(q.positive?1:-1);}
  }
  const axis={},bonus={};
  for(const k of AXIS_KEYS){if(coverage[k]){const one=sums[k+"0"],two=sums[k+"1"];let l=Math.round(100*(one?.val||0)/(one?.sum||1)),r=Math.round(100*(two?.val||0)/(two?.sum||1));if(l+r>100){const t=l+r;l=Math.round(l/t*100);r=100-l}axis[k]=[l,r]}}
