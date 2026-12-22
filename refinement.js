@@ -498,7 +498,9 @@ for(const p of CATALOG.filter(p=>p.kind==="ideology"&&(p.vector.d??0)>=.5&&((p.v
 // Green politics is a left family: market environmentalism and conservative environmentalism sit with liberalism and conservatism.
 for(const [n,fam] of [["Ecomodernism","Liberalism"],["Conservative environmentalism","Conservatism"]]){const x=CATALOG.find(p=>p.kind==="ideology"&&p.name===n);if(x)x.family=fam}
 // Axes that define a family count more when comparing with its ideologies: for greens, ecology together with left economics and anti-militarism.
-const DEFINING_AXES={"Green politics":{e:2,p:1.75,m:1.75,f:1.75,v:1.75,q:1.5}};
+// Liberals and social democrats often share civil and institutional values and differ mainly on the economy,
+// so for social democratic and socialist models redistribution and regulation count more. Otherwise a voter close to left parties is named a liberal.
+const DEFINING_AXES={"Green politics":{e:2,p:1.75,m:1.75,f:1.75,v:1.75,q:1.5},"Social democracy & socialism":{x:2,m:2}};
 
 // V28: redistribution as its own value, measured with graded statements.
 const V28_AXES=[["x","Redistribution","Market outcomes","Whether taxes and transfers should narrow differences in income and wealth, or whether incomes should mostly stay as the market sets them, with low taxes. Equal opportunity is measured separately as a tag."]];

@@ -221,3 +221,4 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - Question counts: Quick 67, Standard 133, Complete 200.
 - Any answer can be changed from a list: "All answers" during a test and "Change answers" on the result. After a test this works for the last one completed in the same browser.
 - Compass left/right now counts redistribution (40 %), regulation and public services (40 %) and ownership (20 %). Before, redistribution was not counted.
+- Ideology matching gives the economic axes more weight for social democratic and socialist models, so that left-of-centre economic answers lead to social democratic ideologies.
