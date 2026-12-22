@@ -211,3 +211,11 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - Statements on women's sport, legal gender recognition and gender roles count towards Constructivism / Essentialism. Statements on criminalisation, equal legal rights and gender roles count towards Progressive / Conservative, weighted by how radical they are.
 - New statement on personal moral disapproval of same-sex relationships, separate from the law. The tag distinguishes Criminalise, "Legal, without marriage · personal disapproval" and acceptance.
 - Criminalisation also separates authoritarian and theocratic models from democratic conservatism. Question counts: Quick 73, Standard 127, Complete 200.
+
+## V37 (22/12/2026)
+- Common-market statement reworded. A clear common-market answer with a wish for secure supplies now always gives the "Common-market strategic autonomy" doctrine.
+- Reform / revolution statements state that they concern a democracy. Separate tag "Against dictatorship".
+- New tags "Civil service" and "Senior officials" on how the state administration should be run.
+- Quick asks one statement per side on the economic and ecological scales. The integration scales keep four, because federation and majority voting are different questions. Complete asks fewer ownership, regulation and union-by-force statements.
+- The header badges use the same thresholds as the Federalism tag.
+- Question counts: Quick 67, Standard 133, Complete 200.

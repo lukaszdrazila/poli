@@ -23,7 +23,7 @@ for(const [i,m] of v.modes.entries()){
  assert(m.first.includes("s")&&m.first.includes("e")&&m.first.includes("p"));
  assert(!m.statements.some(x=>x.includes("Gender identity is mainly rooted")||x.includes("ordinary electronics even if imports are cheaper")));
 }
-assert.equal(v.modes[1].count,127);
+assert.equal(v.modes[1].count,133);
 const overview=v.overview;
 assert.equal((overview.match(/class="axis-detail overview-axis-card"/g)||[]).length,21);
 assert(overview.includes("preferred-pole")||overview.includes("Balanced"));
