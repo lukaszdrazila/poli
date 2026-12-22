@@ -161,3 +161,8 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - 58 more personalities (136 in total) across the spectrum: political philosophers from Locke and Hobbes to Rawls, Nozick and Scruton, socialist and anarchist thinkers, realists and liberal internationalists, European federalists, and statesmen and reformers from Europe, the Americas, Africa and Asia.
 - 36 more countries (77 in total), including Benelux, Central and Southeastern Europe, Latin America, the Middle East, Africa and Asia, with monarchies flagged.
 - 44 more books (102 in total), each by an author in the catalogue so it can be matched to the result.
+
+## V30 (22/12/2026)
+- Fiction 20 → 44 (Orwell, Huxley, Rand, Le Guin, Asimov, Pratchett, Atwood, Watchmen, Game of Thrones, political TV series and others).
+- Historical states 20 → 43 (from Byzantium, the Holy Roman Empire and the Polish–Lithuanian Commonwealth to Jacobin France, Bismarck's Germany, the Swedish folkhemmet, Tito's Yugoslavia, Allende's and Pinochet's Chile and Socialist Czechoslovakia).
+- Regions 12 → 30 (Moravia, Czech Silesia and Prague among them), historical parties 7 → 22 (including the First Republic Agrarians, Czechoslovak social democrats, national socialists and communists, and Civic Forum), current parties 36 → 73 across Europe and beyond, and personalities 136 → 171 with more historical and current political leaders.
