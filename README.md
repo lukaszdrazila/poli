@@ -156,3 +156,8 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - Open civic assimilation no longer says "practical" common working language.
 - Economic strategy models also use redistribution, so a market-oriented respondent who favours redistribution gets Competitive social market rather than Market-first liberalisation.
 - Most different doctrine has the same layout as the leading doctrine (label, name with score, description) and appears on every policy card in the overview.
+
+## V29 (22/12/2026)
+- 58 more personalities (136 in total) across the spectrum: political philosophers from Locke and Hobbes to Rawls, Nozick and Scruton, socialist and anarchist thinkers, realists and liberal internationalists, European federalists, and statesmen and reformers from Europe, the Americas, Africa and Asia.
+- 36 more countries (77 in total), including Benelux, Central and Southeastern Europe, Latin America, the Middle East, Africa and Asia, with monarchies flagged.
+- 44 more books (102 in total), each by an author in the catalogue so it can be matched to the result.

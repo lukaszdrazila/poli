@@ -529,3 +529,119 @@ V26_QUESTIONS.push(...[[true,"The state should make sure that children from poor
  const X={"Competitive social market":-.3,"Market-first liberalisation":.9,"Developmental industrial policy":.1,"Social welfare mixed economy":-.9,"Public and cooperative economy":-.95,"Green market transition":-.2,"Protection-oriented national economy":-.1};
  for(const m of g[2])m[2].push(X[m[0]]??0);
  if(Array.isArray(g[3])&&!g[3].includes("x"))g[3].push("x")}}
+
+// V29: more personalities, countries and books. Each reference starts from the closest modelled ideology and is adjusted
+// on the values where the person or country clearly differs. Books are recommended through their author's profile.
+{const KEYS=[...ORIGINAL_KEYS,"x","u","a"];
+ const addRef=(kind,name,base,patch,extra)=>{const b=CATALOG.find(x=>x.kind==="ideology"&&x.name===base);if(!b||CATALOG.some(x=>x.kind===kind&&x.name===name))return;const v={...b.vector,...patch};CATALOG.push({kind,name,vector:Object.fromEntries(KEYS.filter(k=>Number.isFinite(v[k])).map(k=>[k,v[k]])),...extra})};
+ const P=(name,base,patch,role,year)=>addRef("person",name,base,patch,{role,year});
+ // Political thought
+ P("John Locke","Classical liberalism",{r:.3,s:.3},"Political philosophy",1632);
+ P("Thomas Hobbes","Absolute monarchism",{r:.2,t:1},"Political philosophy",1588);
+ P("Jean-Jacques Rousseau","Civic republicanism",{p:-.3,m:-.4,s:-.2},"Political philosophy",1712);
+ P("Immanuel Kant","Liberal internationalism",{f:-.2,v:-.4},"Political philosophy",1724);
+ P("Karl Marx","Marxism–Leninism",{d:.2,l:.2,b:-1,t:-1},"Political economy",1818);
+ P("Friedrich Engels","Marxism–Leninism",{d:.2,b:-1,t:-1},"Political economy",1820);
+ P("Rosa Luxemburg","Democratic socialism",{p:-1,m:-.9,t:-.8,b:-1,d:.8},"Socialist theory",1871);
+ P("Antonio Gramsci","Marxism–Leninism",{c:-1,t:-.6,d:.3},"Socialist theory",1891);
+ P("Eduard Bernstein","Social democracy",{t:1},"Socialist theory",1850);
+ P("Peter Kropotkin","Anarcho-communism",{},"Anarchist theory",1842);
+ P("Mikhail Bakunin","Social anarchism",{t:-1,r:1},"Anarchist theory",1814);
+ P("Pierre-Joseph Proudhon","Mutualism",{},"Anarchist theory",1809);
+ P("Murray Rothbard","Anarcho-capitalism",{},"Economics",1926);
+ P("Robert Nozick","Minarchism",{},"Political philosophy",1938);
+ P("Ayn Rand","Minarchism",{r:1,s:-.2,c:.4},"Philosophy and fiction",1905);
+ P("John Rawls","Egalitarian liberalism",{},"Political philosophy",1921);
+ P("Isaiah Berlin","Classical liberalism",{m:0,x:-.2,l:1},"Political philosophy",1909);
+ P("Michael Oakeshott","Traditional conservatism",{t:1,d:.8,l:.5},"Political philosophy",1901);
+ P("Roger Scruton","Traditional conservatism",{d:.9,l:.4,e:-.3},"Political philosophy",1944);
+ P("Carl Schmitt","National conservatism",{d:-.8,l:-.9,g:.9},"Legal and political theory",1888);
+ P("Thomas Piketty","Democratic socialism",{x:-1,t:.6},"Economics",1971);
+ P("Murray Bookchin","Libertarian socialism",{e:-1},"Social ecology",1921);
+ P("Arne Næss","Deep green politics",{},"Environmental philosophy",1912);
+ P("Peter Singer","Progressive liberalism",{e:-.6,r:1},"Ethics",1946);
+ P("Naomi Klein","Eco-socialism",{t:.2},"Journalism and activism",1970);
+ P("Frantz Fanon","Left nationalism",{t:-1,p:-.6,r:.6},"Anti-colonial theory",1925);
+ // International relations
+ P("Hans Morgenthau","Political realism",{},"International relations",1904);
+ P("Henry Kissinger","Political realism",{w:.6,p:.6,m:.3},"Diplomacy",1923);
+ P("Zbigniew Brzezinski","Collective-security realism",{d:.9,w:.7},"Diplomacy",1928);
+ P("Joseph Nye","Liberal internationalism",{},"International relations",1937);
+ P("Samuel P. Huntington","Political realism",{c:.6,s:.3,b:.4},"Political science",1927);
+ P("Robert Kagan","Neoconservatism",{},"International relations",1958);
+ // Statesmen and reformers
+ P("Altiero Spinelli","Regional federal liberalism",{p:.2,m:-.3,x:-.3},"European federalism",1907);
+ P("Jean Monnet","Regional federal liberalism",{t:1},"European integration",1888);
+ P("Robert Schuman","Christian democracy",{b:-.8},"European integration",1886);
+ P("Konrad Adenauer","Christian democracy",{f:.8},"Political leadership",1876);
+ P("Willy Brandt","Social democracy",{v:-.4,b:-.7},"Political leadership",1913);
+ P("Clement Attlee","Social democracy",{p:-.5,m:-.7},"Political leadership",1883);
+ P("Tony Blair","Third Way",{v:.7,f:.8},"Political leadership",1953);
+ P("Franklin D. Roosevelt","Welfare liberalism",{f:.8,v:.5},"Political leadership",1882);
+ P("Ronald Reagan","Neoconservatism",{m:.9,x:.8},"Political leadership",1911);
+ P("Gro Harlem Brundtland","Green social democracy",{},"Political leadership",1939);
+ P("Václav Klaus","Sovereigntist liberalism",{m:1,x:.9,e:.9,b:.4},"Political leadership",1941);
+ P("Emmanuel Macron","Regional federal liberalism",{m:.2,f:.8},"Political leadership",1977);
+ P("Mahatma Gandhi","Pacifism",{r:-.4,e:-.6,w:-.6},"Independence movement",1869);
+ P("Jawaharlal Nehru","Democratic socialism",{v:-.3,w:-.6,r:1},"Political leadership",1889);
+ P("Sun Yat-sen","Civic nationalism",{p:-.2,m:-.5,t:-.4},"Political leadership",1866);
+ P("Mustafa Kemal Atatürk","Secular national conservatism",{r:1,s:-.4,d:-.4,t:-.4},"Political leadership",1881);
+ P("Simón Bolívar","Civic republicanism",{t:-.8,u:1,f:.8},"Independence movement",1783);
+ P("Julius Nyerere","Democratic socialism",{d:-.2,p:-.8,b:-.2},"Political leadership",1922);
+ P("Kwame Nkrumah","Left nationalism",{d:-.4,u:1},"Political leadership",1909);
+ P("Gamal Abdel Nasser","Left nationalism",{d:-.8,l:-.7,f:.9},"Political leadership",1918);
+ P("Fidel Castro","Marxism–Leninism",{b:.3},"Political leadership",1926);
+ P("Che Guevara","Marxism–Leninism",{t:-1,b:-1},"Revolutionary",1928);
+ P("Ho Chi Minh","Marxism–Leninism",{b:.5},"Political leadership",1890);
+ P("Deng Xiaoping","Authoritarian developmentalism",{p:.2,m:-.3},"Political leadership",1904);
+ P("Park Chung-hee","Authoritarian developmentalism",{f:1,b:.6},"Political leadership",1917);
+ P("Juan Perón","Social nationalism",{d:.1},"Political leadership",1895);
+ // Countries
+ const C=(name,base,patch,icon,mona=0)=>addRef("country",name,base,patch,{icon,mona});
+ C("Belgium","Regional federal liberalism",{p:.6,m:-.4,x:-.6},"🇧🇪",1);
+ C("Luxembourg","Regional federal liberalism",{p:.9,m:.1,x:-.2},"🇱🇺",1);
+ C("Iceland","Nordic-style social democracy",{u:-.3,f:-.4},"🇮🇸");
+ C("Greece","Social conservatism with markets",{u:.5,f:.8,r:-.3},"🇬🇷");
+ C("Slovakia","National conservatism",{d:.6,l:.3,u:.3},"🇸🇰");
+ C("Slovenia","Liberal social democracy",{u:.6},"🇸🇮");
+ C("Croatia","Christian democracy",{u:.5,b:.4},"🇭🇷");
+ C("Romania","Liberal conservatism",{u:.6,f:.8,r:-.4},"🇷🇴");
+ C("Bulgaria","Liberal conservatism",{u:.5,d:.6,l:.3},"🇧🇬");
+ C("Serbia","National conservatism",{d:.3,l:0,u:-.4},"🇷🇸");
+ C("Georgia","National conservatism",{d:.4,l:.1},"🇬🇪");
+ C("Turkey","National conservatism",{d:.1,l:-.4,r:-.3,f:.9},"🇹🇷");
+ C("Belarus","Authoritarian developmentalism",{p:-.3,m:-.6},"🇧🇾");
+ C("Kazakhstan","Authoritarian developmentalism",{},"🇰🇿");
+ C("Mexico","Left nationalism",{d:.6,l:.3,p:.2},"🇲🇽");
+ C("Argentina","Classical liberalism",{d:.8,b:.3},"🇦🇷");
+ C("Uruguay","Social democracy",{r:1},"🇺🇾");
+ C("Costa Rica","Green social democracy",{f:-.9},"🇨🇷");
+ C("Venezuela","Left nationalism",{d:-.6,l:-.7,p:-.6,m:-.8},"🇻🇪");
+ C("Cuba","Marxism–Leninism",{},"🇨🇺");
+ C("North Korea","Stalinism",{b:1,f:1},"🇰🇵");
+ C("Indonesia","Democratic developmentalism",{r:-.4,s:.6},"🇮🇩");
+ C("Philippines","Social conservatism with markets",{r:-.6,d:.5,l:.1},"🇵🇭");
+ C("Thailand","Executive constitutional monarchism",{p:.6,m:0},"🇹🇭",1);
+ C("Malaysia","Democratic developmentalism",{r:-.5,s:.6},"🇲🇾",1);
+ C("Bangladesh","Democratic developmentalism",{r:-.3,d:.3},"🇧🇩");
+ C("Pakistan","Military authoritarianism",{d:.2,r:-.8,s:.9},"🇵🇰");
+ C("United Arab Emirates","Executive constitutional monarchism",{d:-.6,l:-.6,p:.8,m:.4,w:1,r:-.4},"🇦🇪",1);
+ C("Jordan","Executive constitutional monarchism",{r:-.5},"🇯🇴",1);
+ C("Egypt","Military authoritarianism",{r:-.3},"🇪🇬");
+ C("Nigeria","Social conservatism with markets",{d:.4,r:-.6},"🇳🇬");
+ C("Kenya","Democratic developmentalism",{r:-.4},"🇰🇪");
+ C("Botswana","Civic liberalism",{s:.5},"🇧🇼");
+ C("Rwanda","Authoritarian developmentalism",{},"🇷🇼");
+ C("Ethiopia","Authoritarian developmentalism",{u:.4},"🇪🇹");
+ C("Mongolia","Liberal conservatism",{d:.8},"🇲🇳");
+ // Books by these authors
+ BOOKS.push(...[["John Locke","Two Treatises of Government",1689],["Thomas Hobbes","Leviathan",1651],["Jean-Jacques Rousseau","The Social Contract",1762],["Immanuel Kant","Perpetual Peace",1795],
+  ["Karl Marx","Capital",1867],["Karl Marx","The Communist Manifesto",1848],["Rosa Luxemburg","Reform or Revolution",1900],["Antonio Gramsci","Prison Notebooks",1948],["Eduard Bernstein","Evolutionary Socialism",1899],
+  ["Peter Kropotkin","The Conquest of Bread",1892],["Peter Kropotkin","Mutual Aid",1902],["Mikhail Bakunin","Statism and Anarchy",1873],["Pierre-Joseph Proudhon","What Is Property?",1840],
+  ["Murray Rothbard","For a New Liberty",1973],["Robert Nozick","Anarchy, State, and Utopia",1974],["Ayn Rand","Atlas Shrugged",1957],["John Rawls","A Theory of Justice",1971],["Isaiah Berlin","Two Concepts of Liberty",1958],
+  ["Michael Oakeshott","Rationalism in Politics",1962],["Roger Scruton","How to Be a Conservative",2014],["Carl Schmitt","The Concept of the Political",1932],["Thomas Piketty","Capital in the Twenty-First Century",2013],
+  ["Murray Bookchin","The Ecology of Freedom",1982],["Arne Næss","Ecology, Community and Lifestyle",1989],["Peter Singer","Animal Liberation",1975],["Naomi Klein","This Changes Everything",2014],["Frantz Fanon","The Wretched of the Earth",1961],
+  ["Hans Morgenthau","Politics Among Nations",1948],["Henry Kissinger","Diplomacy",1994],["Zbigniew Brzezinski","The Grand Chessboard",1997],["Joseph Nye","Soft Power",2004],["Samuel P. Huntington","The Clash of Civilizations",1996],["Robert Kagan","Of Paradise and Power",2003],
+  ["Altiero Spinelli","The Ventotene Manifesto",1941],["Jean Monnet","Memoirs",1976],["Willy Brandt","People and Politics",1976],["Mahatma Gandhi","Hind Swaraj",1909],["Jawaharlal Nehru","The Discovery of India",1946],
+  ["Sun Yat-sen","Three Principles of the People",1924],["Julius Nyerere","Ujamaa: Essays on Socialism",1968],["Kwame Nkrumah","Africa Must Unite",1963],["Che Guevara","Guerrilla Warfare",1961],["Gro Harlem Brundtland","Our Common Future",1987],["Václav Klaus","Blue Planet in Green Shackles",2007]]);
+}
