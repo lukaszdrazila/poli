@@ -117,9 +117,13 @@ function loadPortraits(){
  if(!document.querySelector("[data-portrait]"))return;
  applyPortraits();
  if(portraitPromise)return;
- try{const saved=JSON.parse(localStorage.getItem("poli.portraits.v3")||"null");if(saved?.date>Date.now()-7*864e5){for(const [k,v] of saved.items)PORTRAITS.set(k,v);applyPortraits();if(PORTRAITS.size>30){portraitPromise=Promise.resolve();return}}}catch{}
- // The same complete list is fetched regardless of answers; scores and rankings are not transmitted.
- const chunks=[];for(let i=0;i<WIKI_TITLES.length;i+=20)chunks.push(WIKI_TITLES.slice(i,i+20));
+ // The cache records which titles were already looked up, so people added to the catalogue later are still fetched.
+ let tried=new Set();
+ try{const saved=JSON.parse(localStorage.getItem("poli.portraits.v4")||"null");if(saved?.date>Date.now()-7*864e5){for(const [k,v] of saved.items)PORTRAITS.set(k,v);tried=new Set(saved.tried||[]);applyPortraits()}}catch{}
+ const missing=WIKI_TITLES.filter(t=>!tried.has(t));
+ if(!missing.length){portraitPromise=Promise.resolve();return}
+ // The same list of names is fetched regardless of answers; scores and rankings are not transmitted.
+ const chunks=[];for(let i=0;i<missing.length;i+=20)chunks.push(missing.slice(i,i+20));
  portraitPromise=Promise.allSettled(chunks.map(async names=>{
   const u=new URL("https://en.wikipedia.org/w/api.php");
   u.search=new URLSearchParams({action:"query",format:"json",formatversion:"2",origin:"*",redirects:"1",prop:"pageimages",piprop:"thumbnail|name",pithumbsize:"640",pilicense:"free",pilimit:"50",titles:names.join("|")});
@@ -127,7 +131,8 @@ function loadPortraits(){
   const data=await response.json(),q=data.query||{},pages=q.pages||[],redirects=new Map([...(q.normalized||[]),...(q.redirects||[])].map(x=>[x.from,x.to]));
   for(const name of names){let title=name;for(let i=0;i<5&&redirects.has(title);i++)title=redirects.get(title);const page=pages.find(x=>x.title===title);if(page?.thumbnail?.source)PORTRAITS.set(name,{src:page.thumbnail.source,file:page.pageimage});}
   applyPortraits();
- })).then(()=>{try{localStorage.setItem("poli.portraits.v3",JSON.stringify({date:Date.now(),items:[...PORTRAITS]}))}catch{}});
+   for(const n of names)tried.add(n);
+})).then(()=>{try{localStorage.setItem("poli.portraits.v4",JSON.stringify({date:Date.now(),items:[...PORTRAITS],tried:[...tried]}))}catch{}});
 }
 const CATEGORY_NAMES={ideology:"Ideology",person:"Personality",country:"Present-day country",regime:"Historical state",region:"Region",party:"Current party",historicparty:"Historical party",fiction:"Fictional character"};
 function profileIndex(p){return CATALOG.findIndex(x=>x.kind===p.kind&&x.name===p.name)}
