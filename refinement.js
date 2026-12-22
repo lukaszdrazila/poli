@@ -1331,6 +1331,12 @@ V26_QUESTIONS.push(...[
  ["overthrow",true,"A dictatorship that allows no free elections may rightly be overthrown as a whole rather than reformed from within.","Think of a regime that offers no legal way to replace those in power."],
  ["overthrow",false,"Even a dictatorship is better changed through negotiation and gradual reform than through revolution.","Think of a negotiated transition to free elections."]
 ].map(([k,positive,question,help])=>({v17:true,trait:k,positive,question,help,answer:0,valuesYes:positive?[{axis:k,value:3}]:[],valuesNo:positive?[]:[{axis:k,value:3}]})));
+// V38: sector taxes, a separate tag under redistribution.
+ALL_TRAITS.sectortax=["Sector taxes","Whether sectors with unusually high profits, such as banking or energy, should pay an extra tax or all companies the same rate."];
+V26_QUESTIONS.push(...[
+ [true,"Sectors with unusually high profits, such as banking or energy, should pay an extra tax on top of the normal tax on company profits.","This is often called a sector tax or windfall tax."],
+ [false,"All companies should be taxed on their profits by the same rules, whatever sector they are in.","The alternative is a special extra tax for chosen sectors, such as banks or energy producers."]
+].map(([positive,question,help])=>({v17:true,trait:"sectortax",positive,question,help,answer:0,valuesYes:positive?[{axis:"sectortax",value:3}]:[],valuesNo:positive?[]:[{axis:"sectortax",value:3}]})));
 // A clear wish to secure essential goods within a common market decides the trade doctrine; a clear preference for outside allies removes it.
 const _strategyRankV36=strategyRank;
 strategyRank=function(r,group){const list=_strategyRankV36(r,group);if(group[0]!=="Trade and strategic autonomy"||!list.length)return list;

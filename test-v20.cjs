@@ -20,7 +20,7 @@ return {modes,models,demMon:rank(demMon,"ideology")[0].name,demRep:rank(demRep,"
  books:BOOKS.length,booksOk:BOOKS.every(([a])=>CATALOG.some(p=>p.kind==="person"&&p.name===a)),
  hidden:["Parliamentary liberal monarchism","Social-democratic monarchism","Constitutional monarchism"].every(n=>!rank(demMon,"ideology").some(p=>p.name===n))};
 })()`,ctx);
-assert.deepEqual(Array.from(data.modes,m=>m.count),[67,133,200]);
+assert.deepEqual(Array.from(data.modes,m=>m.count),[67,135,202]);
 for(const m of data.modes){assert.equal(m.count,m.unique);for(const t of ["prag","reli","monapower","globalexec"])assert(!m.traits.includes(t),t);assert(m.traits.includes("presexec"));assert(m.traits.includes("nuclearweapons")&&m.traits.includes("nuclearenergy"));}
 assert(data.modes[2].traits.includes("unionforce"));
 for(const m of data.models)assert.equal(m.best,m.name);
