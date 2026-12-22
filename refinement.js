@@ -885,9 +885,9 @@ const PARTY_WIKI={"Moderate Party (Sweden)":"Moderate Party","VVD (Netherlands)"
  C("Tanzania","Democratic developmentalism",{d:.3},"🇹🇿");
  C("Tunisia","Secular national conservatism",{d:.1},"🇹🇳");
  C("Algeria","Military authoritarianism",{p:-.2,m:-.5},"🇩🇿");
- C("Qatar","Theocratic absolute monarchism",{p:.6,w:.8},"🇶🇦",1);
+ C("Qatar","Absolute monarchism",{r:-.3,p:.7,m:0,w:.9,s:.6,k:.6},"🇶🇦",1);
  C("Kuwait","Executive constitutional monarchism",{r:-.6,p:.4},"🇰🇼",1);
- C("Oman","Absolute monarchism",{v:-.8},"🇴🇲",1);
+ C("Oman","Absolute monarchism",{v:-.8,r:.1,s:.4,w:.6},"🇴🇲",1);
  C("Sri Lanka","Democratic developmentalism",{r:-.4},"🇱🇰");
  C("Nepal","Democratic socialism",{d:.6},"🇳🇵");
  C("Cambodia","Authoritarian developmentalism",{},"🇰🇭",1);
@@ -934,3 +934,5 @@ const PARTY_WIKI={"Moderate Party (Sweden)":"Moderate Party","VVD (Netherlands)"
   ["Milan Kundera","The Joke",1967],["Alexei Navalny","Patriot",2024],["Ayn Rand","The Fountainhead",1943],["Karl Popper","The Poverty of Historicism",1957],["Hannah Arendt","Eichmann in Jerusalem",1963],
   ["Friedrich Hayek","The Constitution of Liberty",1960],["John Rawls","Political Liberalism",1993],["Elinor Ostrom","Understanding Institutional Diversity",2005],["Václav Havel","Disturbing the Peace",1986]]);
 }
+// Saudi Arabia gets the integration and redistribution values of its base model, like the references added later.
+{const s=CATALOG.find(p=>p.kind==="country"&&p.name==="Saudi Arabia"),b=CATALOG.find(p=>p.kind==="ideology"&&p.name==="Theocratic absolute monarchism");if(s&&b)for(const k of ["x","u","a"])if(Number.isFinite(b.vector[k])&&!Number.isFinite(s.vector[k]))s.vector[k]=b.vector[k];}
