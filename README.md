@@ -193,4 +193,4 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - Cabinet candidates are limited to people who held executive office (227 of 372 personalities: heads of state or government, ministers, rulers and heads of executive international bodies); a matching portfolio adds a small bonus.
 - The result image takes the colours of the resulting ideology family: header gradient, background tint, accent lines and dark cards.
 - Cabinet: a portfolio counts only where it was the person's theme. Heads of state and government count for the leadership seats, ministers and others for the fields in which they served (a list of known fields complements the main role). Otherwise the portfolio match is discounted and a penalty applies; each card says whether the person served in the field, or whether it is a core, partial or no core theme.
-- Report tabs keep their original layout with inner padding so the first and last tabs do not touch the edges.
+- Report tabs: rounded bar with inner padding, one evenly filled row on wide screens and equal-width rows on medium screens.
