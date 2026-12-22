@@ -2542,12 +2542,31 @@ function makeFlag(canvas, scores, bonus, customColors, customShape){
   const characteristics=flagCharacteristics(scores,bonus),axesValues={};
   for(const k of ["c","b","p","m","s","j","e","t"]){const a=scores[k]||[0,0];axesValues[k]=a[1]-a[0];}
 
+// As in PolitiScales, the economy always gives a colour, but here one blended shade sums up ownership, regulation and redistribution:
+// red for collective ownership, magenta for a regulated economy, orange for a market with redistribution, amber and then yellow towards laissez-faire.
+function economicColor() {
+  var parts = [["p", .4], ["m", .35], ["x", .25]].filter(function(e) { return scores[e[0]]; });
+  if (!parts.length) return null;
+  var w = 0, sum = 0, strength = 0;
+  parts.forEach(function(e) { var a = scores[e[0]], n = a[1] - a[0]; sum += n * e[1]; w += e[1]; if (e[0] !== "x") strength = Math.max(strength, Math.abs(n)); });
+  var E = sum / w;
+  var stops = [[-1, [215, 18, 36]], [-.55, [201, 35, 117]], [0, [245, 130, 31]], [.5, [251, 174, 23]], [1, [252, 206, 10]]];
+  var i = 0; while (i < stops.length - 2 && E > stops[i + 1][0]) i++;
+  var a = stops[i], b = stops[i + 1], t = Math.max(0, Math.min(1, (E - a[0]) / (b[0] - a[0])));
+  var rgb = a[1].map(function(c, k) { return Math.round(c + (b[1][k] - c) * t); });
+  return { bgColor: "#" + rgb.map(function(c) { return c.toString(16).padStart(2, "0"); }).join(""), fgColor: E > .3 ? "#1b67ac" : "#ffffff", value: Math.max(.3, Math.min(1, strength * 1.15)) };
+}
+
 function findFlagColors(relax) {
   relax = relax || 1;
   var colors = [];
+  var econ = economicColor();
+  if (econ) colors.push(econ);
 
   for (var i = 0; i < flagColors.length; i++) {
     var accepted = 1;
+    // The single blended economic colour replaces the separate PolitiScales colours for ownership and regulation.
+    if (econ && flagColors[i].cond.some(function(c) { return /^(p|m)[01]$/.test(c.name); })) continue;
 
     var mainValue = 0;
     var mainValueFound = 0;
