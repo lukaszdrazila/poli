@@ -470,7 +470,7 @@ const CALIBRATED_TEXT={
        ["r","The state should be able to censor media and ban political groups it considers a threat to national stability.","This concerns peaceful groups and media, not those planning violence."]],
     1:[["m","Government surveillance should require strict legal rules and independent approval.","Think of a judge or independent body approving surveillance in advance."],
        ["r","The state should have no power to restrict peaceful speech, assembly or private communication, even during a security crisis.","Violence and direct threats would remain illegal."]]},
- u:{0:[["m","Regional organisations should cooperate through treaties rather than have their own binding lawmaking powers.","Think of a region such as Europe, Southeast Asia or Africa."],
+ u:{0:[["m","Regional organisations should cooperate through treaties rather than have their own binding lawmaking powers.","Think of organisations such as the European Union, ASEAN in Southeast Asia or the African Union."],
        ["r","My country should leave any regional union that makes decisions binding on its members.","Ordinary treaties and trade agreements would remain possible."],
        ["c","Independent countries in a region should remain politically separate rather than merge into a single regional state.","Think of a full merger with one government, not cooperation."]],
     1:[["m","A regional political union should be able to make binding decisions in its agreed areas without every member government approving each decision.","Think of majority voting among member countries."],
