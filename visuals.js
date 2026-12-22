@@ -454,6 +454,7 @@ const POLICY_TAGS={nuclearweapons:V17_NEW_TRAITS.nuclearweapons,nuclearenergy:V1
 function positionTags(r=result){const v=vectorFor(r),econ=economicScore(v),out=[];
  if(econ!==null)out.push(econ<=-.25?"Economically left":econ>=.25?"Economically right":"Economically centre");
  for(const [k,low,high] of [["s","Socially progressive","Socially conservative"],["l","Security first","Civil liberties"],["e","Ecology first","Production first"],["b","Internationalist","National priority"],["f","Pacifist","Defence-minded"]]){const x=v[k];if(Number.isFinite(x)&&Math.abs(x)>=.5)out.push(x<0?low:high)}
+ if(domesticStructureLabel(r)==="Domestic federation")out.push("Domestic federation");
  for(const t of heldTraditions(r).slice(0,3))out.push(t[2]);
  return out}
 function supportedTraitTags(r=result){
@@ -514,6 +515,7 @@ function sameSexPolicy(r){const c=r.bonus?.sscrim,m=r.bonus?.x_ssm,f=Number.isFi
 function axisTagChip([type,k,name,poles],r=result){
  if(type==="c"){const label=k==="ss"?sameSexLabel(r):null;return label?'<span class="axis-tag axis-tag-strong" title="Combines marriage and adoption statements with the separate question on criminalisation."><small>'+esc(name)+'</small>'+esc(label)+'</span>':""}
  if(type==="trad"){const held=heldTraditions(r,k);return held.length?'<span class="axis-tag axis-tag-strong" title="Traditions of thought supported by your answers."><small>'+esc(name)+'</small>'+esc(held.map(t=>t[2]).join(" · "))+'</span>':""}
+ if(type==="dom"){const label=domesticStructureLabel(r);return label?'<span class="axis-tag axis-tag-strong" title="Whether the country itself should be a federation, and how much is left to its regions."><small>'+esc(name)+'</small>'+esc(label)+'</span>':""}
  if(type==="def"){const label=defenceSupplyLabel(r);return label?'<span class="axis-tag axis-tag-strong" title="Where weapons and ammunition should come from: own production only, partners in the same union first, or any close ally."><small>'+esc(name)+'</small>'+esc(label)+'</span>':""}
  if(type==="f"){const label=federalismLabel(r);return label?'<span class="axis-tag axis-tag-strong" title="Combines regional and worldwide integration with whether unions form by consent or by force."><small>'+esc(name)+'</small>'+esc(label)+'</span>':""}
  if(type==="g"){const label=economicCircle(r);return label?'<span class="axis-tag axis-tag-strong" title="With whom essential supplies should be secured: at home, within a common market, with allies, or through open trade. Sectors where your answer differs are listed."><small>'+esc(name)+'</small>'+esc(label)+'</span>':""}
@@ -849,3 +851,12 @@ function traditionsCard(r=result){
  if(!TRADITIONS.some(t=>Number.isFinite(r.bonus?.[t[0]])))return '<section class="card section"><h2>Traditions of thought</h2><p class="muted">Utilitarianism, justice as fairness, realism and other traditions are measured in the Standard and Complete tests.</p></section>';
  const block=(title,group)=>{const held=heldTraditions(r,group);return '<h3>'+title+'</h3>'+(held.length?held.map(([k,,name,desc,people])=>'<div class="tradition"><b>'+esc(name)+'</b><p class="muted">'+esc(desc)+'</p><div class="tradition-people">'+people.map(n=>byName("person",n)).filter(Boolean).map(p=>infoLink(p,esc(p.name),"tradition-person")).join("")+'</div></div>').join(""):'<p class="muted">No tradition here is clearly supported by your answers.</p>')};
  return '<section class="card section"><h2>Traditions of thought</h2><p class="muted">These can be combined with any political position.</p>'+block("Moral reasoning","moral")+block("International relations","ir")+'</section>'}
+
+// V43: domestic state structure. A federation is a specific guarantee; otherwise the decentralisation value says how much is left to regions.
+(AXIS_TAGS.g??=[]).push(["dom","domfed","State structure"]);
+function domesticStructureLabel(r){const v=r.bonus?.domfed,x=r.axis?.g,net=x?(x[1]-x[0])/100:null;
+ if(Number.isFinite(v)&&v>=.67)return "Domestic federation";
+ const unitary=Number.isFinite(v)&&v<=.33;
+ if(net!==null&&net<=-.2)return unitary?"Decentralised unitary state":Number.isFinite(v)?"Decentralised":"Decentralised regions";
+ if(net!==null&&net>=.2)return "Centralised state";
+ return unitary?"Unitary state":Number.isFinite(v)?"Mixed":null}

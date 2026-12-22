@@ -1395,3 +1395,10 @@ V26_QUESTIONS.push(...TRADITIONS.map(([k,,,,,question,help])=>({v17:true,trait:k
  P("John Mearsheimer","Intergovernmental internationalism",{f:.6,v:-.7,a:-.8},"Offensive realism",1947,true);
  P("Robert Keohane","Liberal internationalism",{},"Liberal institutionalism",1941,true);
  P("Alexander Wendt","Liberal internationalism",{c:-.6,a:.8},"Constructivist theory of international relations",1958,true);}
+
+// V43: federalism inside a country, apart from how far the person wants to decentralise in general.
+ALL_TRAITS.domfed=["Domestic federalism","Whether the country itself should be a federation, with regions holding their own constitutionally protected law-making powers."];
+V26_QUESTIONS.push(...[
+ [true,"A country should be a federation whose regions have their own parliaments and powers that the central government cannot take away.","Germany, the United States or Switzerland are organised this way. This is about the inside of one country, not a union of countries."],
+ [false,"A country should remain a single state in which the national parliament has the final say over what regions may decide.","Regions can still be given many tasks, but the national parliament could change or take back their powers."]
+].map(([positive,question,help])=>({v17:true,trait:"domfed",positive,question,help,answer:0,valuesYes:positive?[{axis:"domfed",value:3}]:[],valuesNo:positive?[]:[{axis:"domfed",value:3}]})));
