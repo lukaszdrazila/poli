@@ -90,3 +90,12 @@ function importLegacy(text){let code=text.trim();try{if(code.includes("?"))code=
 // V22: topic tags from individual statements (reported only, not used in matching).
 const _scoreQuestionsV21=scoreQuestions;
 scoreQuestions=function(ids,answers,questionnaire=8){const r=_scoreQuestionsV21(ids,answers,questionnaire);if(typeof TOPIC_STATEMENTS==="undefined")return r;const acc={};for(const id of ids){const q=BANK[id],a=Number(answers[id]),t=q&&TOPIC_STATEMENTS[q.question];if(!t||answers[id]==null||!Number.isFinite(a))continue;(acc[t[0]]??=[]).push(a*t[1])}for(const [k,v] of Object.entries(acc))r.bonus[k]=Math.round(50+50*v.reduce((x,y)=>x+y,0)/v.length)/100;return r};
+
+// A model named after federation or globalism should lead only when integration is among a person's strongest values.
+// Wanting both unions is not enough if the economic, social or civic views are clearly stronger.
+const INTEGRATION_NAME=/federal|cosmopol|internationalism|institutionalism|integrationism|global|multilevel/i,INTEGRATION_OTHERS=["c","j","s","b","p","m","x","e","d","l","i","f"];
+const _similarityBeforeIntegration=similarity;
+similarity=function(result,profile,focus=[]){const score=_similarityBeforeIntegration(result,profile,focus);
+ if(score===null||focus.length||profile.kind!=="ideology"||!INTEGRATION_NAME.test(profile.name)||Math.max(profile.vector.u??0,profile.vector.a??0)<.6)return score;
+ const v=vectorFor(result),integration=Math.max(v.u??0,v.a??0),strongest=Math.max(0,...INTEGRATION_OTHERS.map(k=>Math.abs(v[k]??0)));
+ return integration>=.8&&integration>=strongest-.1?score:Math.max(0,score-4)};

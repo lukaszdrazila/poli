@@ -228,3 +228,4 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - Tags "Tariffs outside security" and "Defence supplies" (are allies acceptable as suppliers), one statement each in Standard and Complete (67, 137, 204 questions).
 - New tag "Investment tax breaks" (start-ups, research, long-term saving), two statements in Standard and Complete (67, 139, 206 questions).
 - New tag "Sector taxes" with two statements in Standard and Complete at first (67, 135, 202).
+- Ideologies named after federation or globalism lead only when integration is among the strongest values of the person.
