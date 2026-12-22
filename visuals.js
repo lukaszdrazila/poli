@@ -175,9 +175,11 @@ function spectrum(){let f=familyScores();return '<div class="spectrum-grid"><div
 function paintSpectrum(){const c=$("spectrum-canvas");if(!c)return;const ctx=c.getContext("2d");ctx.clearRect(0,0,420,420);const f=FAMILIES.map(([name])=>familyScores().find(x=>x.name===name));f.forEach((v,i)=>{let a=-Math.PI/2+i*2*Math.PI/f.length,b=a+2*Math.PI/f.length-.045;for(const [r,alpha] of [[202,.15],[74+128*v.score/100,1]]){ctx.beginPath();ctx.arc(210,210,r,a+.025,b);ctx.arc(210,210,74,b,a+.025,true);ctx.closePath();ctx.globalAlpha=alpha;ctx.fillStyle=v.color;ctx.fill()}});ctx.globalAlpha=1}
 // Vertical compass: civil liberties against security first dominate. Democracy counts less, because a democrat may still want a strong state, and a strong defence reads as authority.
 function authorityScore(v){const parts=[["l",.55],["d",.25],["f",-.2]].filter(([k])=>Number.isFinite(v[k]));if(!parts.length)return null;const w=parts.reduce((a,[,x])=>a+Math.abs(x),0);return parts.reduce((a,[k,x])=>a+v[k]*x,0)/w}
+// Horizontal compass: left and right are mostly about taxes, transfers, public services and regulation. Ownership counts less, because accepting private firms does not by itself place anyone on the right.
+function economicScore(v){const parts=[["x",.4],["m",.4],["p",.2]].filter(([k])=>Number.isFinite(v[k]));if(!parts.length)return null;return parts.reduce((a,[k,w])=>a+v[k]*w,0)/parts.reduce((a,[,w])=>a+w,0)}
 function compassCoordinates(r=result){
- const v=vectorFor(r),avg=ks=>{const a=ks.filter(k=>Number.isFinite(v[k])).map(k=>v[k]);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null};
- const econ=avg(["p","m"]),lib=authorityScore(v),justice=Number.isFinite(v.j)?v.j:null;
+ const v=vectorFor(r);
+ const econ=economicScore(v),lib=authorityScore(v),justice=Number.isFinite(v.j)?v.j:null;
  if(econ===null||(lib===null&&justice===null))return null;
  const clamp=x=>Math.max(0,Math.min(1,x));
  return {x:clamp(.5+.46*econ),y:clamp(.5+.299*(lib??0)-.28*(justice??0))};
@@ -185,7 +187,7 @@ function compassCoordinates(r=result){
 function visualCompass(){
  const c=compassCoordinates();
  if(!c)return '<p class="muted">Not enough measured economic and institutional values for a compass position.</p>';
- return '<div class="compass-shell"><div class="compass-label top">Authority</div><div class="compass-label left">Left</div><div class="compass-plot"><span aria-label="Your position" class="compass-marker" style="left:'+Math.max(3,Math.min(97,c.x*100))+'%;top:'+Math.max(3,Math.min(97,c.y*100))+'%"></span></div><div class="compass-label right">Right</div><div class="compass-label bottom">Liberty</div></div><p class="muted">Economic ownership and regulation horizontally; civil liberties, democracy and criminal justice vertically.</p>';
+ return '<div class="compass-shell"><div class="compass-label top">Authority</div><div class="compass-label left">Left</div><div class="compass-plot"><span aria-label="Your position" class="compass-marker" style="left:'+Math.max(3,Math.min(97,c.x*100))+'%;top:'+Math.max(3,Math.min(97,c.y*100))+'%"></span></div><div class="compass-label right">Right</div><div class="compass-label bottom">Liberty</div></div><p class="muted">Redistribution, regulation and public services, and to a lesser degree ownership, horizontally; civil liberties, democracy and criminal justice vertically.</p>';
 }
 // A three-corner view of the classic compass, omitting the lower-left green quadrant.
 const POLITICAL_TRIANGLE_CORNERS=[

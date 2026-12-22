@@ -220,3 +220,4 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - The header badges use the same thresholds as the Federalism tag.
 - Question counts: Quick 67, Standard 133, Complete 200.
 - Any answer can be changed from a list: "All answers" during a test and "Change answers" on the result. After a test this works for the last one completed in the same browser.
+- Compass left/right now counts redistribution (40 %), regulation and public services (40 %) and ownership (20 %). Before, redistribution was not counted.
