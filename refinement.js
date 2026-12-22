@@ -524,3 +524,8 @@ for(const n of ["Green social democracy","Green liberalism"]){const p=CATALOG.fi
 ALL_TRAITS.eqopp=["Equal opportunity","Whether the state should actively equalise starting chances, for example through free education and support for disadvantaged children, independently of redistributing outcomes."];
 V26_QUESTIONS.push(...[[true,"The state should make sure that children from poor families have the same chances in education and work as children from rich families, even if that costs a lot.","Think of free high-quality schooling, early childhood support and scholarships."],
  [false,"Where people end up in life is mainly their own and their family's responsibility; the state should not try to equalise starting chances.","Think of whether public policy should compensate for disadvantages of birth."]].map(([positive,question,help])=>({v17:true,trait:"eqopp",positive,question,help,answer:0,valuesYes:positive?[{axis:"eqopp",value:3}]:[],valuesNo:positive?[]:[{axis:"eqopp",value:3}]})));
+// Economic strategy also reads redistribution (negative: redistribution, positive: market outcomes).
+{const g=ADDITIONAL_DOCTRINES.find(g=>g[0]==="Economic policy");if(g&&!g[1].includes("x")){g[1].push("x");
+ const X={"Competitive social market":-.3,"Market-first liberalisation":.9,"Developmental industrial policy":.1,"Social welfare mixed economy":-.9,"Public and cooperative economy":-.95,"Green market transition":-.2,"Protection-oriented national economy":-.1};
+ for(const m of g[2])m[2].push(X[m[0]]??0);
+ if(Array.isArray(g[3])&&!g[3].includes("x"))g[3].push("x")}}
