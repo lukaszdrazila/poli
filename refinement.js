@@ -1402,3 +1402,11 @@ V26_QUESTIONS.push(...[
  [true,"A country should be a federation whose regions have their own parliaments and powers that the central government cannot take away.","Germany, the United States or Switzerland are organised this way. This is about the inside of one country, not a union of countries."],
  [false,"A country should remain a single state in which the national parliament has the final say over what regions may decide.","Regions can still be given many tasks, but the national parliament could change or take back their powers."]
 ].map(([positive,question,help])=>({v17:true,trait:"domfed",positive,question,help,answer:0,valuesYes:positive?[{axis:"domfed",value:3}]:[],valuesNo:positive?[]:[{axis:"domfed",value:3}]})));
+
+// V44: what women's rights rest on. Two separate questions, because someone can see them as based on sex and still see no conflict with trans rights.
+ALL_TRAITS.womensex=["Basis of women’s rights","Whether some rights and protections of women rest on biological sex rather than on gender identity."];
+ALL_TRAITS.womenincl=["Women’s and trans rights","Whether giving trans women the same rights and access as other women takes anything away from other women."];
+V26_QUESTIONS.push(...[
+ ["womensex","Some rights and protections of women should be based on biological sex, not on gender identity.","Think of women’s shelters, prisons, changing rooms or quotas. Feminists themselves disagree about this."],
+ ["womenincl","Other women lose nothing when transgender women have the same rights and access as they do.","Agree if you see no conflict between the two. Disagree if you think that some protections of women would be weakened."]
+].map(([k,question,help])=>({v17:true,trait:k,positive:true,question,help,answer:0,valuesYes:[{axis:k,value:3}],valuesNo:[]})));

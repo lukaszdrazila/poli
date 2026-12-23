@@ -233,3 +233,6 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 - Traditions of thought: utilitarian, justice as fairness, rights-based, harm principle, tradition and community, and realism, liberal institutionalism and constructivism in international relations. One statement each in Standard and Complete (67, 148, 215), with their authors on the Ideology tab and beside personalities.
 - Tag "State structure": domestic federation, decentralised unitary state, unitary or centralised. Two statements in Standard and Complete (67, 150, 217).
 - The motto word "Work" appears only for results that are clearly right of centre economically, not for every result that accepts private ownership.
+
+## V44 (23/12/2026)
+- Tag "Women’s rights": whether they rest on biological sex and whether they conflict with trans rights. Two separate statements in Standard and Complete (67, 152, 219). They do not move the Essentialism or Conservative scales.

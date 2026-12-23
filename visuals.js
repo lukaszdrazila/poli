@@ -515,6 +515,7 @@ function sameSexPolicy(r){const c=r.bonus?.sscrim,m=r.bonus?.x_ssm,f=Number.isFi
 function axisTagChip([type,k,name,poles],r=result){
  if(type==="c"){const label=k==="ss"?sameSexLabel(r):null;return label?'<span class="axis-tag axis-tag-strong" title="Combines marriage and adoption statements with the separate question on criminalisation."><small>'+esc(name)+'</small>'+esc(label)+'</span>':""}
  if(type==="trad"){const held=heldTraditions(r,k);return held.length?'<span class="axis-tag axis-tag-strong" title="Traditions of thought supported by your answers."><small>'+esc(name)+'</small>'+esc(held.map(t=>t[2]).join(" · "))+'</span>':""}
+ if(type==="wr"){const label=womensRightsLabel(r);return label?'<span class="axis-tag axis-tag-strong" title="Whether women’s rights rest on biological sex, and whether they conflict with the rights of trans women. Gender-critical and trans-inclusive feminism are two feminist views of this question."><small>'+esc(name)+'</small>'+esc(label)+'</span>':""}
  if(type==="dom"){const label=domesticStructureLabel(r);return label?'<span class="axis-tag axis-tag-strong" title="Whether the country itself should be a federation, and how much is left to its regions."><small>'+esc(name)+'</small>'+esc(label)+'</span>':""}
  if(type==="def"){const label=defenceSupplyLabel(r);return label?'<span class="axis-tag axis-tag-strong" title="Where weapons and ammunition should come from: own production only, partners in the same union first, or any close ally."><small>'+esc(name)+'</small>'+esc(label)+'</span>':""}
  if(type==="f"){const label=federalismLabel(r);return label?'<span class="axis-tag axis-tag-strong" title="Combines regional and worldwide integration with whether unions form by consent or by force."><small>'+esc(name)+'</small>'+esc(label)+'</span>':""}
@@ -860,3 +861,15 @@ function domesticStructureLabel(r){const v=r.bonus?.domfed,x=r.axis?.g,net=x?(x[
  if(net!==null&&net<=-.2)return unitary?"Decentralised unitary state":Number.isFinite(v)?"Decentralised":"Decentralised regions";
  if(net!==null&&net>=.2)return "Centralised state";
  return unitary?"Unitary state":Number.isFinite(v)?"Mixed":null}
+
+// V44: view of women's rights. The feminist schools are named only for people who also support equality of women and men.
+(AXIS_TAGS.s??=[]).push(["wr","womensex","Women’s rights"]);
+function womensRightsLabel(r){const sex=r.bonus?.womensex,open=r.bonus?.womenincl,f=Number.isFinite;if(!f(sex)||!f(open))return null;
+ const feminist=f(r.bonus?.femi)&&r.bonus.femi>=.67;
+ if(sex>=.67&&open<=.33)return feminist?"Gender-critical feminism":"Based on biological sex";
+ if(sex<=.33&&open>=.67)return feminist?"Trans-inclusive feminism":"Gender identity included";
+ if(sex>=.67&&open>=.67)return "Sex-based, no conflict with trans rights";
+ if(sex>=.67)return "Partly based on biological sex";
+ if(open>=.67)return "No conflict with trans rights";
+ if(open<=.33)return "Conflict with trans rights seen";
+ return "Mixed"}
