@@ -239,3 +239,8 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 
 ## V45 (25/12/2026)
 - Realism splits into offensive and defensive realism, with one more statement in Standard and Complete (67, 153, 220).
+
+## V46 (25/12/2026)
+- New report section "Philosophy": a ranking of moral and political philosophies and of theories of international relations, apart from ideology, with a preview on the Overview. The leading view of each group is a tag in the introduction.
+- New schools of international relations: English School, Marxism and dependency theory, feminist IR.
+- Every tradition has two opposite statements in Standard and Complete (67, 168, 235).

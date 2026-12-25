@@ -1420,3 +1420,38 @@ const REALISM_BRANCHES={
 {const base=CATALOG.find(x=>x.kind==="person"&&x.name==="Kenneth Waltz");
  if(base)for(const [name,role,year] of [["Robert Jervis","Defensive realism and the security dilemma",1940],["Stephen Walt","Defensive realism and the balance of threat",1955]])
   if(!CATALOG.some(x=>x.kind==="person"&&x.name===name))CATALOG.push({kind:"person",name,role,year,living:name==="Stephen Walt",vector:{...base.vector}});}
+
+// V46: every tradition gets a second, opposite statement, so that agreeing with everything does not count as support and the traditions can be ranked.
+V26_QUESTIONS.push(...[
+ ["ethutil","A policy can be wrong even when it brings the greatest total benefit to society.","Think of a policy that helps most people but treats a few of them unfairly."],
+ ["ethrawls","Large economic inequalities can be fair even if they do nothing for the worst-off.","Think of wealth gained in fair competition that does not help the poorest."],
+ ["ethrights","In extreme cases, one person’s basic rights may be violated if this benefits many more people.","For example, detaining an innocent person to prevent a riot."],
+ ["ethharm","The state may stop adults from harming themselves, even when nobody else is affected.","Think of bans or fines for risks that people take only with their own health."],
+ ["ethtrad","A long tradition is no reason in itself to keep an institution or a custom.","Agree if every institution should have to justify itself by today’s reasons."],
+ ["irreal","Moral principles and shared rules shape international politics at least as much as power does.","Think of whether states hold back for reasons other than fear or interest."],
+ ["irinst","International institutions and treaties change little, because states follow them only while it suits them.","Think of what happens when a strong state no longer likes an agreement."],
+ ["irconstr","What states want follows mainly from their geography and military strength, not from their ideas or identity.","Think of whether a country’s goals would stay the same if its people and leaders saw the world differently."],
+ ["irpower","A state that seeks too much power makes itself less safe, because others join forces against it.","Think of coalitions formed to stop a country that was becoming dominant."]
+].map(([k,question,help])=>({v17:true,trait:k,positive:false,question,help,answer:0,valuesYes:[],valuesNo:[{axis:k,value:3}]})));
+
+// V46: the remaining large schools of international relations.
+{const MORE=[
+ ["irengl","ir","English School","States form a society held together by shared rules, even without a world government.",["Hedley Bull","Martin Wight"],
+  "Even without a world government, states form a society with common rules, such as respect for sovereignty and diplomacy.","Think of rules that nearly all states accept, even when nobody can enforce them.",
+  "There is no real society of states, only separate countries that cooperate when it happens to suit them.","Agree if you think that talk of an international community has little behind it."],
+ ["irmarx","ir","Marxism and dependency theory","The world economy divides countries into a rich core and a dependent periphery.",["Karl Marx","Vladimir Lenin","Immanuel Wallerstein","Robert W. Cox"],
+  "Rich countries stay rich partly because the world economy keeps poorer countries dependent on them.","Think of poorer countries that export raw materials and buy back expensive finished goods.",
+  "Poorer countries fall behind mainly because of their own institutions and policies, not because of the world economy.","Think of corruption, courts and schooling, as opposed to trade rules and foreign investors."],
+ ["irfem","ir","Feminist IR","World politics looks different once the roles of women and men are taken into account.",["Cynthia Enloe","J. Ann Tickner"],
+  "War, diplomacy and the world economy cannot be properly understood without looking at the different roles of women and men.","Think of who fights, who negotiates peace and who does unpaid or low-paid work.",
+  "Differences between women and men explain very little about war and diplomacy.","This is about explaining world politics, not about whether women should have equal rights."]];
+ for(const [k,g,name,desc,people,yes,yesHelp,no,noHelp] of MORE){TRADITIONS.push([k,g,name,desc,people,yes,yesHelp]);ALL_TRAITS[k]=[name,desc];
+  V26_QUESTIONS.push({v17:true,trait:k,positive:true,question:yes,help:yesHelp,answer:0,valuesYes:[{axis:k,value:3}],valuesNo:[]},{v17:true,trait:k,positive:false,question:no,help:noHelp,answer:0,valuesYes:[],valuesNo:[{axis:k,value:3}]});}
+ const KEYS=[...ORIGINAL_KEYS,"x","u","a"];
+ const P=(name,base,patch,role,year,living)=>{const b=CATALOG.find(x=>x.kind==="ideology"&&x.name===base);if(!b){console.warn("missing base",base);return}if(CATALOG.some(x=>x.kind==="person"&&x.name===name))return;const v={...b.vector,...patch};CATALOG.push({kind:"person",name,role,year,living,vector:Object.fromEntries(KEYS.filter(k=>Number.isFinite(v[k])).map(k=>[k,v[k]]))})};
+ P("Hedley Bull","Intergovernmental internationalism",{},"Theorist of the society of states",1932);
+ P("Martin Wight","Intergovernmental internationalism",{s:.3,r:-.2},"Theorist of international society",1913);
+ P("Immanuel Wallerstein","Democratic socialism",{b:-.7},"World-systems theory",1930);
+ P("Robert W. Cox","Democratic socialism",{b:-.5},"Critical theory of world order",1926);
+ P("Cynthia Enloe","Democratic socialism",{p:-.1,m:-.5,s:-.8,c:-.8,f:-.7},"Feminist scholar of militarism and world politics",1938,true);
+ P("J. Ann Tickner","Democratic socialism",{p:.1,m:-.4,s:-.7,c:-.7,f:-.5},"Feminist theory of international relations",1937,true);}
