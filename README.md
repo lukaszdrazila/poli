@@ -236,3 +236,6 @@ Nuclear energy, nuclear deterrence, gender-equality policy, animal-welfare rules
 
 ## V44 (23/12/2026)
 - Tag "Women’s rights": whether they rest on biological sex and whether they conflict with trans rights. Two separate statements in Standard and Complete (67, 152, 219). They do not move the Essentialism or Conservative scales.
+
+## V45 (25/12/2026)
+- Realism splits into offensive and defensive realism, with one more statement in Standard and Complete (67, 153, 220).

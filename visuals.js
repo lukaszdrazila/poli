@@ -846,8 +846,10 @@ function historyFlagUrl(p){const f=p&&p.kind==="regime"&&HISTORY_FLAG_FILES[p.na
 
 // V42: traditions of thought.
 (AXIS_TAGS.d??=[]).push(["trad","moral","Moral reasoning"]);(AXIS_TAGS.ideodip??=[]).push(["trad","ir","View of international relations"]);
-function heldTraditions(r,group){return TRADITIONS.filter(t=>(!group||t[1]===group)&&Number.isFinite(r.bonus?.[t[0]])&&r.bonus[t[0]]>=.67)}
-function thinkerNote(name){const t=TRADITIONS.filter(x=>x[4].includes(name)).map(x=>x[2]);return t.length?t.join(", "):""}
+function heldTraditions(r,group){return TRADITIONS.filter(t=>(!group||t[1]===group)&&Number.isFinite(r.bonus?.[t[0]])&&r.bonus[t[0]]>=.67).map(t=>{
+ const x=r.bonus.irpower,b=t[0]!=="irreal"||!Number.isFinite(x)?null:x>=.67?REALISM_BRANCHES.offensive:x<=.33?REALISM_BRANCHES.defensive:null;
+ return b?[t[0],t[1],b[0],b[1],b[2]]:t})}
+function thinkerNote(name){const branch=Object.values(REALISM_BRANCHES).find(b=>b[2].includes(name));if(branch)return branch[0];const t=TRADITIONS.filter(x=>x[4].includes(name)).map(x=>x[2]);return t.length?t.join(", "):""}
 function traditionsCard(r=result){
  if(!TRADITIONS.some(t=>Number.isFinite(r.bonus?.[t[0]])))return '<section class="card section"><h2>Traditions of thought</h2><p class="muted">Utilitarianism, justice as fairness, realism and other traditions are measured in the Standard and Complete tests.</p></section>';
  const block=(title,group)=>{const held=heldTraditions(r,group);return '<h3>'+title+'</h3>'+(held.length?held.map(([k,,name,desc,people])=>'<div class="tradition"><b>'+esc(name)+'</b><p class="muted">'+esc(desc)+'</p><div class="tradition-people">'+people.map(n=>byName("person",n)).filter(Boolean).map(p=>infoLink(p,esc(p.name),"tradition-person")).join("")+'</div></div>').join(""):'<p class="muted">No tradition here is clearly supported by your answers.</p>')};

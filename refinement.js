@@ -1410,3 +1410,13 @@ V26_QUESTIONS.push(...[
  ["womensex","Some rights and protections of women should be based on biological sex, not on gender identity.","Think of women’s shelters, prisons, changing rooms or quotas. Feminists themselves disagree about this."],
  ["womenincl","Other women lose nothing when transgender women have the same rights and access as they do.","Agree if you see no conflict between the two. Disagree if you think that some protections of women would be weakened."]
 ].map(([k,question,help])=>({v17:true,trait:k,positive:true,question,help,answer:0,valuesYes:[{axis:k,value:3}],valuesNo:[]})));
+
+// V45: offensive and defensive realism. The answer names the branch only for people who hold a realist view at all.
+ALL_TRAITS.irpower=["Power and security","Whether states become safer by gaining as much power as they can, or by keeping only enough to protect themselves."];
+V26_QUESTIONS.push({v17:true,trait:"irpower",positive:true,question:"A state is safest when it gains as much power over its rivals as it can, not just enough to defend itself.",help:"Disagree if you think that seeking too much power alarms other states and makes them join forces against you.",answer:0,valuesYes:[{axis:"irpower",value:3}],valuesNo:[]});
+const REALISM_BRANCHES={
+ offensive:["Offensive realism","States seek as much power as they can, because nobody else guarantees their safety.",["John Mearsheimer"]],
+ defensive:["Defensive realism","States seek enough security, because striving for dominance provokes others to balance against them.",["Kenneth Waltz","Robert Jervis","Stephen Walt"]]};
+{const base=CATALOG.find(x=>x.kind==="person"&&x.name==="Kenneth Waltz");
+ if(base)for(const [name,role,year] of [["Robert Jervis","Defensive realism and the security dilemma",1940],["Stephen Walt","Defensive realism and the balance of threat",1955]])
+  if(!CATALOG.some(x=>x.kind==="person"&&x.name===name))CATALOG.push({kind:"person",name,role,year,living:name==="Stephen Walt",vector:{...base.vector}});}
